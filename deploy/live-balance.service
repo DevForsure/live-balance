@@ -1,0 +1,18 @@
+[Unit]
+Description=Live Balance v2 (camera recorder + batch web page)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=devforsure
+Group=devforsure
+WorkingDirectory=/home/devforsure/projects/live-balance
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=TZ=Asia/Kolkata
+ExecStart=/home/devforsure/projects/live-balance/.venv/bin/python /home/devforsure/projects/live-balance/app/run.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

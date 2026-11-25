@@ -363,3 +363,565 @@
 2026-11-10 16:12:45,154 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
 2026-11-10 16:12:45,155 INFO starting recorder
 2026-11-10 16:12:45,158 INFO starting web
+2026-11-18 12:06:29,133 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-18 12:06:29,135 INFO starting recorder
+2026-11-18 12:06:29,136 INFO starting web
+2026-11-18 12:06:30,136 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:06:30,136 WARNING ALERT: Recorder crashed and was restarted automatically. Details: data/logs/recorder.log
+2026-11-18 12:06:35,141 INFO starting recorder
+2026-11-18 12:06:36,144 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:06:41,149 INFO starting recorder
+2026-11-18 12:06:42,151 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:06:47,170 INFO starting recorder
+2026-11-18 12:06:48,176 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:06:53,196 INFO starting recorder
+2026-11-18 12:06:54,197 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:06:59,208 INFO starting recorder
+2026-11-18 12:07:00,211 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:07:05,256 INFO starting recorder
+2026-11-18 12:07:06,259 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:07:11,318 INFO starting recorder
+2026-11-18 12:07:12,337 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:07:18,330 INFO starting recorder
+2026-11-18 12:07:19,351 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:07:24,405 INFO starting recorder
+2026-11-18 12:07:25,410 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:07:30,420 INFO starting recorder
+2026-11-18 12:07:31,421 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:07:36,427 INFO starting recorder
+2026-11-18 12:07:37,428 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:07:42,436 INFO starting recorder
+2026-11-18 12:07:43,437 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:07:49,073 INFO starting recorder
+2026-11-18 12:07:50,074 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:07:55,080 INFO starting recorder
+2026-11-18 12:07:56,082 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:08:01,083 INFO starting recorder
+2026-11-18 12:08:02,105 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:08:07,175 INFO starting recorder
+2026-11-18 12:08:08,181 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:08:13,183 INFO starting recorder
+2026-11-18 12:08:14,191 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:08:19,799 INFO starting recorder
+2026-11-18 12:08:20,802 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:08:25,818 INFO starting recorder
+2026-11-18 12:08:26,822 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:08:31,831 INFO starting recorder
+2026-11-18 12:08:32,835 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:08:37,850 INFO starting recorder
+2026-11-18 12:08:38,853 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:08:43,873 INFO starting recorder
+2026-11-18 12:08:44,878 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:08:49,893 INFO starting recorder
+2026-11-18 12:08:50,897 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:08:55,904 INFO starting recorder
+2026-11-18 12:08:56,918 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:09:01,938 INFO starting recorder
+2026-11-18 12:09:02,943 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:09:08,868 INFO starting recorder
+2026-11-18 12:09:09,870 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:09:14,875 INFO starting recorder
+2026-11-18 12:09:15,878 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:09:20,892 INFO starting recorder
+2026-11-18 12:09:21,904 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:09:26,943 INFO starting recorder
+2026-11-18 12:09:27,953 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:09:32,956 INFO starting recorder
+2026-11-18 12:09:33,959 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:36:39,802 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-18 12:36:39,804 INFO starting recorder
+2026-11-18 12:36:39,804 INFO starting web
+2026-11-18 12:36:40,806 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:36:40,806 WARNING ALERT: Recorder crashed and was restarted automatically. Details: data/logs/recorder.log
+2026-11-18 12:36:45,842 INFO starting recorder
+2026-11-18 12:36:46,872 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-18 12:36:51,894 INFO starting recorder
+2026-11-20 10:46:45,309 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-20 10:46:45,310 INFO starting recorder
+2026-11-20 10:46:45,310 INFO starting web
+2026-11-20 10:46:46,311 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:46:46,311 WARNING ALERT: Recorder crashed and was restarted automatically. Details: data/logs/recorder.log
+2026-11-20 10:46:51,314 INFO starting recorder
+2026-11-20 10:46:52,314 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:46:57,315 INFO starting recorder
+2026-11-20 10:46:58,316 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:47:03,317 INFO starting recorder
+2026-11-20 10:47:04,317 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:47:09,318 INFO starting recorder
+2026-11-20 10:47:10,319 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:47:15,319 INFO starting recorder
+2026-11-20 10:47:16,320 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:47:21,321 INFO starting recorder
+2026-11-20 10:47:22,321 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:47:27,323 INFO starting recorder
+2026-11-20 10:47:28,323 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:47:33,324 INFO starting recorder
+2026-11-20 10:47:34,324 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:47:39,326 INFO starting recorder
+2026-11-20 10:47:40,327 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:47:45,328 INFO starting recorder
+2026-11-20 10:47:46,328 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:47:51,329 INFO starting recorder
+2026-11-20 10:47:52,329 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:47:57,331 INFO starting recorder
+2026-11-20 10:47:58,331 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:48:03,332 INFO starting recorder
+2026-11-20 10:48:04,332 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:48:09,334 INFO starting recorder
+2026-11-20 10:48:10,334 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:48:15,335 INFO starting recorder
+2026-11-20 10:48:16,336 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:48:21,338 INFO starting recorder
+2026-11-20 10:48:22,339 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:48:27,340 INFO starting recorder
+2026-11-20 10:48:28,340 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:48:33,341 INFO starting recorder
+2026-11-20 10:48:34,342 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:48:39,343 INFO starting recorder
+2026-11-20 10:48:40,343 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:48:45,344 INFO starting recorder
+2026-11-20 10:48:46,345 WARNING recorder stopped (exit code 1) - restarting in 5 s
+2026-11-20 10:48:51,346 INFO starting recorder
+2026-11-20 10:51:14,205 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-20 10:51:14,206 INFO starting recorder
+2026-11-20 10:51:14,206 INFO starting web
+2026-11-20 10:59:59,791 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-20 10:59:59,791 INFO starting recorder
+2026-11-20 10:59:59,792 INFO starting web
+2026-11-20 13:07:33,848 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-20 13:07:33,849 INFO starting recorder
+2026-11-20 13:07:33,849 INFO starting web
+2026-11-20 13:11:26,238 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-20 13:11:26,238 INFO starting recorder
+2026-11-20 13:11:26,239 INFO starting web
+2026-11-20 13:21:37,565 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-20 14:55:22,454 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-20 14:55:32,463 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-20 14:57:22,511 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-20 20:57:25,471 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-21 02:57:32,677 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-21 03:23:20,924 WARNING ALERT: OK again: Camera gives no picture - fixed.
+2026-11-21 03:39:23,445 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-21 04:29:26,886 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-21 04:50:16,749 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-21 05:00:04,987 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-21 05:36:19,375 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-21 05:45:23,494 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-21 06:00:30,699 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-21 06:20:38,887 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-21 06:33:51,138 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-21 06:59:29,039 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-21 07:39:07,124 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-21 08:12:07,335 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-21 08:23:18,493 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-21 08:51:25,015 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-21 09:00:09,287 WARNING ALERT: Daily check: Live Balance running. Presses today so far: .backup-20261104-164420 0, centre 291, left 6, right 15. No open problems.
+2026-11-21 09:15:43,969 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-21 09:22:14,683 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-21 09:36:17,202 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-21 09:57:41,692 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-21 10:17:40,064 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+                                                   2026-11-21 11:02:42,261 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-21 11:02:42,264 INFO starting recorder
+2026-11-21 11:02:42,271 INFO starting web
+2026-11-21 11:12:55,286 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-21 17:02:59,429 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-21 17:02:59,429 INFO starting recorder
+2026-11-21 17:02:59,430 INFO starting web
+2026-11-21 17:14:48,510 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+                                                   2026-11-21 17:19:19,704 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-21 17:19:19,710 INFO starting recorder
+2026-11-21 17:19:19,711 INFO starting web
+2026-11-21 17:34:55,158 INFO Live Balance stopped.
+2026-11-21 17:34:55,235 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-21 17:34:55,235 INFO starting recorder
+2026-11-21 17:34:55,236 INFO starting web
+2026-11-21 17:34:56,236 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:34:56,237 WARNING ALERT: Batch page crashed and was restarted automatically. Details: data/logs/web.log
+2026-11-21 17:35:01,242 INFO starting web
+2026-11-21 17:35:02,243 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:35:07,247 INFO starting web
+2026-11-21 17:35:08,249 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:35:13,250 INFO starting web
+2026-11-21 17:35:14,251 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:35:19,253 INFO starting web
+2026-11-21 17:35:20,254 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:35:25,256 INFO starting web
+2026-11-21 17:35:26,257 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:35:31,263 INFO starting web
+2026-11-21 17:35:32,264 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:35:37,268 INFO starting web
+2026-11-21 17:35:38,269 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:35:43,271 INFO starting web
+2026-11-21 17:35:44,271 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:35:49,273 INFO starting web
+2026-11-21 17:35:50,275 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:35:55,276 INFO starting web
+2026-11-21 17:35:56,279 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:36:01,281 INFO starting web
+2026-11-21 17:36:02,283 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:36:07,287 INFO starting web
+2026-11-21 17:36:08,288 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:36:13,290 INFO starting web
+2026-11-21 17:36:14,291 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:36:19,293 INFO starting web
+2026-11-21 17:36:20,294 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:36:25,295 INFO starting web
+2026-11-21 17:36:26,296 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:36:31,300 INFO starting web
+2026-11-21 17:36:32,301 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:36:37,304 INFO starting web
+2026-11-21 17:36:38,305 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:36:43,307 INFO starting web
+2026-11-21 17:36:44,308 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:36:49,311 INFO starting web
+2026-11-21 17:36:50,312 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:36:55,317 INFO starting web
+2026-11-21 17:36:56,317 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:37:01,325 INFO starting web
+2026-11-21 17:37:02,327 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:37:07,329 INFO starting web
+2026-11-21 17:37:08,330 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:37:13,332 INFO starting web
+2026-11-21 17:37:14,333 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:37:19,337 INFO starting web
+2026-11-21 17:37:20,338 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:37:25,340 INFO starting web
+2026-11-21 17:37:26,340 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:37:31,344 INFO starting web
+2026-11-21 17:37:32,345 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:37:37,347 INFO starting web
+2026-11-21 17:37:38,350 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:37:43,354 INFO starting web
+2026-11-21 17:37:44,354 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:37:49,356 INFO starting web
+2026-11-21 17:37:50,357 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:37:55,359 INFO starting web
+2026-11-21 17:37:56,360 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:38:01,362 INFO starting web
+2026-11-21 17:38:02,363 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:38:07,365 INFO starting web
+2026-11-21 17:38:08,366 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:38:13,368 INFO starting web
+2026-11-21 17:38:14,370 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:38:19,374 INFO starting web
+2026-11-21 17:38:20,375 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:38:25,376 INFO starting web
+2026-11-21 17:38:26,377 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:38:31,379 INFO starting web
+2026-11-21 17:38:32,380 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:38:37,382 INFO starting web
+2026-11-21 17:38:38,383 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:38:43,385 INFO starting web
+2026-11-21 17:38:44,388 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:38:49,394 INFO starting web
+2026-11-21 17:38:50,395 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:38:55,402 INFO starting web
+2026-11-21 17:38:56,403 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:39:01,406 INFO starting web
+2026-11-21 17:39:02,410 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:39:07,412 INFO starting web
+2026-11-21 17:39:08,419 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:39:13,420 INFO starting web
+2026-11-21 17:39:14,421 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:39:19,427 INFO starting web
+2026-11-21 17:39:20,427 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:39:25,432 INFO starting web
+2026-11-21 17:39:26,433 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:39:31,434 INFO starting web
+2026-11-21 17:39:32,435 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:39:37,438 INFO starting web
+2026-11-21 17:39:38,439 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:39:43,440 INFO starting web
+2026-11-21 17:39:44,441 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:39:49,860 INFO starting web
+2026-11-21 17:39:50,860 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:39:55,862 INFO starting web
+2026-11-21 17:39:56,863 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:40:01,865 INFO starting web
+2026-11-21 17:40:02,866 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:40:07,868 INFO starting web
+2026-11-21 17:40:08,868 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:40:13,870 INFO starting web
+2026-11-21 17:40:14,870 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:40:19,873 INFO starting web
+2026-11-21 17:40:20,873 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:40:25,877 INFO starting web
+2026-11-21 17:40:26,879 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:40:31,883 INFO starting web
+2026-11-21 17:40:32,884 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:40:37,885 INFO starting web
+2026-11-21 17:40:38,886 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:40:43,889 INFO starting web
+2026-11-21 17:40:44,889 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:40:49,893 INFO starting web
+2026-11-21 17:40:50,894 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:40:55,903 INFO starting web
+2026-11-21 17:40:56,904 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:41:01,908 INFO starting web
+2026-11-21 17:41:02,909 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:41:07,912 INFO starting web
+2026-11-21 17:41:08,913 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:41:13,915 INFO starting web
+2026-11-21 17:41:14,915 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:41:19,917 INFO starting web
+2026-11-21 17:41:20,918 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:41:25,920 INFO starting web
+2026-11-21 17:41:26,921 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:41:31,924 INFO starting web
+2026-11-21 17:41:32,925 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:41:37,929 INFO starting web
+2026-11-21 17:41:38,929 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:41:43,931 INFO starting web
+2026-11-21 17:41:44,932 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:41:49,935 INFO starting web
+2026-11-21 17:41:50,936 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:41:55,937 INFO starting web
+2026-11-21 17:41:57,362 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:42:02,364 INFO starting web
+2026-11-21 17:42:03,365 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:42:08,372 INFO starting web
+2026-11-21 17:42:09,373 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:42:14,374 INFO starting web
+2026-11-21 17:42:15,375 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:42:20,377 INFO starting web
+2026-11-21 17:42:21,378 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:42:26,379 INFO starting web
+2026-11-21 17:42:27,380 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:42:32,383 INFO starting web
+2026-11-21 17:42:33,384 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:42:38,389 INFO starting web
+2026-11-21 17:42:39,390 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:42:44,392 INFO starting web
+2026-11-21 17:42:45,392 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:42:50,394 INFO starting web
+2026-11-21 17:42:51,395 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:42:56,400 INFO starting web
+2026-11-21 17:42:57,402 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:43:02,825 INFO starting web
+2026-11-21 17:43:03,826 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:43:08,834 INFO starting web
+2026-11-21 17:43:09,834 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:43:14,837 INFO starting web
+2026-11-21 17:43:15,843 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:43:20,845 INFO starting web
+2026-11-21 17:43:21,845 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:43:26,847 INFO starting web
+2026-11-21 17:43:27,849 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:43:32,851 INFO starting web
+2026-11-21 17:43:34,280 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:43:39,285 INFO starting web
+2026-11-21 17:43:40,286 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:43:45,287 INFO starting web
+2026-11-21 17:43:46,288 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:43:51,291 INFO starting web
+2026-11-21 17:43:52,292 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:43:57,295 INFO starting web
+2026-11-21 17:43:58,300 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:44:03,301 INFO starting web
+2026-11-21 17:44:04,302 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:44:09,752 INFO starting web
+2026-11-21 17:44:10,753 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:44:15,755 INFO starting web
+2026-11-21 17:44:16,756 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:44:21,760 INFO starting web
+2026-11-21 17:44:22,761 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:44:27,765 INFO starting web
+2026-11-21 17:44:28,766 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:44:33,768 INFO starting web
+2026-11-21 17:44:34,769 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:44:40,230 INFO starting web
+2026-11-21 17:44:41,230 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:44:46,232 INFO starting web
+2026-11-21 17:44:47,233 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:44:52,235 INFO starting web
+2026-11-21 17:44:53,235 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:44:58,237 INFO starting web
+2026-11-21 17:44:59,238 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:45:04,239 INFO starting web
+2026-11-21 17:45:05,240 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:45:09,242 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-21 17:45:10,243 INFO starting web
+2026-11-21 17:45:11,244 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:45:16,734 INFO starting web
+2026-11-21 17:45:17,735 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:45:22,737 INFO starting web
+2026-11-21 17:45:23,738 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:45:28,740 INFO starting web
+2026-11-21 17:45:29,741 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:45:34,742 INFO starting web
+2026-11-21 17:45:35,743 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:45:40,745 INFO starting web
+2026-11-21 17:45:41,746 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:45:47,216 INFO starting web
+2026-11-21 17:45:48,217 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:45:53,219 INFO starting web
+2026-11-21 17:45:54,221 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:45:59,222 INFO starting web
+2026-11-21 17:46:00,223 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:46:05,226 INFO starting web
+2026-11-21 17:46:06,227 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:46:11,229 INFO starting web
+2026-11-21 17:46:12,229 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:46:17,231 INFO starting web
+2026-11-21 17:46:18,699 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:46:23,701 INFO starting web
+2026-11-21 17:46:24,705 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:46:29,709 INFO starting web
+2026-11-21 17:46:30,709 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:46:35,720 INFO starting web
+2026-11-21 17:46:36,721 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:46:41,724 INFO starting web
+2026-11-21 17:46:42,725 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:46:47,727 INFO starting web
+2026-11-21 17:46:48,732 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:46:54,215 INFO starting web
+2026-11-21 17:46:55,216 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:47:00,218 INFO starting web
+2026-11-21 17:47:01,219 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:47:06,220 INFO starting web
+2026-11-21 17:47:07,221 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:47:12,225 INFO starting web
+2026-11-21 17:47:13,226 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:47:18,229 INFO starting web
+2026-11-21 17:47:19,230 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:47:24,751 INFO starting web
+2026-11-21 17:47:25,752 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:47:30,757 INFO starting web
+2026-11-21 17:47:31,758 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:47:36,761 INFO starting web
+2026-11-21 17:47:37,762 WARNING web stopped (exit code 1) - restarting in 5 s
+2026-11-21 17:47:42,764 INFO starting web
+2026-11-21 17:48:19,585 INFO Live Balance stopped.
+2026-11-21 17:48:19,651 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-21 17:48:19,652 INFO starting recorder
+2026-11-21 17:48:19,652 INFO starting web
+2026-11-21 17:58:31,415 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-21 18:27:43,130 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-21 18:38:05,838 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-21 18:47:09,551 INFO Live Balance stopped.
+2026-11-21 18:47:13,860 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-21 18:47:13,877 INFO starting recorder
+2026-11-21 18:47:13,878 INFO starting web
+2026-11-21 18:48:24,460 INFO Live Balance stopped.
+2026-11-21 18:49:06,358 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-21 18:49:06,365 INFO starting recorder
+2026-11-21 18:49:06,367 INFO starting web
+2026-11-21 18:59:17,736 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-21 20:19:43,695 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-21 20:19:53,703 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-21 20:21:43,772 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-21 20:21:53,780 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-22 02:21:48,784 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-22 08:21:50,667 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-22 09:00:01,638 WARNING ALERT: Daily check: Live Balance running. Presses today so far: .backup-20261104-164420 0, .backup-20261121-174115 0, .backup-20261121-180938 0, .backup-20261121-before-unreadable-fix 0, centre 0, left.backup-20261121-174115 0, left 0, right 0. Open problems: Camera gives no picture
+2026-11-22 14:21:54,927 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-22 20:22:00,187 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-23 02:22:01,348 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-23 08:22:10,053 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-23 09:00:08,457 WARNING ALERT: Daily check: Live Balance running. Presses today so far: .backup-20261104-164420 0, .backup-20261121-174115 0, .backup-20261121-180938 0, .backup-20261121-before-unreadable-fix 0, centre 0, left.backup-20261121-174115 0, left 0, right 0. Open problems: Camera gives no picture
+2026-11-23 09:04:31,400 WARNING ALERT: OK again: Camera gives no picture - fixed.
+2026-11-23 09:39:18,120 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-23 09:58:24,703 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-23 10:15:54,254 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-23 11:03:56,023 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-23 11:14:46,209 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-23 11:18:10,611 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-23 12:17:53,137 WARNING ALERT: PROBLEM: Centre balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-23 12:18:05,850 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-23 12:54:22,666 WARNING ALERT: OK again: Centre balance display not found - fixed.
+2026-11-23 12:54:32,674 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-23 12:56:25,047 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-23 15:15:04,500 WARNING ALERT: OK again: Camera gives no picture - fixed.
+2026-11-23 15:30:24,831 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-23 17:26:11,114 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-23 17:36:29,519 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-23 19:37:51,694 WARNING ALERT: PROBLEM: Right balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-23 19:38:01,717 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-23 20:14:22,930 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-23 20:14:22,931 WARNING ALERT: OK again: Right balance display not found - fixed.
+2026-11-23 20:14:32,940 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-23 20:14:32,940 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-23 20:16:22,995 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-24 02:16:27,017 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-24 08:16:30,340 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-24 09:00:04,803 WARNING ALERT: OK again: Camera gives no picture - fixed.
+2026-11-24 09:00:04,817 WARNING ALERT: Daily check: Live Balance running. Presses today so far: .backup-20261104-164420 0, .backup-20261121-174115 0, .backup-20261121-180938 0, .backup-20261121-before-unreadable-fix 0, .backup-20261123-before-BR2611009-fix 0, .backup-20261123-before-cycle1-100th-fix 0, centre 0, left.backup-20261121-174115 0, left 0, right 0. No open problems.
+2026-11-24 09:10:08,053 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 09:16:17,041 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-24 09:28:24,622 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 09:32:39,797 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-24 09:43:35,579 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 11:12:29,393 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-24 11:23:25,793 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 11:25:43,588 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-24 11:36:37,651 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 11:43:54,972 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-24 11:55:50,931 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 13:20:43,788 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-24 13:33:44,668 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 13:56:27,645 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-24 14:13:27,140 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 14:31:38,560 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-24 15:16:05,568 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 15:17:27,482 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-24 15:28:23,527 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 17:00:53,654 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-24 17:22:42,549 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 17:25:43,767 INFO Live Balance stopped.
+2026-11-24 17:26:20,878 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-24 17:26:20,896 INFO starting recorder
+2026-11-24 17:26:20,908 INFO starting web
+2026-11-24 17:36:35,676 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 18:10:07,342 INFO Live Balance stopped.
+2026-11-24 18:10:07,447 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-24 18:10:07,448 INFO starting recorder
+2026-11-24 18:10:07,448 INFO starting web
+2026-11-24 18:20:18,813 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 19:01:10,383 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-24 19:32:51,608 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 19:33:01,619 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-24 19:37:31,783 WARNING ALERT: PROBLEM: Right balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-24 19:37:41,791 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-24 20:05:02,870 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-24 20:05:02,871 WARNING ALERT: OK again: Right balance display not found - fixed.
+2026-11-24 20:05:12,878 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-24 20:05:12,882 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-24 20:07:02,969 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-24 20:07:12,978 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-25 02:07:09,954 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-25 08:07:17,339 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-25 08:54:29,368 WARNING ALERT: OK again: Camera gives no picture - fixed.
+2026-11-25 09:00:06,721 WARNING ALERT: Daily check: Live Balance running. Presses today so far: .backup-20261104-164420 0, .backup-20261121-174115 0, .backup-20261121-180938 0, .backup-20261121-before-unreadable-fix 0, .backup-20261123-before-BR2611009-fix 0, .backup-20261123-before-cycle1-100th-fix 0, .backup-20261124-before-rtsp-fix 0, centre 0, left.backup-20261121-174115 0, left 0, right 0. No open problems.
+2026-11-25 09:11:40,586 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 09:33:06,473 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 09:47:13,704 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 10:02:34,195 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 10:13:39,900 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 11:03:52,590 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 11:14:45,209 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 11:15:15,223 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 11:34:19,524 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 11:35:30,721 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 11:46:24,644 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 13:10:21,336 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 13:21:32,921 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 13:39:17,257 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 13:57:50,674 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 14:09:28,666 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 14:20:12,972 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 14:25:09,521 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 14:40:45,929 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 16:28:30,783 INFO Live Balance stopped.
+2026-11-25 16:28:30,887 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-25 16:28:30,888 INFO starting recorder
+2026-11-25 16:28:30,889 INFO starting web
+2026-11-25 16:44:22,587 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 16:44:52,599 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 16:55:53,798 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 17:21:33,441 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 17:32:27,627 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 17:36:42,252 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 17:47:35,191 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 18:40:24,777 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 18:51:19,249 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.

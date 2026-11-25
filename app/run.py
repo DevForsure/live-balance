@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import logging
 import os
+import signal
 import socket
 import subprocess
 import sys
@@ -18,6 +19,10 @@ import threading
 import time
 from datetime import datetime
 from pathlib import Path
+
+if hasattr(time, "tzset"):
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    time.tzset()
 
 import alert
 
@@ -44,14 +49,47 @@ def launch(name: str) -> subprocess.Popen:
         path.replace(path.with_suffix(".log.1"))
     out = path.open("a", encoding="utf-8")
     log.info("starting %s", name)
+    env = dict(os.environ)
+    env.setdefault("TZ", "Asia/Kolkata")
     return subprocess.Popen([sys.executable, PARTS[name]], cwd=ROOT, stdout=out,
-                            stderr=subprocess.STDOUT, creationflags=NO_WINDOW)
+                            stderr=subprocess.STDOUT, creationflags=NO_WINDOW,
+                            start_new_session=(os.name != "nt"), env=env)
+
+
+def kill_pid_tree(pid: int) -> None:
+    """Stop a process and everything it started, on Windows or Linux."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True)
+        return
+    # On Linux each part runs in its own session (start_new_session in launch), so a signal
+    # to the group stops the whole part. Older launchers were not group leaders: for those,
+    # stop the children explicitly before the launcher itself.
+    try:
+        os.killpg(pid, 0)
+        grouped = True
+    except ProcessLookupError:
+        grouped = False
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        if grouped:
+            try:
+                os.killpg(pid, sig)
+            except ProcessLookupError:
+                return
+        else:
+            subprocess.run(["pkill", f"-{sig.name}", "-P", str(pid)], capture_output=True)
+            try:
+                os.kill(pid, sig)
+            except ProcessLookupError:
+                return
+        time.sleep(0.5)
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return
 
 
 def kill_tree(p: subprocess.Popen) -> None:
-    """The .venv pythonw.exe is a starter that runs the real Python as its child, so
-    terminate() alone leaves the real recorder running; /T ends both."""
-    subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True)
+    kill_pid_tree(p.pid)
 
 
 def newest_status() -> float:
@@ -95,15 +133,22 @@ def stop() -> None:
     if not PID_FILE.exists():
         sys.exit("Live Balance is not running.")
     pid = PID_FILE.read_text().strip()
-    # /T: the recorder and the batch page are child processes of the launcher
-    subprocess.run(["taskkill", "/PID", pid, "/T", "/F"], capture_output=True)
+    # The recorder and the batch page are child processes of the launcher
+    kill_pid_tree(int(pid))
     PID_FILE.unlink(missing_ok=True)
     print("Live Balance stopped.")
+
+
+def _sigterm(*_) -> None:
+    """systemd stop sends SIGTERM: turn it into the same clean shutdown as Ctrl+C."""
+    raise KeyboardInterrupt
 
 
 def main() -> None:
     if "--stop" in sys.argv:
         return stop()
+    if os.name != "nt":
+        signal.signal(signal.SIGTERM, _sigterm)
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     handlers = [logging.FileHandler(LOG_DIR / "run.log", encoding="utf-8")]
     if sys.stderr:  # None when started without a console (pythonw)

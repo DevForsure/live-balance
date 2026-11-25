@@ -1774,3 +1774,1616 @@ ConnectionAbortedError: [WinError 10053] An established connection was aborted b
 2026-11-10 16:12:48,653 INFO   on the network: http://192.168.1.10:8086/
 2026-11-10 16:12:48,653 INFO   on the network: http://DEVFORSURE:8086/
 2026-11-10 16:12:49,949 WARNING Product names not read from \\Home-pc\f\BATCHDTL\BATCHDTL.csv ([Errno 2] No such file or directory: '\\\\Home-pc\\f\\BATCHDTL\\BATCHDTL.csv'): using 0 names from the last good read
+2026-11-18 12:06:29,598 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-18 12:06:29,599 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-18 12:06:29,600 INFO   on the network: http://172.29.93.113:8086/
+2026-11-18 12:06:29,600 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-18 12:36:40,311 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-18 12:36:40,312 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-18 12:36:40,313 INFO   on the network: http://172.29.93.113:8086/
+2026-11-18 12:36:40,313 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-20 10:46:45,772 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-20 10:46:45,773 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-20 10:46:45,773 INFO   on the network: http://172.29.93.113:8086/
+2026-11-20 10:46:45,773 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-20 10:51:14,470 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-20 10:51:14,471 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-20 10:51:14,472 INFO   on the network: http://172.29.93.113:8086/
+2026-11-20 10:51:14,472 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-20 11:00:00,044 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-20 11:00:00,045 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-20 11:00:00,046 INFO   on the network: http://172.29.93.113:8086/
+2026-11-20 11:00:00,046 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-20 11:12:38,386 INFO PDF BR2611008 (Centre) cycles 1 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1.pdf
+2026-11-20 11:12:44,749 INFO PDF BR2611008 (Centre) cycles 1 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1.pdf
+2026-11-20 11:14:31,060 INFO PDF BR2611008 (Centre) cycles 1 at position 2 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1.pdf
+2026-11-20 11:14:54,598 INFO PDF BR2611008 (Centre) cycles 1 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1.pdf
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 37618)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-20 11:28:43,805 INFO PDF BR2611008 (Centre) cycles 1 at position 2 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1.pdf
+2026-11-20 11:30:21,484 INFO PDF BR2611008 (Centre) cycles 1 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1.pdf
+2026-11-20 11:31:02,172 INFO PDF BR2611008 (Centre) cycles 1 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1.pdf
+2026-11-20 11:35:07,291 INFO PDF BR2611008 (Centre) cycles 1 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1.pdf
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59938)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 53902)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 53536)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 46832)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 55612)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 55732)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 44526)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 43284)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 34870)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-20 11:46:49,098 INFO DELETED BR2611008 (Left) cycle 1 (2026-11-20T11:18:35.470, 3 presses) from 127.0.0.1
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 42862)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51850)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54262)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 48460)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 48534)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-20 12:13:51,724 INFO PDF BR2611008 (Centre) cycles 1 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1.pdf
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 43132)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 60716)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 48824)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 40912)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50446)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-20 12:50:39,636 INFO PDF BR2611008 (Centre) cycles 1-2-3-4 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1-2-3-4.pdf
+2026-11-20 12:54:23,674 INFO PDF BR2611008 (Centre) cycles 3 at position 2 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_3.pdf
+2026-11-20 12:54:34,627 INFO PDF BR2611008 (Centre) cycles 4 at position 3 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_4.pdf
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 48416)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-20 13:06:49,254 INFO PDF BR2611008 (Centre) cycles 1-2-3-4 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1-2-3-4.pdf
+2026-11-20 13:07:34,221 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-20 13:07:34,221 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-20 13:07:34,222 INFO   on the network: http://172.29.93.113:8086/
+2026-11-20 13:07:34,222 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-20 13:11:26,516 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-20 13:11:26,518 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-20 13:11:26,518 INFO   on the network: http://172.29.93.113:8086/
+2026-11-20 13:11:26,518 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-20 13:15:59,143 INFO PDF BR2611008 (Centre) cycles 1 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1.pdf
+2026-11-20 13:16:27,417 INFO PDF BR2611008 (Centre) cycles 1 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1.pdf
+2026-11-20 13:16:30,473 INFO PDF BR2611008 (Centre) cycles 1 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1.pdf
+2026-11-20 13:16:45,179 INFO PDF BR2611008 (Left) cycles 1-2 at position 2 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_left_cycle_1-2.pdf
+2026-11-20 13:16:47,702 INFO PDF BR2611008 (Left) cycles 1-2 at position 2 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_left_cycle_1-2.pdf
+2026-11-20 13:17:08,025 INFO PDF BR2611008 (Centre) cycles 2-3-4 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_2-3-4.pdf
+2026-11-20 13:17:09,842 INFO PDF BR2611008 (Centre) cycles 2-3-4 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_2-3-4.pdf
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59766)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59768)
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 686, in do_GET
+    return self._send(read_live(scale.live_dir / "live.jpg"), "image/jpeg")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 674, in _send
+    self.wfile.write(body)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/home/devforsure/projects/live-balance/app/web.py", line 688, in do_GET
+    return self._send(b"no live picture", "text/plain", 404)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devforsure/projects/live-balance/app/web.py", line 673, in _send
+    self.end_headers()
+  File "/usr/lib/python3.12/http/server.py", line 538, in end_headers
+    self.flush_headers()
+  File "/usr/lib/python3.12/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-21 11:02:42,925 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-21 11:02:42,931 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-21 11:02:42,932 INFO   on the network: http://192.168.29.146:8086/
+2026-11-21 11:02:42,932 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-21 17:02:59,690 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-21 17:02:59,693 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-21 17:02:59,693 INFO   on the network: http://192.168.29.146:8086/
+2026-11-21 17:02:59,693 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-21 17:19:20,448 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-21 17:19:20,452 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-21 17:19:20,452 INFO   on the network: http://192.168.29.146:8086/
+2026-11-21 17:19:20,452 INFO   on the network: http://DEVFORSURE:8086/
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+Traceback (most recent call last):
+  File "/home/devforsure/projects/live-balance/app/web.py", line 26, in <module>
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+2026-11-21 17:47:43,062 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-21 17:47:43,066 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-21 17:47:43,067 INFO   on the network: http://192.168.29.146:8086/
+2026-11-21 17:47:43,067 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-21 17:48:19,912 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-21 17:48:19,915 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-21 17:48:19,916 INFO   on the network: http://192.168.29.146:8086/
+2026-11-21 17:48:19,916 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-21 18:27:42,438 INFO PDF BR2611008 (Centre) cycles 1 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1.pdf
+2026-11-21 18:27:46,143 INFO PDF BR2611008 (Centre) cycles 1 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_1.pdf
+2026-11-21 18:28:03,910 INFO PDF BR2611008 (Left) cycles 1-2 at position 2 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_left_cycle_1-2.pdf
+2026-11-21 18:28:06,284 INFO PDF BR2611008 (Left) cycles 1-2 at position 2 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_left_cycle_1-2.pdf
+2026-11-21 18:28:22,332 INFO PDF BR2611008 (Centre) cycles 2-3-4 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_2-3-4.pdf
+2026-11-21 18:28:25,345 INFO PDF BR2611008 (Centre) cycles 2-3-4 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_cycle_2-3-4.pdf
+2026-11-21 18:31:27,326 INFO PDF BR2611008 (Left) cycles 1-2 at position 2 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_left_cycle_1-2.pdf
+2026-11-21 18:31:54,725 INFO PDF BR2611008 (Left) cycles 1-2 at position 2 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611008_left_cycle_1-2.pdf
+2026-11-21 18:45:01,934 INFO PDF BR2611010 (Centre) cycles 1-2-3 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611010_cycle_1-2-3.pdf
+2026-11-21 18:45:53,926 INFO PDF BR2611010 (Centre) cycles 1-2-3 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611010_cycle_1-2-3.pdf
+2026-11-21 18:45:57,594 INFO PDF BR2611010 (Centre) cycles 1-2-3 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611010_cycle_1-2-3.pdf
+2026-11-21 18:47:14,658 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-21 18:47:14,661 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-21 18:47:14,662 INFO   on the network: http://192.168.29.146:8086/
+2026-11-21 18:47:14,662 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-21 18:49:07,144 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-21 18:49:07,147 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-21 18:49:07,148 INFO   on the network: http://192.168.29.146:8086/
+2026-11-21 18:49:07,148 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-23 17:15:08,984 INFO PDF BR2611009 (Centre) cycles 1-2 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611009_cycle_1-2.pdf
+2026-11-23 17:15:19,551 INFO PDF BR2611009 (Centre) cycles 1-2 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611009_cycle_1-2.pdf
+2026-11-24 17:26:21,829 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-24 17:26:21,830 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-24 17:26:21,830 INFO   on the network: http://172.29.93.113:8086/
+2026-11-24 17:26:21,830 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-24 18:10:07,775 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-24 18:10:07,776 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-24 18:10:07,777 INFO   on the network: http://172.29.93.113:8086/
+2026-11-24 18:10:07,777 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-25 16:27:33,374 INFO PDF BR2611009 (Centre) cycles 3-4-5-9 at position 3 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611009_cycle_3-4-5-9.pdf
+2026-11-25 16:28:31,210 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-25 16:28:31,211 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-25 16:28:31,212 INFO   on the network: http://172.29.93.113:8086/
+2026-11-25 16:28:31,212 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-25 17:29:05,975 INFO DELETED BR2611009 (Centre) cycle 2 (2026-11-23T09:18:29.311, 101 presses) from 172.29.80.1

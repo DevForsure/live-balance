@@ -16,11 +16,16 @@ import html
 import importlib
 import json
 import logging
+import os
 import re
 import socket
 import threading
 import time
 from datetime import datetime
+
+if hasattr(time, "tzset"):
+    os.environ.setdefault("TZ", "Asia/Kolkata")
+    time.tzset()
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlparse

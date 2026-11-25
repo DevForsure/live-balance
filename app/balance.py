@@ -285,7 +285,7 @@ ON_FRACTION = 0.25     # share of a zone that must be ink for the segment to be 
 # A lit horizontal bar fills at least one whole row of its narrow zone; stroke ends,
 # blur or the inside of a "0" never do (averaging made 0/8 and 1/7 too close to call).
 HORIZONTAL = ("a", "d", "g")
-BAR_FRACTION = 0.75    # share of the fullest row in a horizontal zone that must be ink
+BAR_FRACTION = 0.50    # share of the fullest row in a horizontal zone that must be ink (lit >= 0.60, unlit <= 0.13)
 BLANK_FRACTION = 0.03  # a cell with less ink than this is an unlit leading digit
 UPSCALE = 4.0
 _THRESHOLDS = np.array([BAR_FRACTION if k in HORIZONTAL else ON_FRACTION for k in ZONES])
@@ -379,6 +379,48 @@ def read_weight(patch: np.ndarray, scale: Scale, radius: int = 2, min_votes: int
         return None
     (text, n), *rest = votes.most_common(2)
     centre = read_at(patch, scale)
+    if centre is not None and centre == text:
+        return text if n >= min_votes else None
     if n < min_votes or (rest and rest[0][1] * 2 >= n) or (centre is not None and centre != text):
         return None
     return text
+
+
+def robust_read_weight(patch: np.ndarray, scale: Scale) -> str | None:
+    """Read weight with fallback to relaxed shift voting and CLAHE adaptive contrast
+    for frames with difficult lighting, glare, or low display contrast."""
+    w = read_weight(patch, scale, radius=2, min_votes=3)
+    if w is not None:
+        return w
+    # 1. Relax voting threshold slightly (radius 3, min_votes 2)
+    w = read_weight(patch, scale, radius=3, min_votes=2)
+    if w is not None:
+        return w
+    # 2. Try CLAHE adaptive contrast on the display crop
+    _, _, roi_w, roi_h = scale.roi
+    x = y = PATCH_PAD
+    crop = patch[y:y + roi_h, x:x + roi_w]
+    gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY) if crop.ndim == 3 else crop
+    clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8))
+    enhanced = clahe.apply(gray)
+    k = max(3, int(round(roi_h * 0.35))) | 1
+    blackhat = cv2.morphologyEx(enhanced, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_RECT, (k, k)))
+    _, binary = cv2.threshold(blackhat, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    line_len = max(3, binary.shape[1] // 4)
+    lines = cv2.morphologyEx(binary, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (line_len, 1)))
+    lines = cv2.dilate(lines, cv2.getStructuringElement(cv2.MORPH_RECT, (1, 5)))
+    mask = cv2.subtract(binary, lines)
+    cells = [read_cell(c) for c in digit_cells(mask, scale)]
+    if None not in cells:
+        digits = "".join(cells).lstrip()
+        d = scale.decimals
+        if " " not in digits and len(digits) > d:
+            text = f"{digits[:-d]}.{digits[-d:]}"
+            if scale.minus:
+                mh, mw = mask.shape
+                x0, x1, y0, y1 = scale.minus
+                if (mask[int(y0 * mh):int(y1 * mh), int(x0 * mw):int(x1 * mw)] / 255).mean(axis=1).max() >= MINUS_FRACTION:
+                    text = "-" + text
+            return text if float(text) <= scale.capacity else None
+    return None
+

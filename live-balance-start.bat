@@ -5,7 +5,7 @@ REM "live-balance-start.bat quiet" skips opening the browser (used at Windows lo
 cd /d "%~dp0"
 if not exist .venv\Scripts\pythonw.exe (
     echo Not set up yet - run setup.bat first.
-    pause
+    if /i not "%~1"=="quiet" pause
     exit /b 1
 )
 start "" .venv\Scripts\pythonw.exe app\run.py

@@ -1,0 +1,8 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+data/run.pid
+data/reports/
+data/logs/*.log*
+live-balance-boot.cmd
