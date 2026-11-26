@@ -3387,3 +3387,31 @@ NameError: name 'os' is not defined. Did you forget to import 'os'?
 2026-11-25 16:28:31,212 INFO   on the network: http://172.29.93.113:8086/
 2026-11-25 16:28:31,212 INFO   on the network: http://DEVFORSURE:8086/
 2026-11-25 17:29:05,975 INFO DELETED BR2611009 (Centre) cycle 2 (2026-11-23T09:18:29.311, 101 presses) from 172.29.80.1
+2026-11-26 16:52:00,544 INFO DELETED WB2610010 (Centre) cycle 4 (2026-11-02T13:22:07.332, 94 presses) from 172.29.80.1
+2026-11-26 16:52:11,264 INFO DELETED WB2610010 (Centre) cycle 4 (2026-11-02T13:53:14.450, 100 presses) from 172.29.80.1
+2026-11-26 16:52:20,207 INFO DELETED WB2610010 (Centre) cycle 9 (2026-11-02T18:25:03.526, 98 presses) from 172.29.80.1
+2026-11-26 16:52:28,087 INFO DELETED WB2610010 (Centre) cycle 18 (2026-11-03T18:25:04.642, 107 presses) from 172.29.80.1
+2026-11-26 16:52:34,230 INFO DELETED WB2610010 (Centre) cycle 24 (2026-11-04T17:18:27.873, 14 presses) from 172.29.80.1
+2026-11-26 16:57:58,114 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-26 16:57:58,116 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-26 16:57:58,117 INFO   on the network: http://172.29.93.113:8086/
+2026-11-26 16:57:58,117 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-26 17:07:14,329 INFO PDF BR2611009 (Centre) cycles 1-3-4-5-6-7-8-9-10-11-12-13-14 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611009_cycle_1-3-4-5-6-7-8-9-10-11-12-13-14.pdf
+2026-11-26 17:15:43,845 WARNING Product names not read from //Home-pc/f/BATCHDTL/BATCHDTL.csv ([Errno 2] No such file or directory: '//Home-pc/f/BATCHDTL/BATCHDTL.csv'): using 0 names from the last good read
+2026-11-26 17:15:43,846 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-26 17:15:43,847 INFO   on the network: http://172.29.93.113:8086/
+2026-11-26 17:15:43,847 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-26 17:18:35,544 INFO DELETED uncounted (Centre) (2026-11-04T17:18:35.443, 65 presses) from 172.29.80.1
+2026-11-26 17:18:48,642 INFO DELETED uncounted (Centre) (2026-11-04T17:18:30.554, 2 presses) from 172.29.80.1
+2026-11-26 17:18:57,625 INFO DELETED uncounted (Centre) (2026-11-04T09:02:50.498, 1 presses) from 172.29.80.1
+2026-11-26 17:18:59,593 INFO DELETED uncounted (Centre) (2026-10-31T09:07:39.435, 3 presses) from 172.29.80.1
+2026-11-26 17:19:01,151 INFO DELETED uncounted (Centre) (2026-10-29T16:14:56.301, 4 presses) from 172.29.80.1
+2026-11-26 17:19:02,588 INFO DELETED uncounted (Centre) (2026-10-27T11:15:55.787, 96 presses) from 172.29.80.1
+2026-11-26 17:19:03,944 INFO DELETED uncounted (Centre) (2026-10-27T10:55:30.952, 95 presses) from 172.29.80.1
+2026-11-26 17:19:05,275 INFO DELETED uncounted (Centre) (2026-10-26T18:52:11.482, 11 presses) from 172.29.80.1
+2026-11-26 17:37:08,689 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-11-26 17:37:08,692 INFO   on the network: http://172.29.93.113:8086/
+2026-11-26 17:37:08,692 INFO   on the network: http://DEVFORSURE:8086/
+2026-11-26 17:37:09,050 INFO Product names: 208 batches from //192.168.29.34/f/BATCHDTL/BATCHDTL.csv
+2026-11-26 17:40:06,273 INFO PDF BR2611009 (Centre) cycles 2-3-4-5-6-7-8-9-10-11 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611009_cycle_2-3-4-5-6-7-8-9-10-11.pdf
+2026-11-26 17:42:02,320 INFO PDF BR2611009 (Centre) cycles 2-3-4-5-6-7-8-9-10-11 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2611009_cycle_2-3-4-5-6-7-8-9-10-11.pdf

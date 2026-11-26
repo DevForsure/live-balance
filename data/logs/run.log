@@ -925,3 +925,50 @@
 2026-11-25 17:47:35,191 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
 2026-11-25 18:40:24,777 WARNING ALERT: OK again: Left balance display not found - fixed.
 2026-11-25 18:51:19,249 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 18:54:03,472 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 19:05:04,426 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 19:17:15,828 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 19:28:01,527 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-25 20:01:25,932 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-25 20:03:28,060 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-26 02:03:36,105 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-26 08:03:42,535 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-26 08:45:53,472 WARNING ALERT: OK again: Camera gives no picture - fixed.
+2026-11-26 08:56:59,823 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 08:58:31,059 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 09:00:03,970 WARNING ALERT: Daily check: Live Balance running. Presses today so far: centre 105, left 0, right 1. No open problems.
+2026-11-26 09:08:59,329 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 09:13:38,174 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 09:38:52,914 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 09:47:48,310 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 10:08:56,128 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 11:02:27,277 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 11:25:18,625 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 11:32:05,400 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 11:48:27,788 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 11:51:01,445 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 12:05:48,634 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 13:04:28,285 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 13:25:28,532 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 13:29:53,790 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 13:40:55,152 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 13:45:42,251 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 13:56:37,783 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 16:04:10,916 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 16:14:27,253 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 16:21:39,186 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 16:35:34,538 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 16:36:25,486 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 16:46:45,518 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 16:57:57,751 INFO Live Balance stopped.
+2026-11-26 16:57:57,849 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-26 16:57:57,851 INFO starting recorder
+2026-11-26 16:57:57,852 INFO starting web
+2026-11-26 17:08:18,704 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 17:15:38,640 WARNING web stopped (exit code -15) - restarting in 5 s
+2026-11-26 17:15:38,640 WARNING ALERT: Batch page crashed and was restarted automatically. Details: data/logs/web.log
+2026-11-26 17:15:43,642 INFO starting web
+2026-11-26 17:20:41,052 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 17:33:33,063 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 17:37:03,429 WARNING web stopped (exit code -15) - restarting in 5 s
+2026-11-26 17:37:08,434 INFO starting web

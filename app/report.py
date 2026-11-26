@@ -25,11 +25,13 @@ Allowable tolerance depends on the average weight (ported from v1):
 
 from __future__ import annotations
 
+import base64
 import csv
 import math
 import os
 import statistics
 import struct
+import subprocess
 import time
 from collections import Counter
 from dataclasses import dataclass, field
@@ -53,6 +55,9 @@ NOT_TABLETS = {"rejected_repeat"}
 # after a 3-minute pause, 65 mg tablets). Not a tablet; the next tablet counts from it.
 NOTHING_ADDED = 0.4
 NEW_CYCLE_TABLETS = 2.5  # a drop to below this many tablets' weight = re-tared
+STRAY_AFTER_COMPLETE_SEC = 3600  # 1 h after a 100-tablet cycle, an unreadable press with no batch is stray
+ORPHAN_GAP_SEC = 600             # 10 min gap after an unreadable-only, no-batch cycle starts a fresh cycle
+ZERO_TARE_G = 0.001              # empty-pan reading (0.000 g) starts a fresh cycle after leading unreadables
 
 # PDF layout (mm). A cycle: two header lines, the balance readings (g), the method line,
 # the tablet weights (mg), the totals line. The batch page mirrors place() in JavaScript
@@ -237,10 +242,28 @@ def batches(presses_csv: Path) -> dict[str, list[dict]]:
     return split_log(presses_csv)[0]
 
 
+def _read_product_bytes(path: Path) -> bytes:
+    """Read a local/mounted file directly, or via Windows PowerShell on WSL for UNC shares."""
+    try:
+        return path.read_bytes()
+    except FileNotFoundError:
+        s = str(path).replace("\\", "/")
+        ps = Path("/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe")
+        if os.name == "posix" and s.startswith("//") and ps.exists():
+            unc = ("\\\\" + s.lstrip("/").replace("/", "\\")).replace("'", "''")
+            out = subprocess.check_output(
+                [str(ps), "-NoProfile", "-Command",
+                 f"[Convert]::ToBase64String([IO.File]::ReadAllBytes('{unc}'))"],
+                timeout=15, stderr=subprocess.PIPE,
+            )
+            return base64.b64decode(out.strip())
+        raise
+
+
 def read_product_names(path: Path) -> dict[str, str]:
     """Batch number -> product name from the batch list. Despite its .csv name it is a
     dBase table (columns B_NO, P_NAME); anything else raises, so the caller falls back."""
-    data = path.read_bytes()
+    data = _read_product_bytes(path)
     if data[0] != 0x03:
         raise ValueError(f"{path} is not a dBase table")
     count, header_len, record_len = struct.unpack("<IHH", data[4:12])
@@ -275,17 +298,22 @@ def latest_tablet_count(presses_csv: Path) -> int | None:
 
 
 def delete_cycle(presses_csv: Path, batch: str, cid: str, archive_csv: Path, by: str) -> int:
-    """Move one cycle's presses (cycle_id `cid` of `batch`) out of the press log into
-    archive_csv, stamped with when and by whom; later cycles are renumbered by
-    themselves. Returns the number of presses moved, 0 if there is no such cycle.
+    """Move one cycle's presses (cycle_id `cid` of `batch`, or first press_time when
+    `batch == ""` for an uncounted cycle) out of the press log into archive_csv,
+    stamped with when and by whom; later cycles are renumbered by themselves. Returns
+    the number of presses moved, 0 if there is no such cycle.
 
     The recorder may append a press at any moment, so the log is only replaced when it
     has not changed since it was read; otherwise it is read again."""
     for _ in range(20):
         before = presses_csv.stat()
         fields, rows = read_log(presses_csv)
-        target = next((c for c in split_cycles(group_cycles(rows)[0].get(batch, []))
-                       if (rep := build(batch, c)).tablets and cycle_id(rep) == cid), None)
+        groups, uncounted = group_cycles(rows)
+        if batch:
+            target = next((c for c in split_cycles(groups.get(batch, []))
+                           if (rep := build(batch, c)).tablets and cycle_id(rep) == cid), None)
+        else:
+            target = next((c for c in uncounted if c and c[0]["press_time"] == cid), None)
         if target is None:
             return 0
         times = {r["press_time"] for r in target}
@@ -321,18 +349,45 @@ def split_cycles(rows: list[dict]) -> list[list[dict]]:
     NEW_CYCLE_TABLETS tablets' weight, or by more than that (the next batch's tablet can
     weigh more than 2.5 of this one's: 190 mg after 67 mg tablets, seen live). A smaller
     drop (a tablet taken off mid-cycle) stays in the cycle and shows up as a tablet
-    outside limits."""
+    outside limits.
+
+    Also isolates stray unreadable/no-batch presses (e.g. cleaning bumps while powered
+    off) after a completed 100-tablet cycle, without splitting mid-cycle pauses or
+    pulling a following cycle's opening presses into the orphan cycle."""
     cycles: list[list[dict]] = []
-    last, n = None, 0  # last reading in this cycle, tablets in it
+    last, n, tablets_n, cyc_has_batch = None, 0, 0, False
+    prev_t: datetime | None = None
     for r in sorted(rows, key=lambda r: r["press_time"]):
+        t = datetime.fromisoformat(r["press_time"])
         w = float(r["weight"]) if r["weight"] else None
-        if (not cycles or (w is not None and last is not None and n and w < last
-                           and (w < NEW_CYCLE_TABLETS * last / n or last - w > NEW_CYCLE_TABLETS * last / n))):
+        has_batch = bool(r.get("batch"))
+        if not cycles:
+            start_new = True
+        else:
+            gap = (t - prev_t).total_seconds()
+            retared = (
+                w is not None and last is not None and n and w < last
+                and (w < NEW_CYCLE_TABLETS * last / n or last - w > NEW_CYCLE_TABLETS * last / n)
+            )
+            stray_after_full = (
+                tablets_n >= max(CYCLE_SIZES) and gap >= STRAY_AFTER_COMPLETE_SEC
+                and w is None and not has_batch
+            )
+            after_orphan = (
+                last is None and not cyc_has_batch
+                and ((w is not None and abs(w) <= ZERO_TARE_G) or gap >= ORPHAN_GAP_SEC)
+            )
+            start_new = retared or stray_after_full or after_orphan
+        if start_new:
             cycles.append([])
-            last, n = None, 0
+            last, n, tablets_n, cyc_has_batch = None, 0, 0, False
         cycles[-1].append(r)
+        prev_t = t
+        cyc_has_batch = cyc_has_batch or has_batch
         if r["status"] not in NOT_TABLETS:
             n += 1
+            if w is None or abs(w) > ZERO_TARE_G:
+                tablets_n += 1
             last = w if w is not None else last
     return cycles
 

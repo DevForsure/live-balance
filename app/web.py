@@ -40,7 +40,10 @@ HOST, PORT = "0.0.0.0", 8086   # 127.0.0.1 = this PC only
 REPORT_DIR = ROOT / "data" / "reports"
 PRINTS_JSON = "prints.json"    # in REPORT_DIR
 IN_PROGRESS_SEC = 600          # an unfinished cycle pressed this recently is still being weighed
-PRODUCT_LIST = Path("//Home-pc/f/BATCHDTL/BATCHDTL.csv")  # batch number -> product name, on another PC
+_RAW_PRODUCT_LIST = (dotenv_values(ROOT / ".env").get("LB_PRODUCT_LIST")
+                     or os.getenv("LB_PRODUCT_LIST")
+                     or "//192.168.29.34/f/BATCHDTL/BATCHDTL.csv")
+PRODUCT_LIST = Path(_RAW_PRODUCT_LIST.replace("\\", "/"))  # batch number -> product name, on another PC
 PRODUCT_EVERY_SEC = 60
 
 log = logging.getLogger("web")
@@ -267,9 +270,15 @@ document.querySelectorAll('form.batchform').forEach(form => {
 const search = document.querySelector('.search');
 search.addEventListener('input', () => {
   const q = search.value.trim().toUpperCase();
+  let opened = false;
   document.querySelectorAll('details.batch').forEach(d => {
-    d.hidden = q && !d.dataset.key.toUpperCase().includes(q); if (q && !d.hidden) d.open = true; });
+    d.hidden = q && !d.dataset.key.toUpperCase().includes(q);
+    if (q && !d.hidden && !opened) { d.open = true; opened = true; }
+  });
 });
+document.querySelectorAll('details.batch').forEach(d => d.addEventListener('toggle', () => {
+  if (d.open) document.querySelectorAll('details.batch[open]').forEach(o => { if (o !== d) o.open = false; });
+}));
 search.addEventListener('keydown', e => { if (e.key === 'Escape') { search.value = ''; search.dispatchEvent(new Event('input')); } });
 // Live panel: picture + health checks from the recorder, once a second
 const cam = document.querySelector('.cam'), checks = document.querySelector('.checks'), upd = document.querySelector('.upd');
@@ -457,10 +466,10 @@ def cycle_row(i: int, key: str, rep: report.BatchReport, reps: list, live: bool,
 </div>"""
 
 
-def card(i: int, key: str, rows: list[dict], prints: list[dict], now: datetime, scale: balance.Scale) -> str:
+def card(i: int, key: str, rows: list[dict], prints: list[dict], now: datetime, scale: balance.Scale) -> tuple[str, int]:
     reps = report.build_cycles(key, rows)
     if not reps:
-        return ""
+        return "", -1
     # prints from before there was more than one balance have no "balance": all centre
     mine = [p for p in prints if p.get("batch") == key and p.get("balance", "centre") == scale.key]
     made = {}  # cycle id -> when it was last put in a PDF
@@ -509,8 +518,8 @@ def card(i: int, key: str, rows: list[dict], prints: list[dict], now: datetime, 
         state = f'<span class="chip ok">{pending} ready to print</span>'
     else:
         state = '<span class="chip done">all cycles in a PDF</span>'
-    is_open = " open" if (i == 0 or pending or live_last) else ""
-    return f"""<details class="batch" data-key="{esc(key)}"{is_open}>
+    prio = 3 if live_last else 2 if pending else (1 if i == 0 else 0)
+    return f"""<details class="batch" name="batch-accordion" data-key="{esc(key)}"%OPEN%>
 <summary>{title}<span class="meta">{len(reps)} cycle{'s' if len(reps) > 1 else ''} &middot; {days} &middot; last press {d1:%H:%M}</span>
   <span class="state">{state}</span></summary>
 <form class="batchform" method="get" action="/pdf" target="_blank">
@@ -534,7 +543,7 @@ def card(i: int, key: str, rows: list[dict], prints: list[dict], now: datetime, 
     <button class="go" type="submit">Make PDF</button>
     <p class="tip">Print at 100% (Actual size) so positions line up on a part-printed sheet.</p>
   </div>
-</div></form></details>"""
+</div></form></details>""", prio
 
 
 def read_live(path: Path) -> bytes:
@@ -610,10 +619,14 @@ def uncounted_note(cycles: list[list[dict]], now: datetime) -> str:
     for cyc in sorted(cycles, key=lambda c: c[0]["press_time"], reverse=True):
         t0, t1 = (datetime.fromisoformat(cyc[i]["press_time"]) for i in (0, -1))
         presses = sum(r["status"] not in report.NOT_TABLETS for r in cyc)
-        why = ("being weighed, batch sheet not read yet" if (now - t1).total_seconds() < IN_PROGRESS_SEC
-               else "no batch sheet seen")
+        live = (now - t1).total_seconds() < IN_PROGRESS_SEC
+        why = "being weighed, batch sheet not read yet" if live else "no batch sheet seen"
+        label = f"Not counted - {t0:%d-%m-%Y %H:%M}-{t1:%H:%M} - {presses} press{'es' if presses != 1 else ''}"
+        del_btn = ("" if live else
+                   f' &middot; <button type="button" class="del" data-batch="" data-cid="{esc(cyc[0]["press_time"])}" '
+                   f'data-label="{esc(label)}">Delete cycle</button>')
         items.append(f"<li>{t0:%d-%m-%Y %H:%M}&ndash;{t1:%H:%M} &middot; {presses} press"
-                     f"{'es' if presses != 1 else ''} &middot; {why}</li>")
+                     f"{'es' if presses != 1 else ''} &middot; {why}{del_btn}</li>")
     if not items:
         return ""
     return (f'<section class="uncounted"><h2>Not counted ({len(items)} cycle{"s" if len(items) > 1 else ""})</h2>'
@@ -640,7 +653,9 @@ def render(scale: balance.Scale, message: str = "", ok: bool = False) -> str:
     groups, uncounted = report.split_log(scale.press_csv)
     prints, now = load_prints(), datetime.now()
     order = sorted(groups.items(), key=lambda kv: kv[1][-1]["press_time"], reverse=True)
-    cards = "".join(card(i, k, rows, prints, now, scale) for i, (k, rows) in enumerate(order))
+    built = [card(i, k, rows, prints, now, scale) for i, (k, rows) in enumerate(order)]
+    best = max((idx for idx, (_, p) in enumerate(built) if p >= 0), key=lambda idx: built[idx][1], default=-1)
+    cards = "".join(html_c.replace("%OPEN%", " open" if idx == best else "", 1) for idx, (html_c, _) in enumerate(built))
     cards = (f'<aside class="side">{LIVE_PANEL}</aside><section class="batches" aria-label="Batches">'
              + (cards or '<p class="empty">No batches yet. Weigh with the batch sheet '
                          'beside the balance; batches show up here.</p>')
@@ -729,13 +744,30 @@ class Handler(BaseHTTPRequestHandler):
         batch, cid, scale = form.get("batch", ""), form.get("cid", ""), scale_of(form)
         result = {"err": "Not deleted: type delete to confirm."}
         if form.get("confirm", "").strip().lower() == "delete":  # checked here too, not only in the browser
-            reps = report.build_cycles(batch, report.batches(scale.press_csv).get(batch, []))
-            rep = next((r for r in reps if report.cycle_id(r) == cid), None)
-            if rep is None:
-                result = {"err": "Not deleted: that cycle is no longer in the log (already deleted?)."}
-            elif (not rep.complete and rep is reps[-1]
-                  and (datetime.now() - rep.tablets[-1].time).total_seconds() < IN_PROGRESS_SEC):
-                result = {"err": f"Not deleted: cycle {rep.cycle} of {batch} is still being weighed."}
+            err, done_fmt, log_label = None, "", ""
+            if batch:
+                reps = report.build_cycles(batch, report.batches(scale.press_csv).get(batch, []))
+                rep = next((r for r in reps if report.cycle_id(r) == cid), None)
+                if rep is None:
+                    err = "Not deleted: that cycle is no longer in the log (already deleted?)."
+                elif (not rep.complete and rep is reps[-1]
+                      and (datetime.now() - rep.tablets[-1].time).total_seconds() < IN_PROGRESS_SEC):
+                    err = f"Not deleted: cycle {rep.cycle} of {batch} is still being weighed."
+                else:
+                    log_label = f"{batch} ({scale.name}) cycle {rep.cycle}"
+                    done_fmt = (f"Deleted cycle {rep.cycle} of {batch} ({{moved}} presses moved to "
+                                f"data/{scale.deleted_csv.name}). The cycles after it are renumbered.")
+            else:
+                cyc = next((c for c in report.split_log(scale.press_csv)[1] if c and c[0]["press_time"] == cid), None)
+                if cyc is None:
+                    err = "Not deleted: that cycle is no longer in the log (already deleted?)."
+                elif (datetime.now() - datetime.fromisoformat(cyc[-1]["press_time"])).total_seconds() < IN_PROGRESS_SEC:
+                    err = "Not deleted: that cycle is still being weighed."
+                else:
+                    log_label = f"uncounted ({scale.name})"
+                    done_fmt = f"Deleted not-counted cycle ({{moved}} presses moved to data/{scale.deleted_csv.name})."
+            if err:
+                result = {"err": err}
             else:
                 try:
                     moved = report.delete_cycle(scale.press_csv, batch, cid, scale.deleted_csv,
@@ -743,10 +775,8 @@ class Handler(BaseHTTPRequestHandler):
                 except RuntimeError as e:
                     moved, result = 0, {"err": f"Not deleted: {e}."}
                 if moved:
-                    log.info("DELETED %s (%s) cycle %d (%s, %d presses) from %s", batch, scale.name, rep.cycle,
-                             cid, moved, self.client_address[0])
-                    result = {"done": f"Deleted cycle {rep.cycle} of {batch} ({moved} presses moved to "
-                                      f"data/{scale.deleted_csv.name}). The cycles after it are renumbered."}
+                    log.info("DELETED %s (%s, %d presses) from %s", log_label, cid, moved, self.client_address[0])
+                    result = {"done": done_fmt.format(moved=moved)}
         # back to the page: a refresh there cannot repeat the delete
         self.send_response(303)
         self.send_header("Location", "/?" + urlencode({"b": scale.key, **result}))
