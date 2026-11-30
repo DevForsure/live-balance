@@ -972,3 +972,84 @@
 2026-11-26 17:33:33,063 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
 2026-11-26 17:37:03,429 WARNING web stopped (exit code -15) - restarting in 5 s
 2026-11-26 17:37:08,434 INFO starting web
+2026-11-26 17:48:34,351 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 18:15:40,742 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 18:18:42,459 INFO Live Balance stopped.
+2026-11-26 18:18:42,557 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-26 18:18:42,558 INFO starting recorder
+2026-11-26 18:18:42,558 INFO starting web
+2026-11-26 18:29:04,112 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 18:29:54,396 INFO Live Balance stopped.
+2026-11-26 18:29:54,470 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-26 18:29:54,471 INFO starting recorder
+2026-11-26 18:29:54,472 INFO starting web
+2026-11-26 18:40:09,700 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 19:08:18,451 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 19:29:45,221 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-26 19:29:55,229 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-26 20:18:50,043 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-26 20:19:00,050 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-26 20:20:52,069 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-26 20:21:05,004 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-11-27 02:21:00,072 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-27 08:21:08,163 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-27 08:53:51,799 WARNING ALERT: OK again: Camera gives no picture - fixed.
+2026-11-27 09:00:06,218 WARNING ALERT: Daily check: Live Balance running. Presses today so far: centre 0, left 0, right 0. No open problems.
+2026-11-27 09:05:39,333 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-27 09:53:37,684 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-27 10:04:35,165 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-27 10:21:17,944 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-27 10:51:31,622 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-27 11:35:22,508 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-27 11:58:34,899 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-27 14:31:47,251 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-27 14:46:41,521 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-27 15:36:58,028 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-27 15:48:01,490 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-27 15:51:08,224 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-27 16:08:52,432 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-27 20:23:24,292 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-27 20:25:27,124 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-28 02:25:36,050 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-28 08:25:48,913 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-28 08:53:02,521 WARNING ALERT: OK again: Camera gives no picture - fixed.
+2026-11-28 09:00:08,934 WARNING ALERT: Daily check: Live Balance running. Presses today so far: centre 0, left 0, right 0. No open problems.
+2026-11-28 09:03:04,688 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-28 09:20:12,213 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-28 09:31:19,224 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-28 09:53:41,242 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-28 10:03:55,307 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-28 10:06:20,133 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-28 10:16:33,259 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-28 10:42:21,967 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-28 11:03:50,417 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-28 11:53:07,726 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-28 12:06:57,908 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-28 17:07:40,659 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-28 17:42:51,607 INFO Live Balance stopped.
+2026-11-28 17:42:51,753 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-28 17:42:51,754 INFO starting recorder
+2026-11-28 17:42:51,754 INFO starting web
+2026-11-28 19:23:41,395 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-28 19:37:41,231 WARNING ALERT: PROBLEM: Right balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-28 19:39:46,012 WARNING ALERT: OK again: Right balance display not found - fixed.
+2026-11-28 19:49:16,231 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-28 19:51:52,027 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-29 01:51:57,610 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-29 07:52:00,715 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-29 09:00:05,002 WARNING ALERT: Daily check: Live Balance running. Presses today so far: centre 0, left 0, right 0. Open problems: Camera gives no picture
+2026-11-29 09:15:29,666 WARNING ALERT: OK again: Camera gives no picture - fixed.
+2026-11-29 18:27:49,706 WARNING ALERT: PROBLEM: Right balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-29 18:29:11,623 WARNING ALERT: OK again: Right balance display not found - fixed.
+2026-11-29 18:39:13,322 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-11-29 18:49:39,444 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-11-29 18:49:40,006 WARNING alert not delivered: Telegram: <urlopen error [Errno 101] Network is unreachable>
+2026-11-29 18:59:09,577 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-30 00:59:14,856 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-30 06:59:21,654 WARNING ALERT: PROBLEM: Camera gives no picture - presses are NOT being recorded. Check the camera/NVR and its network cable.
+2026-11-30 08:55:28,496 WARNING ALERT: OK again: Camera gives no picture - fixed.
+2026-11-30 09:00:00,071 WARNING ALERT: Daily check: Live Balance running. Presses today so far: centre 0, left 0, right 0. No open problems.
+2026-11-30 15:55:18,987 INFO Live Balance stopped.
+2026-11-30 15:55:19,101 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-11-30 15:55:19,102 INFO starting recorder
+2026-11-30 15:55:19,102 INFO starting web

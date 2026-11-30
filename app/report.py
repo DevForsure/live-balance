@@ -371,7 +371,7 @@ def split_cycles(rows: list[dict]) -> list[list[dict]]:
             )
             stray_after_full = (
                 tablets_n >= max(CYCLE_SIZES) and gap >= STRAY_AFTER_COMPLETE_SEC
-                and w is None and not has_batch
+                and not has_batch
             )
             after_orphan = (
                 last is None and not cyc_has_batch

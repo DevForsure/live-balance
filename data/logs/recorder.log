@@ -1,40 +1,14 @@
-2026-11-26 16:57:58,041 INFO Connecting to rtsp://***@192.168.29.20:554/cam/realmonitor?channel=4&subtype=0
-2026-11-26 16:57:58,053 INFO Left balance crop: x=171 y=170 w=489 h=771
-2026-11-26 16:57:58,070 INFO Centre balance crop: x=670 y=240 w=549 h=744
-2026-11-26 16:57:58,102 INFO Right balance crop: x=1186 y=216 w=555 h=762
-2026-11-26 16:57:58,138 INFO Recording: Left, Centre, Right. Ctrl+C to stop.
-2026-11-26 16:57:59,615 INFO RTSP connected
-2026-11-26 16:58:00,389 INFO Centre balance moved: offset (-158, -77) px, rotation +0.0 deg, width x0.993 vs reference (match 0.59)
-2026-11-26 16:58:00,449 INFO Right balance moved: offset (+8, +65) px, rotation -1.2 deg, width x1.011 vs reference (match 0.71)
+2026-11-30 15:55:19,334 INFO Connecting to rtsp://***@192.168.29.20:554/cam/realmonitor?channel=4&subtype=0
+2026-11-30 15:55:19,352 INFO Left balance crop: x=138 y=225 w=555 h=656
+2026-11-30 15:55:19,369 INFO Centre balance crop: x=670 y=240 w=549 h=744
+2026-11-30 15:55:19,400 INFO Right balance crop: x=1186 y=216 w=555 h=762
+2026-11-30 15:55:19,431 INFO Recording: Left, Centre, Right. Ctrl+C to stop.
+2026-11-30 15:55:20,822 INFO RTSP connected
+2026-11-30 15:55:21,476 INFO Left balance moved: offset (-61, -130) px, rotation -0.1 deg, width x0.928 vs reference (match 0.45)
+2026-11-30 15:55:21,858 INFO Centre balance moved: offset (-163, -74) px, rotation +0.2 deg, width x0.991 vs reference (match 0.63)
+2026-11-30 15:55:21,918 INFO Right balance moved: offset (+8, +67) px, rotation -1.1 deg, width x1.013 vs reference (match 0.51)
 /home/devforsure/projects/live-balance/.venv/lib/python3.12/site-packages/torch/ao/nn/quantized/dynamic/modules/rnn.py:162: UserWarning: torch.quantize_per_tensor, torch.quantize_per_channel and other quantized tensor creation functions that produce tensors with dtype torch.quint8, torch.qint8, and torch.qint32 are deprecated and will be removed in a future PyTorch release. Please see https://github.com/pytorch/pytorch/issues/184982 for more information. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/quantized/Quantizer.cpp:111.)
   w_ih = torch.quantize_per_tensor(
 /home/devforsure/projects/live-balance/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
   super().__init__(loader)
-2026-11-26 17:17:07,731 INFO Centre batch sheet: camera reads IN2644002
-2026-11-26 17:17:25,059 INFO Centre batch sheet: no longer read
-2026-11-26 17:17:28,455 INFO Centre batch sheet: camera reads IN2641002
-2026-11-26 17:18:24,026 INFO Centre batch sheet: no longer read
-2026-11-26 17:19:01,197 INFO Centre batch sheet: camera reads IN2641002
-2026-11-26 17:19:46,436 INFO Centre batch sheet: no longer read
-2026-11-26 17:20:23,539 INFO Left balance moved: offset (-60, -132) px, rotation -0.1 deg, width x0.917 vs reference (match 0.41)
-2026-11-26 17:20:31,484 INFO Left balance moved: offset (-61, -133) px, rotation -0.1 deg, width x0.939 vs reference (match 0.44)
-2026-11-26 17:20:43,070 INFO Left balance moved: offset (-60, -132) px, rotation -0.2 deg, width x0.918 vs reference (match 0.46)
-2026-11-26 17:20:44,067 INFO Left balance moved: offset (-61, -133) px, rotation -0.0 deg, width x0.937 vs reference (match 0.43)
-2026-11-26 17:21:13,174 INFO Left balance moved: offset (-60, -133) px, rotation +0.0 deg, width x0.919 vs reference (match 0.40)
-2026-11-26 17:21:21,736 INFO Left balance moved: offset (-61, -131) px, rotation -0.2 deg, width x0.944 vs reference (match 0.43)
-2026-11-26 17:21:40,826 INFO Left balance moved: offset (-61, -133) px, rotation -0.1 deg, width x0.929 vs reference (match 0.41)
-2026-11-26 17:23:30,605 INFO Centre batch sheet: camera reads IN2641002
-2026-11-26 17:23:54,184 INFO Centre batch sheet: no longer read
-2026-11-26 17:30:27,319 INFO Left balance moved: offset (-61, -130) px, rotation -0.3 deg, width x0.947 vs reference (match 0.44)
-2026-11-26 17:30:32,751 INFO Left balance moved: offset (-59, -132) px, rotation -0.2 deg, width x0.904 vs reference (match 0.40)
-2026-11-26 17:30:39,579 INFO Centre batch sheet: camera reads IN2641002
-2026-11-26 17:31:09,838 INFO Centre batch sheet: no longer read
-2026-11-26 17:31:24,405 INFO Centre batch sheet: camera reads IN2641002
-2026-11-26 17:32:23,725 INFO Centre batch sheet: no longer read
-2026-11-26 17:34:19,722 INFO Centre batch sheet: camera reads IN2641002
-2026-11-26 17:34:59,303 INFO Centre batch sheet: no longer read
-2026-11-26 17:35:30,742 INFO Centre batch sheet: camera reads IN2641002
-2026-11-26 17:36:09,512 INFO Centre batch sheet: no longer read
-2026-11-26 17:43:10,791 INFO Centre batch sheet: camera reads IN2641002
-2026-11-26 17:43:33,895 INFO Centre batch sheet: no longer read
-2026-11-26 17:45:21,300 INFO Centre batch sheet: camera reads IN2641002
+2026-11-30 15:55:30,822 INFO Left batch sheet: camera reads BR2611008
