@@ -297,26 +297,16 @@ def latest_tablet_count(presses_csv: Path) -> int | None:
     return len(build("", split_cycles(rows)[-1]).tablets) if rows else None
 
 
-def delete_cycle(presses_csv: Path, batch: str, cid: str, archive_csv: Path, by: str) -> int:
-    """Move one cycle's presses (cycle_id `cid` of `batch`, or first press_time when
-    `batch == ""` for an uncounted cycle) out of the press log into archive_csv,
-    stamped with when and by whom; later cycles are renumbered by themselves. Returns
-    the number of presses moved, 0 if there is no such cycle.
-
-    The recorder may append a press at any moment, so the log is only replaced when it
-    has not changed since it was read; otherwise it is read again."""
+def _archive_rows(presses_csv: Path, select_fn, archive_csv: Path, by: str) -> tuple[int, int]:
+    """Atomically remove rows selected by `select_fn(rows) -> (groups_count, press_times)`
+    from `presses_csv` and append them to `archive_csv`. Retries if the recorder modifies
+    `presses_csv` mid-operation."""
     for _ in range(20):
         before = presses_csv.stat()
         fields, rows = read_log(presses_csv)
-        groups, uncounted = group_cycles(rows)
-        if batch:
-            target = next((c for c in split_cycles(groups.get(batch, []))
-                           if (rep := build(batch, c)).tablets and cycle_id(rep) == cid), None)
-        else:
-            target = next((c for c in uncounted if c and c[0]["press_time"] == cid), None)
-        if target is None:
-            return 0
-        times = {r["press_time"] for r in target}
+        count, times = select_fn(rows)
+        if not times:
+            return 0, 0
         tmp = presses_csv.with_suffix(".deleting.tmp")
         with tmp.open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fields)
@@ -340,8 +330,47 @@ def delete_cycle(presses_csv: Path, batch: str, cid: str, archive_csv: Path, by:
                 w.writeheader()
             stamp = datetime.now().isoformat(timespec="seconds")
             w.writerows({**r, "deleted_at": stamp, "deleted_by": by} for r in rows if r["press_time"] in times)
-        return len(times)
+        return count, len(times)
     raise RuntimeError("the press log kept changing - try again")
+
+
+def delete_cycle(presses_csv: Path, batch: str, cid: str, archive_csv: Path, by: str) -> int:
+    """Move one cycle's presses (cycle_id `cid` of `batch`, or first press_time when
+    `batch == ""` for an uncounted cycle) out of the press log into archive_csv,
+    stamped with when and by whom; later cycles are renumbered by themselves. Returns
+    the number of presses moved, 0 if there is no such cycle.
+
+    The recorder may append a press at any moment, so the log is only replaced when it
+    has not changed since it was read; otherwise it is read again."""
+    def select(rows: list[dict]) -> tuple[int, set[str]]:
+        groups, uncounted = group_cycles(rows)
+        if batch:
+            target = next((c for c in split_cycles(groups.get(batch, []))
+                           if (rep := build(batch, c)).tablets and cycle_id(rep) == cid), None)
+        else:
+            target = next((c for c in uncounted if c and c[0]["press_time"] == cid), None)
+        if target is None:
+            return 0, set()
+        return 1, {r["press_time"] for r in target}
+
+    return _archive_rows(presses_csv, select, archive_csv, by)[1]
+
+
+def delete_uncounted_cycles(presses_csv: Path, cids: list[str], archive_csv: Path, by: str) -> tuple[int, int]:
+    """Move all uncounted cycles whose first `press_time` is in `cids` out of the press
+    log into `archive_csv` in a single atomic swap. Returns `(cycles_moved, presses_moved)`."""
+    wanted = set(cids)
+    if not wanted:
+        return 0, 0
+
+    def select(rows: list[dict]) -> tuple[int, set[str]]:
+        _, uncounted = group_cycles(rows)
+        targets = [c for c in uncounted if c and c[0]["press_time"] in wanted]
+        if not targets:
+            return 0, set()
+        return len(targets), {r["press_time"] for c in targets for r in c}
+
+    return _archive_rows(presses_csv, select, archive_csv, by)
 
 
 def split_cycles(rows: list[dict]) -> list[list[dict]]:

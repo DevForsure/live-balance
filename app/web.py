@@ -12,6 +12,8 @@ suggest the position to continue a part-printed sheet at.
 """
 from __future__ import annotations
 
+import hashlib
+import hmac
 import html
 import importlib
 import json
@@ -42,11 +44,30 @@ PRINTS_JSON = "prints.json"    # in REPORT_DIR
 IN_PROGRESS_SEC = 600          # an unfinished cycle pressed this recently is still being weighed
 _RAW_PRODUCT_LIST = (dotenv_values(ROOT / ".env").get("LB_PRODUCT_LIST")
                      or os.getenv("LB_PRODUCT_LIST")
-                     or "//192.168.1.34/f/BATCHDTL/BATCHDTL.csv")
+                     or "//192.168.29.250/f/BATCHDTL/BATCHDTL.csv")
 PRODUCT_LIST = Path(_RAW_PRODUCT_LIST.replace("\\", "/"))  # batch number -> product name, on another PC
 PRODUCT_EVERY_SEC = 60
+ADMIN_KEY = (dotenv_values(ROOT / ".env").get("LB_ADMIN_KEY") or os.getenv("LB_ADMIN_KEY") or "").strip()
+ADMIN_PATH = (dotenv_values(ROOT / ".env").get("LB_ADMIN_PATH") or os.getenv("LB_ADMIN_PATH") or "").strip()
+ADMIN_COOKIE = "lb_adm"
 
 log = logging.getLogger("web")
+
+
+def _admin_token() -> str:
+    return hmac.new(ADMIN_KEY.encode(), b"live-balance-admin", hashlib.sha256).hexdigest()
+
+
+def _admin_authed(handler: BaseHTTPRequestHandler) -> bool:
+    if not ADMIN_KEY or not ADMIN_PATH:
+        return False
+    cookie = handler.headers.get("Cookie", "")
+    m = re.search(r"(?:^|;\s*)" + re.escape(ADMIN_COOKIE) + r"=([^;]+)", cookie)
+    return bool(m and hmac.compare_digest(m.group(1), _admin_token()))
+
+
+def _admin_key_ok(key: str) -> bool:
+    return bool(ADMIN_KEY and key and hmac.compare_digest(key, ADMIN_KEY))
 
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -821,9 +842,39 @@ PAGE = """<!doctype html>
     padding: 14px 18px;
     background: var(--card);
   }
-  .uncounted h2 { font-size: 13.5px; font-weight: 600; margin-bottom: 4px; color: var(--ink) }
-  .uncounted p { margin-bottom: 6px }
-  .uncounted ul { margin: 0; padding-left: 18px; font-family: var(--font-mono); font-size: 12.5px }
+  .unc-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 12px; margin-bottom: 4px;
+  }
+  .uncounted h2 { font-size: 13.5px; font-weight: 600; color: var(--ink) }
+  .uncounted p { margin-bottom: 10px }
+  .unc-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--soft);
+  }
+  .unc-bar .picks { padding: 0; margin-right: auto }
+  .unc-del-sel {
+    padding: 4px 12px; border-radius: 999px;
+    font: inherit; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--err-ring); background: var(--err-soft); color: var(--err);
+    cursor: pointer; transition: background 120ms, border-color 120ms, color 120ms;
+  }
+  .unc-del-sel:hover:not(:disabled) { background: var(--err); border-color: var(--err); color: #fff }
+  .unc-del-sel:disabled {
+    border-color: var(--line); background: var(--soft); color: var(--muted); cursor: not-allowed;
+  }
+  .uncounted ul {
+    list-style: none; margin: 0; padding: 0;
+    font-family: var(--font-mono); font-size: 12.5px;
+    display: grid; gap: 2px;
+  }
+  .uncounted li {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+    padding: 5px 8px; border-radius: var(--r-sm); transition: background 120ms;
+  }
+  .uncounted li:hover { background: var(--soft) }
+  .unc-row { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; flex: 1 1 auto; min-width: 0 }
+  .unc-chk { width: 15px; height: 15px; margin: 0; accent-color: var(--err); cursor: pointer; flex-shrink: 0 }
 
   /* ── Empty State ────────────────────────────────────────────────────────── */
   .empty {
@@ -1062,17 +1113,55 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 live(); setInterval(live, 1000);
 
 const deldlg = document.querySelector('.deldlg'), delIn = deldlg.querySelector('[name=confirm]'), delGo = deldlg.querySelector('.del-go');
-document.querySelectorAll('.del').forEach(b => b.addEventListener('click', () => {
-  deldlg.querySelector('.del-what').textContent = b.dataset.label;
-  deldlg.querySelector('[name=batch]').value = b.dataset.batch;
-  deldlg.querySelector('[name=cid]').value = b.dataset.cid;
+const delCids = deldlg.querySelector('.del-cids');
+function openDelDialog(batch, cids, label, infoText) {
+  deldlg.querySelector('.del-what').textContent = label;
+  if (infoText) deldlg.querySelector('.del-info').textContent = infoText;
+  deldlg.querySelector('[name=batch]').value = batch;
   deldlg.querySelector('[name=b]').value = BAL;
+  delCids.innerHTML = '';
+  for (const cid of cids) {
+    const inp = document.createElement('input');
+    inp.type = 'hidden'; inp.name = 'cid'; inp.value = cid;
+    delCids.append(inp);
+  }
   delIn.value = ''; delGo.disabled = true; deldlg.showModal(); delIn.focus();
+}
+document.querySelectorAll('.del').forEach(b => b.addEventListener('click', () => {
+  openDelDialog(b.dataset.batch, [b.dataset.cid], b.dataset.label, deldlg.dataset.defaultInfo);
 }));
+const uncBox = document.querySelector('.uncounted');
+if (uncBox) {
+  const uncChks = [...uncBox.querySelectorAll('.unc-chk')];
+  const delSelBtn = uncBox.querySelector('.unc-del-sel');
+  const syncUnc = () => {
+    const picked = uncChks.filter(c => c.checked);
+    if (!delSelBtn) return;
+    delSelBtn.disabled = !picked.length;
+    delSelBtn.textContent = picked.length ? `Delete selected (${picked.length})` : 'Delete selected';
+  };
+  uncChks.forEach(c => c.addEventListener('change', syncUnc));
+  uncBox.querySelectorAll('[data-unc-pick]').forEach(b => b.addEventListener('click', () => {
+    const all = b.dataset.uncPick === 'all';
+    uncChks.forEach(c => { c.checked = all; });
+    syncUnc();
+  }));
+  if (delSelBtn) delSelBtn.addEventListener('click', () => {
+    const picked = uncChks.filter(c => c.checked);
+    if (!picked.length) return;
+    const presses = picked.reduce((sum, c) => sum + (+c.dataset.presses || 0), 0);
+    const label = picked.length === 1
+      ? picked[0].dataset.label
+      : `${picked.length} not-counted cycles (${presses} press${presses === 1 ? '' : 'es'} total)`;
+    openDelDialog('', picked.map(c => c.value), label,
+      `All ${picked.length} selected cycle${picked.length === 1 ? '' : 's'} will be moved to data/${uncBox.dataset.deleted}.`);
+  });
+  syncUnc();
+}
 delIn.addEventListener('input', () => delGo.disabled = delIn.value.trim().toLowerCase() !== 'delete');
 deldlg.querySelector('.del-cancel').addEventListener('click', () => deldlg.close());
 if (document.querySelector('.chip.live')) setInterval(() => {
-  if (!document.querySelector('form[data-dirty]') && !search.value && !dlg.open && !deldlg.open) location.reload(); }, 20000);
+  if (!document.querySelector('form[data-dirty]') && !search.value && !dlg.open && !deldlg.open && !document.querySelector('.unc-chk:checked')) location.reload(); }, 20000);
 </script>
 </body></html>"""
 
@@ -1343,28 +1432,47 @@ LIVE_PANEL = """<section class="live" aria-label="Live view">
 </dialog>"""
 
 
-def uncounted_note(cycles: list[list[dict]], now: datetime) -> str:
+def uncounted_note(cycles: list[list[dict]], now: datetime, deleted_name: str = "") -> str:
     """Cycles left out because no batch sheet was read during them (page only, never PDF)."""
-    items = []
+    items, deletable = [], 0
     for cyc in sorted(cycles, key=lambda c: c[0]["press_time"], reverse=True):
         t0, t1 = (datetime.fromisoformat(cyc[i]["press_time"]) for i in (0, -1))
         presses = sum(r["status"] not in report.NOT_TABLETS for r in cyc)
         live = (now - t1).total_seconds() < IN_PROGRESS_SEC
         why = "being weighed, batch sheet not read yet" if live else "no batch sheet seen"
         label = f"Not counted - {t0:%d-%m-%Y %H:%M}-{t1:%H:%M} - {presses} press{'es' if presses != 1 else ''}"
-        del_btn = ("" if live else
-                   f' &middot; <button type="button" class="del" data-batch="" data-cid="{esc(cyc[0]["press_time"])}" '
-                   f'data-label="{esc(label)}">Delete cycle</button>')
-        items.append(f"<li>{t0:%d-%m-%Y %H:%M}&ndash;{t1:%H:%M} &middot; {presses} press"
-                     f"{'es' if presses != 1 else ''} &middot; {why}{del_btn}</li>")
+        cid = esc(cyc[0]["press_time"])
+        if live:
+            chk = ""
+            del_btn = ""
+        else:
+            deletable += 1
+            chk = (f'<input type="checkbox" class="unc-chk" value="{cid}" '
+                   f'data-presses="{len(cyc)}" data-label="{esc(label)}" aria-label="Select {esc(label)}">')
+            del_btn = (f'<button type="button" class="del" data-batch="" data-cid="{cid}" '
+                       f'data-label="{esc(label)}">Delete cycle</button>')
+        txt = f"{t0:%d-%m-%Y %H:%M}&ndash;{t1:%H:%M} &middot; {presses} press{'es' if presses != 1 else ''} &middot; {why}"
+        row = f'<label class="unc-row">{chk}<span>{txt}</span></label>' if chk else f'<span class="unc-row">{txt}</span>'
+        items.append(f"<li>{row}{del_btn}</li>")
     if not items:
         return ""
-    return (f'<section class="uncounted"><h2>Not counted ({len(items)} cycle{"s" if len(items) > 1 else ""})</h2>'
+    bar = (
+        '<div class="unc-bar">'
+        '<div class="picks"><span class="pick-label">Select:</span>'
+        '<button type="button" data-unc-pick="all">All</button>'
+        '<span class="sep">&middot;</span>'
+        '<button type="button" data-unc-pick="none">None</button></div>'
+        '<button type="button" class="unc-del-sel" disabled>Delete selected</button>'
+        '</div>'
+        if deletable else ""
+    )
+    return (f'<section class="uncounted" data-deleted="{esc(deleted_name)}">'
+            f'<div class="unc-head"><h2>Not counted ({len(items)} cycle{"s" if len(items) > 1 else ""})</h2></div>'
             "<p>No batch number was read from the sheet during these cycles, so they belong to no "
-            "batch and are left out of the reports.</p><ul>" + "".join(items) + "</ul></section>")
+            f"batch and are left out of the reports.</p>{bar}<ul>" + "".join(items) + "</ul></section>")
 
 
-DELETE_DIALOG = """<dialog class="deldlg" aria-labelledby="del-title">
+DELETE_DIALOG = """<dialog class="deldlg" aria-labelledby="del-title" data-default-info="Presses will be moved to data/%DELETED% &mdash; the cycle leaves all reports and PDFs, and later cycles are renumbered.">
 <form method="post" action="/delete">
   <div class="deldlg-header">
     <div class="deldlg-err-icon" aria-hidden="true">
@@ -1376,7 +1484,7 @@ DELETE_DIALOG = """<dialog class="deldlg" aria-labelledby="del-title">
     </div>
   </div>
   <code class="del-what"></code>
-  <input type="hidden" name="batch"><input type="hidden" name="cid"><input type="hidden" name="b">
+  <input type="hidden" name="batch"><input type="hidden" name="b"><span class="del-cids"></span>
   <label for="del-confirm">Type <b>delete</b> to confirm</label>
   <input id="del-confirm" name="confirm" autocomplete="off" spellcheck="false" placeholder="delete">
   <div class="del-btns">
@@ -1398,7 +1506,7 @@ def render(scale: balance.Scale, message: str = "", ok: bool = False) -> str:
              + (cards or '<div class="empty">'
                          '<svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>'
                          '<p>No batches yet. Weigh with the batch sheet beside the balance &mdash; batches appear here automatically.</p></div>')
-             + uncounted_note(uncounted, now) + "</section>"
+             + uncounted_note(uncounted, now, scale.deleted_csv.name) + "</section>"
              + DELETE_DIALOG.replace("%DELETED%", scale.deleted_csv.name))
     current = ' aria-current="page"'
     tabs = '<nav class="tabs" aria-label="Balance">' + "".join(
@@ -1434,6 +1542,29 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _not_found(self) -> None:
+        self._send(b"not found", "text/plain", 404)
+
+    def _admin_page(self, msg: str = "", ok: bool = True) -> None:
+        note = f'<p class="msg {"ok" if ok else "err"}">{esc(msg)}</p>' if msg else ""
+        body = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin</title>
+<style>
+body{{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;margin:24px;}}
+main{{max-width:720px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;}}
+h1{{margin:0 0 8px;font-size:20px;}} p{{color:#475569;}}
+.msg{{padding:10px 12px;border-radius:8px;}} .ok{{background:#dcfce7;color:#166534;}} .err{{background:#fee2e2;color:#991b1b;}}
+form{{margin-top:16px;}} button{{padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;}}
+</style></head><body><main>
+<h1>Admin</h1>
+<p>Authenticated. No admin actions are configured yet.</p>
+{note}
+<form method="post" action="{esc(ADMIN_PATH)}"><input type="hidden" name="action" value="logout"><button type="submit">Log out</button></form>
+</main></body></html>""".encode()
+        self._send(body, "text/html; charset=utf-8", extra={"X-Robots-Tag": "noindex, nofollow"})
+
     def do_GET(self):
         importlib.reload(report)
         url = urlparse(self.path)
@@ -1449,8 +1580,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(b"no live picture", "text/plain", 404)
         if url.path == "/status.json":
             return self._send(json.dumps(live_status(scale)).encode(), "application/json")
+        if ADMIN_PATH and url.path == ADMIN_PATH:
+            if _admin_key_ok(q.get("k", [""])[0]):
+                self.send_response(303)
+                self.send_header("Location", ADMIN_PATH)
+                self.send_header("Set-Cookie", f"{ADMIN_COOKIE}={_admin_token()}; Path={ADMIN_PATH}; HttpOnly; SameSite=Strict")
+                self.send_header("Content-Length", "0")
+                return self.end_headers()
+            if _admin_authed(self):
+                return self._admin_page()
+            return self._not_found()
         if url.path != "/pdf":
-            return self._send(b"not found", "text/plain", 404)
+            return self._not_found()
         key = q.get("batch", [""])[0]
         product = _products.get(key) or q.get("product", [""])[0].strip()[:60]
         rows = report.batches(scale.press_csv).get(key)
@@ -1478,14 +1619,29 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         importlib.reload(report)
-        if urlparse(self.path).path != "/delete":
-            return self._send(b"not found", "text/plain", 404)
-        length = min(int(self.headers.get("Content-Length") or 0), 10_000)
-        form = {k: v[0] for k, v in parse_qs(self.rfile.read(length).decode("utf-8")).items()}
-        batch, cid, scale = form.get("batch", ""), form.get("cid", ""), scale_of(form)
+        path = urlparse(self.path).path
+        if ADMIN_PATH and path == ADMIN_PATH:
+            if not _admin_authed(self):
+                return self._not_found()
+            length = min(int(self.headers.get("Content-Length") or 0), 10_000)
+            form = {k: v[0] for k, v in parse_qs(self.rfile.read(length).decode("utf-8")).items()}
+            if form.get("action") == "logout":
+                self.send_response(303)
+                self.send_header("Location", "/")
+                self.send_header("Set-Cookie", f"{ADMIN_COOKIE}=; Path={ADMIN_PATH}; Max-Age=0; HttpOnly; SameSite=Strict")
+                self.send_header("Content-Length", "0")
+                return self.end_headers()
+            return self._admin_page("No admin action configured yet.", ok=False)
+        if path != "/delete":
+            return self._not_found()
+        length = min(int(self.headers.get("Content-Length") or 0), 100_000)
+        qs = parse_qs(self.rfile.read(length).decode("utf-8"))
+        form = {k: v[0] for k, v in qs.items()}
+        cids = [c for c in qs.get("cid", []) if c]
+        batch, cid, scale = form.get("batch", ""), (cids[0] if cids else ""), scale_of(form)
         result = {"err": "Not deleted: type delete to confirm."}
         if form.get("confirm", "").strip().lower() == "delete":  # checked here too, not only in the browser
-            err, done_fmt, log_label = None, "", ""
+            err, done_msg, log_label = None, "", ""
             if batch:
                 reps = report.build_cycles(batch, report.batches(scale.press_csv).get(batch, []))
                 rep = next((r for r in reps if report.cycle_id(r) == cid), None)
@@ -1495,29 +1651,47 @@ class Handler(BaseHTTPRequestHandler):
                       and (datetime.now() - rep.tablets[-1].time).total_seconds() < IN_PROGRESS_SEC):
                     err = f"Not deleted: cycle {rep.cycle} of {batch} is still being weighed."
                 else:
-                    log_label = f"{batch} ({scale.name}) cycle {rep.cycle}"
-                    done_fmt = (f"Deleted cycle {rep.cycle} of {batch} ({{moved}} presses moved to "
-                                f"data/{scale.deleted_csv.name}). The cycles after it are renumbered.")
+                    try:
+                        moved = report.delete_cycle(scale.press_csv, batch, cid, scale.deleted_csv,
+                                                    self.client_address[0])
+                    except RuntimeError as e:
+                        moved, err = 0, f"Not deleted: {e}."
+                    if moved:
+                        log_label = f"{batch} ({scale.name}) cycle {rep.cycle}"
+                        done_msg = (f"Deleted cycle {rep.cycle} of {batch} ({moved} presses moved to "
+                                    f"data/{scale.deleted_csv.name}). The cycles after it are renumbered.")
             else:
-                cyc = next((c for c in report.split_log(scale.press_csv)[1] if c and c[0]["press_time"] == cid), None)
-                if cyc is None:
-                    err = "Not deleted: that cycle is no longer in the log (already deleted?)."
-                elif (datetime.now() - datetime.fromisoformat(cyc[-1]["press_time"])).total_seconds() < IN_PROGRESS_SEC:
-                    err = "Not deleted: that cycle is still being weighed."
+                uncounted = report.split_log(scale.press_csv)[1]
+                by_cid = {c[0]["press_time"]: c for c in uncounted if c}
+                now = datetime.now()
+                matched = [by_cid[c] for c in dict.fromkeys(cids) if c in by_cid]
+                ready = [c for c in matched
+                         if (now - datetime.fromisoformat(c[-1]["press_time"])).total_seconds() >= IN_PROGRESS_SEC]
+                if not matched:
+                    err = "Not deleted: selected cycle(s) are no longer in the log (already deleted?)."
+                elif not ready:
+                    err = "Not deleted: selected cycle is still being weighed."
                 else:
-                    log_label = f"uncounted ({scale.name})"
-                    done_fmt = f"Deleted not-counted cycle ({{moved}} presses moved to data/{scale.deleted_csv.name})."
+                    ready_cids = [c[0]["press_time"] for c in ready]
+                    try:
+                        n_cyc, moved = report.delete_uncounted_cycles(
+                            scale.press_csv, ready_cids, scale.deleted_csv, self.client_address[0]
+                        )
+                    except RuntimeError as e:
+                        n_cyc, moved, err = 0, 0, f"Not deleted: {e}."
+                    if moved:
+                        log_label = f"{n_cyc} uncounted ({scale.name})"
+                        done_msg = (f"Deleted not-counted cycle ({moved} presses moved to data/{scale.deleted_csv.name})."
+                                    if n_cyc == 1 else
+                                    f"Deleted {n_cyc} not-counted cycles ({moved} presses moved to data/{scale.deleted_csv.name}).")
+                        cid = ",".join(ready_cids[:3]) + ("..." if len(ready_cids) > 3 else "")
             if err:
                 result = {"err": err}
+            elif done_msg:
+                log.info("DELETED %s (%s, %d presses) from %s", log_label, cid, moved, self.client_address[0])
+                result = {"done": done_msg}
             else:
-                try:
-                    moved = report.delete_cycle(scale.press_csv, batch, cid, scale.deleted_csv,
-                                                self.client_address[0])
-                except RuntimeError as e:
-                    moved, result = 0, {"err": f"Not deleted: {e}."}
-                if moved:
-                    log.info("DELETED %s (%s, %d presses) from %s", log_label, cid, moved, self.client_address[0])
-                    result = {"done": done_fmt.format(moved=moved)}
+                result = {"err": "Not deleted: selected cycle(s) are no longer in the log."}
         # back to the page: a refresh there cannot repeat the delete
         self.send_response(303)
         self.send_header("Location", "/?" + urlencode({"b": scale.key, **result}))

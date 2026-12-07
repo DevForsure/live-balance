@@ -1182,3 +1182,19 @@
 2026-12-07 11:25:23,694 INFO starting recorder
 2026-12-07 11:25:23,701 INFO starting web
 2026-12-07 11:25:33,793 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-12-07 12:35:38,386 INFO Live Balance stopped.
+2026-12-07 12:35:38,502 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-12-07 12:35:38,503 INFO starting recorder
+2026-12-07 12:35:38,503 INFO starting web
+2026-12-07 12:36:01,295 INFO Live Balance stopped.
+2026-12-07 12:36:17,819 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-12-07 12:36:17,820 INFO starting recorder
+2026-12-07 12:36:17,822 INFO starting web
+2026-12-07 13:46:17,916 INFO Live Balance stopped.
+2026-12-07 13:46:18,015 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-12-07 13:46:18,016 INFO starting recorder
+2026-12-07 13:46:18,017 INFO starting web
+2026-12-07 14:32:35,421 INFO Live Balance stopped.
+2026-12-07 14:32:35,535 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-12-07 14:32:35,536 INFO starting recorder
+2026-12-07 14:32:35,537 INFO starting web
