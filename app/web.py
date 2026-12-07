@@ -42,7 +42,7 @@ PRINTS_JSON = "prints.json"    # in REPORT_DIR
 IN_PROGRESS_SEC = 600          # an unfinished cycle pressed this recently is still being weighed
 _RAW_PRODUCT_LIST = (dotenv_values(ROOT / ".env").get("LB_PRODUCT_LIST")
                      or os.getenv("LB_PRODUCT_LIST")
-                     or "//192.168.29.34/f/BATCHDTL/BATCHDTL.csv")
+                     or "//192.168.1.34/f/BATCHDTL/BATCHDTL.csv")
 PRODUCT_LIST = Path(_RAW_PRODUCT_LIST.replace("\\", "/"))  # batch number -> product name, on another PC
 PRODUCT_EVERY_SEC = 60
 

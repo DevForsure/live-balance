@@ -55,7 +55,7 @@ NOT_TABLETS = {"rejected_repeat"}
 # after a 3-minute pause, 65 mg tablets). Not a tablet; the next tablet counts from it.
 NOTHING_ADDED = 0.4
 NEW_CYCLE_TABLETS = 2.5  # a drop to below this many tablets' weight = re-tared
-STRAY_AFTER_COMPLETE_SEC = 3600  # 1 h after a 100-tablet cycle, an unreadable press with no batch is stray
+STRAY_AFTER_COMPLETE_SEC = 300   # 5 min after a 100-tablet cycle, any press with no batch is stray
 ORPHAN_GAP_SEC = 600             # 10 min gap after an unreadable-only, no-batch cycle starts a fresh cycle
 ZERO_TARE_G = 0.001              # empty-pan reading (0.000 g) starts a fresh cycle after leading unreadables
 

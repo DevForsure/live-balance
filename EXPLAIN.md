@@ -51,7 +51,7 @@ flowchart LR
 ### 1. Reverse-Engineering Dahua RTSP Playback
 The Dahua NVR exposes recorded footage over RTSP using timestamp query parameters:
 ```
-rtsp://<user>:<password>@192.168.29.20:554/cam/playback?channel=4&starttime=YYYY_MM_DD_HH_MM_SS&endtime=YYYY_MM_DD_HH_MM_SS
+rtsp://<user>:<password>@192.168.1.20:554/cam/playback?channel=4&starttime=YYYY_MM_DD_HH_MM_SS&endtime=YYYY_MM_DD_HH_MM_SS
 ```
 
 ### 2. Discovering the Clock Offset

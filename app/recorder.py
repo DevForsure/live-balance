@@ -50,8 +50,8 @@ LIVE_EVERY_SEC = 1.0
 # 2.6s allows live readings to settle while finishing before the operator's next tap (~3.5-5s).
 PRESS_TIMEOUT_SEC = 2.6
 # Fallback parameters for recovering unreadables from Dahua NVR playback
-CAMERA_TIME_OFFSET_SEC = float(os.getenv("CAMERA_TIME_OFFSET_SEC", "-410"))  # camera clock is ~410s behind PC
-FALLBACK_NVR_DELAY_SEC = 8.0   # seconds to wait after press before querying Dahua NVR playback
+DEFAULT_CAMERA_OFFSET_SEC = -440.0  # camera clock behind PC (override via CAMERA_TIME_OFFSET_SEC in .env)
+FALLBACK_NVR_DELAY_SEC = 12.0  # seconds to wait after press before querying Dahua NVR playback
 FALLBACK_WINDOW_SEC = 6.0      # playback window duration (-1s to +5s from press)
 FALLBACK_MIN_VOTES = 4         # minimum matching frames in settled window to accept weight
 # Camera frames kept for the main loop while it is busy (~3 s at 15 fps); beyond that the
@@ -492,7 +492,8 @@ class RTSPFallbackWorker(threading.Thread):
                       scale.name, press_iso)
             return
 
-        t_cam = press_t + CAMERA_TIME_OFFSET_SEC
+        offset_sec = float(os.getenv("CAMERA_TIME_OFFSET_SEC", str(DEFAULT_CAMERA_OFFSET_SEC)))
+        t_cam = press_t + offset_sec
         start_dt = datetime.fromtimestamp(t_cam - 1.0)
         end_dt = datetime.fromtimestamp(t_cam + 5.0)
         start_str = start_dt.strftime("%Y_%m_%d_%H_%M_%S")
