@@ -5701,3 +5701,12 @@
   w_ih = torch.quantize_per_tensor(
 /home/devforsure/projects/live-balance/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
   super().__init__(loader)
+2026-12-08 12:34:30,219 INFO Centre batch sheet: camera reads BR2612028
+2026-12-08 12:34:35,291 INFO Centre switch pressed
+2026-12-08 12:34:35,379 INFO Centre PRESS = 5.378 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 12:34:46,156 INFO Centre switch pressed
+2026-12-08 12:34:46,261 INFO Centre PRESS = 5.378 g [rejected_repeat, batch BR2612028, read 0 ms after press]
+2026-12-08 12:35:04,661 INFO Centre switch pressed
+2026-12-08 12:35:04,729 INFO Centre PRESS = 5.378 g [rejected_repeat, batch BR2612028, read 0 ms after press]
+2026-12-08 12:35:10,381 INFO Centre switch pressed
+2026-12-08 12:35:10,442 INFO Centre PRESS = 5.378 g [rejected_repeat, batch BR2612028, read 0 ms after press]
