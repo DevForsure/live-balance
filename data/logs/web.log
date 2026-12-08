@@ -3522,3 +3522,10 @@ NameError: name 'os' is not defined. Did you forget to import 'os'?
 2026-12-07 14:32:35,843 INFO   on the network: http://DEVFORSURE:8086/
 2026-12-07 14:32:36,132 INFO Product names: 198 batches from //192.168.29.250/f/BATCHDTL/BATCHDTL.csv
 2026-12-07 14:38:09,209 WARNING Product names not read from //192.168.29.250/f/BATCHDTL/BATCHDTL.csv (Command '['/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe', '-NoProfile', '-Command', "[Convert]::ToBase64String([IO.File]::ReadAllBytes('\\\\192.168.29.250\\f\\BATCHDTL\\BATCHDTL.csv'))"]' returned non-zero exit status 1.): using 198 names from the last good read
+2026-12-08 11:44:34,669 INFO DELETED BR2612028 (Centre) cycle 3 (2026-12-07T18:33:42.596, 3 presses) from 172.29.80.1
+2026-12-08 11:47:19,367 INFO PDF BR2612028 (Centre) cycles 1-2-3 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2612028_cycle_1-2-3.pdf
+2026-12-08 11:51:42,512 INFO DELETED 2 uncounted (Centre) (2026-12-08T10:45:25.364,2026-12-07T15:25:50.579, 6 presses) from 172.29.80.1
+2026-12-08 12:30:06,497 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-12-08 12:30:06,498 INFO   on the network: http://172.29.93.113:8086/
+2026-12-08 12:30:06,498 INFO   on the network: http://DEVFORSURE:8086/
+2026-12-08 12:30:06,851 WARNING Product names not read from //192.168.29.250/f/BATCHDTL/BATCHDTL.csv (Command '['/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe', '-NoProfile', '-Command', "[Convert]::ToBase64String([IO.File]::ReadAllBytes('\\\\192.168.29.250\\f\\BATCHDTL\\BATCHDTL.csv'))"]' returned non-zero exit status 1.): using 0 names from the last good read

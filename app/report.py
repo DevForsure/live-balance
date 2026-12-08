@@ -35,7 +35,7 @@ import subprocess
 import time
 from collections import Counter
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from reportlab.graphics import renderPDF
@@ -227,7 +227,16 @@ def group_cycles(rows: list[dict]) -> tuple[dict[str, list[dict]], list[list[dic
     """split_log for rows already read."""
     out: dict[str, list[dict]] = {}
     uncounted = []
-    for cyc in split_cycles(rows):
+    for cyc, after_full, prev_typ in _split_cycles(rows):
+        if after_full:
+            nonzero = [
+                float(r["weight"])
+                for r in cyc
+                if r["status"] not in NOT_TABLETS and r["weight"] and abs(float(r["weight"])) > ZERO_TARE_G
+            ]
+            if len(nonzero) <= 2 and prev_typ and (not nonzero or nonzero[0] > 5 * prev_typ):
+                uncounted.append(cyc)
+                continue
         seen = Counter(r["batch"] for r in cyc if r.get("batch"))
         if not seen:
             uncounted.append(cyc)
@@ -373,23 +382,88 @@ def delete_uncounted_cycles(presses_csv: Path, cids: list[str], archive_csv: Pat
     return _archive_rows(presses_csv, select, archive_csv, by)
 
 
-def split_cycles(rows: list[dict]) -> list[list[dict]]:
-    """Rows split where the balance was re-tared: the reading drops to below
-    NEW_CYCLE_TABLETS tablets' weight, or by more than that (the next batch's tablet can
-    weigh more than 2.5 of this one's: 190 mg after 67 mg tablets, seen live). A smaller
-    drop (a tablet taken off mid-cycle) stays in the cycle and shows up as a tablet
-    outside limits.
+def shift_cycle_time(presses_csv: Path, batch: str, cid: str, new_start: datetime) -> tuple[str, int]:
+    """Shift every row in cycle `cid` of `batch` so its first tablet starts at `new_start`,
+    moving all other rows in the same cycle forward or backward by the exact same delta.
+    Rejects shifts that would overlap any other cycle in `presses_csv`.
+    Returns `(new_cid, rows_updated)`."""
+    if not batch:
+        raise ValueError("Batch is required to shift a cycle.")
+    new_cid = new_start.isoformat(timespec="milliseconds")
+    for _ in range(20):
+        before = presses_csv.stat()
+        fields, rows = read_log(presses_csv)
+        groups, _ = group_cycles(rows)
+        target = next(
+            (c for c in split_cycles(groups.get(batch, []))
+             if (rep := build(batch, c)).tablets and cycle_id(rep) == cid),
+            None,
+        )
+        if target is None:
+            raise ValueError("Cycle not found in press log.")
 
-    Also isolates stray unreadable/no-batch presses (e.g. cleaning bumps while powered
-    off) after a completed 100-tablet cycle, without splitting mid-cycle pauses or
-    pulling a following cycle's opening presses into the orphan cycle."""
-    cycles: list[list[dict]] = []
+        old_start = rep.tablets[0].time
+        delta = new_start - old_start
+        if delta == timedelta(0):
+            return new_cid, 0
+
+        target_times = {r["press_time"] for r in target}
+        shifted_times = [datetime.fromisoformat(r["press_time"]) + delta for r in rows if r["press_time"] in target_times]
+        s_min, s_max = min(shifted_times), max(shifted_times)
+        pad = timedelta(seconds=5)
+        for other in split_cycles(rows):
+            other_times = [datetime.fromisoformat(r["press_time"]) for r in other if r["press_time"] not in target_times]
+            if not other_times:
+                continue
+            o_min, o_max = min(other_times), max(other_times)
+            if s_min - pad <= o_max and s_max + pad >= o_min:
+                raise ValueError(
+                    f"Shifted range ({s_min:%d-%m-%Y %H:%M:%S}–{s_max:%H:%M:%S}) "
+                    f"overlaps an existing cycle ({o_min:%d-%m-%Y %H:%M:%S}–{o_max:%H:%M:%S})."
+                )
+
+        updated = []
+        for r in rows:
+            if r["press_time"] in target_times:
+                nr = dict(r)
+                nr["press_time"] = (datetime.fromisoformat(r["press_time"]) + delta).isoformat(timespec="milliseconds")
+                if nr.get("read_time"):
+                    nr["read_time"] = (datetime.fromisoformat(nr["read_time"]) + delta).isoformat(timespec="milliseconds")
+                updated.append(nr)
+            else:
+                updated.append(r)
+        updated.sort(key=lambda r: r["press_time"])
+
+        tmp = presses_csv.with_suffix(".shifting.tmp")
+        with tmp.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fields)
+            w.writeheader()
+            w.writerows(updated)
+        now = presses_csv.stat()
+        if (now.st_size, now.st_mtime_ns) != (before.st_size, before.st_mtime_ns):
+            tmp.unlink()
+            time.sleep(0.1)
+            continue
+        try:
+            os.replace(tmp, presses_csv)
+        except PermissionError:
+            tmp.unlink(missing_ok=True)
+            time.sleep(0.2)
+            continue
+        return new_cid, len(target_times)
+    raise RuntimeError("the press log kept changing - try again")
+
+
+def _split_cycles(rows: list[dict]) -> list[tuple[list[dict], bool, float | None]]:
+    """Internal cycle splitter returning (rows, started_as_post_full_stray, prev_typical_g)."""
+    cycles: list[tuple[list[dict], bool, float | None]] = []
     last, n, tablets_n, cyc_has_batch = None, 0, 0, False
     prev_t: datetime | None = None
     for r in sorted(rows, key=lambda r: r["press_time"]):
         t = datetime.fromisoformat(r["press_time"])
         w = float(r["weight"]) if r["weight"] else None
         has_batch = bool(r.get("batch"))
+        stray_after_full = False
         if not cycles:
             start_new = True
         else:
@@ -400,7 +474,6 @@ def split_cycles(rows: list[dict]) -> list[list[dict]]:
             )
             stray_after_full = (
                 tablets_n >= max(CYCLE_SIZES) and gap >= STRAY_AFTER_COMPLETE_SEC
-                and not has_batch
             )
             after_orphan = (
                 last is None and not cyc_has_batch
@@ -408,9 +481,10 @@ def split_cycles(rows: list[dict]) -> list[list[dict]]:
             )
             start_new = retared or stray_after_full or after_orphan
         if start_new:
-            cycles.append([])
+            prev_typ = (last / n) if (last is not None and n) else None
+            cycles.append(([], stray_after_full and not retared, prev_typ))
             last, n, tablets_n, cyc_has_batch = None, 0, 0, False
-        cycles[-1].append(r)
+        cycles[-1][0].append(r)
         prev_t = t
         cyc_has_batch = cyc_has_batch or has_batch
         if r["status"] not in NOT_TABLETS:
@@ -419,6 +493,20 @@ def split_cycles(rows: list[dict]) -> list[list[dict]]:
                 tablets_n += 1
             last = w if w is not None else last
     return cycles
+
+
+def split_cycles(rows: list[dict]) -> list[list[dict]]:
+    """Rows split where the balance was re-tared: the reading drops to below
+    NEW_CYCLE_TABLETS tablets' weight, or by more than that (the next batch's tablet can
+    weigh more than 2.5 of this one's: 190 mg after 67 mg tablets, seen live). A smaller
+    drop (a tablet taken off mid-cycle) stays in the cycle and shows up as a tablet
+    outside limits.
+
+    Also isolates stray presses (e.g. cleaning bumps or bulk pan checks, even if the
+    batch sheet was left on the bench) after a completed 100-tablet cycle, without
+    splitting mid-cycle pauses or pulling a following cycle's opening presses into
+    the orphan cycle."""
+    return [c for c, _, _ in _split_cycles(rows)]
 
 
 def to_mg(g: float, places: int) -> float:

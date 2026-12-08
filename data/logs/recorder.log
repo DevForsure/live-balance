@@ -4283,3 +4283,1421 @@
 /home/devforsure/projects/live-balance/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
   super().__init__(loader)
 2026-12-07 14:32:48,186 INFO Centre batch sheet: camera reads AP2602042
+2026-12-07 14:57:00,000 INFO Centre batch sheet: no longer read
+2026-12-07 14:57:04,238 INFO Centre batch sheet: camera reads BR2612028
+2026-12-07 14:57:08,323 INFO Left batch sheet: camera reads AP2602042
+2026-12-07 14:57:35,380 INFO Centre switch pressed
+2026-12-07 14:57:35,428 INFO Centre PRESS = 0.000 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 14:57:40,093 INFO Centre balance moved: offset (-143, -69) px, rotation -0.1 deg, width x0.960 vs reference (match 0.43)
+2026-12-07 14:57:41,088 INFO Centre balance moved: offset (-141, -68) px, rotation +0.0 deg, width x0.986 vs reference (match 0.47)
+2026-12-07 14:57:54,303 INFO Centre switch pressed
+2026-12-07 14:57:54,369 INFO Centre PRESS = 0.000 g [rejected_repeat, batch BR2612028, read 0 ms after press]
+2026-12-07 14:57:57,209 INFO Centre balance moved: offset (-142, -69) px, rotation -0.1 deg, width x0.970 vs reference (match 0.46)
+2026-12-07 14:58:05,237 INFO Centre switch pressed
+2026-12-07 14:58:05,258 INFO Centre balance moved: offset (-141, -68) px, rotation +0.2 deg, width x0.990 vs reference (match 0.48)
+2026-12-07 14:58:05,611 INFO Centre PRESS = 0.000 g [rejected_repeat, batch BR2612028, read 144 ms after press]
+2026-12-07 14:58:41,379 INFO Centre switch pressed
+2026-12-07 14:58:41,448 INFO Centre PRESS = 0.000 g [rejected_repeat, batch BR2612028, read 0 ms after press]
+2026-12-07 14:58:47,020 INFO Centre switch pressed
+2026-12-07 14:58:47,065 INFO Centre PRESS = 0.000 g [rejected_repeat, batch BR2612028, read 0 ms after press]
+2026-12-07 14:58:54,130 INFO Centre switch pressed
+2026-12-07 14:58:54,207 INFO Centre PRESS = 0.056 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 14:58:58,525 INFO Centre switch pressed
+2026-12-07 14:58:58,595 INFO Centre PRESS = 0.112 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 14:59:02,825 INFO Centre switch pressed
+2026-12-07 14:59:02,882 INFO Centre PRESS = 0.166 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 14:59:08,356 INFO Centre switch pressed
+2026-12-07 14:59:08,411 INFO Centre PRESS = 0.219 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 14:59:16,767 INFO Centre switch pressed
+2026-12-07 14:59:16,819 INFO Centre PRESS = 0.273 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 14:59:21,794 INFO Centre switch pressed
+2026-12-07 14:59:21,840 INFO Centre PRESS = 0.326 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 14:59:26,536 INFO Centre switch pressed
+2026-12-07 14:59:26,582 INFO Centre PRESS = 0.379 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 14:59:32,653 INFO Centre switch pressed
+2026-12-07 14:59:32,702 INFO Centre PRESS = 0.432 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 14:59:36,865 INFO Centre switch pressed
+2026-12-07 14:59:36,908 INFO Centre PRESS = 0.489 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 14:59:41,524 INFO Centre switch pressed
+2026-12-07 14:59:41,586 INFO Centre PRESS = 0.547 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 14:59:45,982 INFO Centre switch pressed
+2026-12-07 14:59:46,029 INFO Centre PRESS = 0.604 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 14:59:53,835 INFO Centre switch pressed
+2026-12-07 14:59:53,900 INFO Centre PRESS = 0.661 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 14:59:55,193 INFO Right balance moved: offset (+18, +54) px, rotation +0.0 deg, width x1.051 vs reference (match 0.45)
+2026-12-07 14:59:56,209 INFO Right balance moved: offset (+14, +54) px, rotation -0.2 deg, width x1.013 vs reference (match 0.46)
+2026-12-07 14:59:58,209 INFO Right balance moved: offset (+18, +54) px, rotation +0.1 deg, width x1.054 vs reference (match 0.46)
+2026-12-07 14:59:58,636 INFO Centre switch pressed
+2026-12-07 14:59:58,706 INFO Centre PRESS = 0.716 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:00:00,230 INFO Right balance moved: offset (+14, +54) px, rotation -0.1 deg, width x1.011 vs reference (match 0.45)
+2026-12-07 15:00:02,952 INFO Centre switch pressed
+2026-12-07 15:00:03,016 INFO Centre PRESS = 0.772 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:00:07,338 INFO Centre switch pressed
+2026-12-07 15:00:07,397 INFO Centre PRESS = 0.828 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:00:11,368 INFO Centre switch pressed
+2026-12-07 15:00:11,439 INFO Centre PRESS = 0.882 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:00:16,129 INFO Centre switch pressed
+2026-12-07 15:00:16,173 INFO Centre PRESS = 0.937 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:00:20,492 INFO Centre switch pressed
+2026-12-07 15:00:20,551 INFO Centre PRESS = 0.994 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:00:28,881 INFO Centre switch pressed
+2026-12-07 15:00:28,946 INFO Centre PRESS = 1.052 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:00:33,089 INFO Centre switch pressed
+2026-12-07 15:00:33,150 INFO Centre PRESS = 1.108 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:00:37,868 INFO Centre switch pressed
+2026-12-07 15:00:37,931 INFO Centre PRESS = 1.161 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:00:43,403 INFO Centre switch pressed
+2026-12-07 15:00:43,449 INFO Centre PRESS = 1.218 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:00:47,945 INFO Centre switch pressed
+2026-12-07 15:00:47,988 INFO Centre PRESS = 1.272 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:00:51,859 INFO Right balance moved: offset (+13, +54) px, rotation -0.3 deg, width x0.989 vs reference (match 0.54)
+2026-12-07 15:00:52,862 INFO Right balance moved: offset (+14, +54) px, rotation -0.3 deg, width x1.006 vs reference (match 0.67)
+2026-12-07 15:00:53,109 INFO Centre switch pressed
+2026-12-07 15:00:53,156 INFO Centre PRESS = 1.326 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:00:57,675 INFO Centre switch pressed
+2026-12-07 15:00:57,737 INFO Centre PRESS = 1.378 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:01:05,430 INFO Centre switch pressed
+2026-12-07 15:01:05,479 INFO Centre PRESS = 1.433 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:01:09,906 INFO Centre switch pressed
+2026-12-07 15:01:09,950 INFO Centre PRESS = 1.488 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:01:15,015 INFO Centre switch pressed
+2026-12-07 15:01:15,061 INFO Centre PRESS = 1.545 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:01:20,013 INFO Centre switch pressed
+2026-12-07 15:01:20,060 INFO Centre PRESS = 1.601 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:01:24,126 INFO Centre switch pressed
+2026-12-07 15:01:24,171 INFO Centre PRESS = 1.656 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:01:28,131 INFO Centre switch pressed
+2026-12-07 15:01:28,175 INFO Centre PRESS = 1.711 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:01:34,181 INFO Centre switch pressed
+2026-12-07 15:01:34,225 INFO Centre PRESS = 1.764 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:01:41,945 INFO Centre switch pressed
+2026-12-07 15:01:41,989 INFO Centre PRESS = 1.819 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:01:46,306 INFO Centre switch pressed
+2026-12-07 15:01:46,349 INFO Centre PRESS = 1.874 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:01:50,737 INFO Centre switch pressed
+2026-12-07 15:01:50,804 INFO Centre PRESS = 1.929 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:01:55,083 INFO Centre switch pressed
+2026-12-07 15:01:55,130 INFO Centre PRESS = 1.982 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:01:59,472 INFO Centre switch pressed
+2026-12-07 15:01:59,516 INFO Centre PRESS = 2.036 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:02:05,591 INFO Centre switch pressed
+2026-12-07 15:02:05,650 INFO Centre PRESS = 2.092 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:02:10,923 INFO Centre switch pressed
+2026-12-07 15:02:10,978 INFO Centre PRESS = 2.148 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:02:19,336 INFO Centre switch pressed
+2026-12-07 15:02:19,383 INFO Centre PRESS = 2.206 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:02:23,890 INFO Centre switch pressed
+2026-12-07 15:02:23,938 INFO Centre PRESS = 2.263 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:02:28,162 INFO Centre switch pressed
+2026-12-07 15:02:28,207 INFO Centre PRESS = 2.317 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:02:32,355 INFO Centre switch pressed
+2026-12-07 15:02:32,399 INFO Centre PRESS = 2.376 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:02:37,752 INFO Centre switch pressed
+2026-12-07 15:02:37,818 INFO Centre PRESS = 2.431 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:02:42,512 INFO Centre switch pressed
+2026-12-07 15:02:42,569 INFO Centre PRESS = 2.485 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:02:50,319 INFO Centre switch pressed
+2026-12-07 15:02:50,363 INFO Centre PRESS = 2.542 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:02:55,164 INFO Centre switch pressed
+2026-12-07 15:02:55,229 INFO Centre PRESS = 2.598 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:03:00,187 INFO Centre switch pressed
+2026-12-07 15:03:00,231 INFO Centre PRESS = 2.654 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:03:05,173 INFO Centre switch pressed
+2026-12-07 15:03:05,241 INFO Centre PRESS = 2.711 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:03:09,599 INFO Centre switch pressed
+2026-12-07 15:03:09,663 INFO Centre PRESS = 2.766 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:03:15,565 INFO Centre switch pressed
+2026-12-07 15:03:15,633 INFO Centre PRESS = 2.826 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:03:19,773 INFO Centre switch pressed
+2026-12-07 15:03:19,841 INFO Centre PRESS = 2.884 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:03:27,386 INFO Centre switch pressed
+2026-12-07 15:03:27,439 INFO Centre PRESS = 2.937 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:03:32,326 INFO Centre switch pressed
+2026-12-07 15:03:32,406 INFO Centre PRESS = 2.992 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:03:37,260 INFO Centre switch pressed
+2026-12-07 15:03:37,306 INFO Centre PRESS = 3.046 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:03:41,466 INFO Centre switch pressed
+2026-12-07 15:03:41,511 INFO Centre PRESS = 3.104 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:03:45,625 INFO Centre switch pressed
+2026-12-07 15:03:45,671 INFO Centre PRESS = 3.160 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:03:49,959 INFO Centre switch pressed
+2026-12-07 15:03:50,004 INFO Centre PRESS = 3.215 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:03:54,066 INFO Centre switch pressed
+2026-12-07 15:03:54,124 INFO Centre PRESS = 3.267 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:04:01,621 INFO Centre switch pressed
+2026-12-07 15:04:01,665 INFO Centre PRESS = 3.323 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:04:05,705 INFO Centre switch pressed
+2026-12-07 15:04:05,750 INFO Centre PRESS = 3.379 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:04:09,792 INFO Centre switch pressed
+2026-12-07 15:04:09,836 INFO Centre PRESS = 3.436 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:04:13,729 INFO Centre switch pressed
+2026-12-07 15:04:13,792 INFO Centre PRESS = 3.490 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:04:18,329 INFO Centre switch pressed
+2026-12-07 15:04:18,373 INFO Centre PRESS = 3.544 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:04:22,409 INFO Centre switch pressed
+2026-12-07 15:04:22,468 INFO Centre PRESS = 3.598 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:04:26,397 INFO Centre switch pressed
+2026-12-07 15:04:26,448 INFO Centre PRESS = 3.652 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:04:30,832 INFO Centre switch pressed
+2026-12-07 15:04:30,878 INFO Centre PRESS = 3.708 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:04:38,427 INFO Centre switch pressed
+2026-12-07 15:04:38,470 INFO Centre PRESS = 3.761 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:04:43,021 INFO Centre switch pressed
+2026-12-07 15:04:43,065 INFO Centre PRESS = 3.817 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:04:47,561 INFO Centre switch pressed
+2026-12-07 15:04:47,648 INFO Centre PRESS = 3.872 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:04:53,693 INFO Centre switch pressed
+2026-12-07 15:04:53,762 INFO Centre PRESS = 3.928 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:04:58,134 INFO Centre switch pressed
+2026-12-07 15:04:58,178 INFO Centre PRESS = 3.984 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:05:02,285 INFO Centre switch pressed
+2026-12-07 15:05:02,357 INFO Centre PRESS = 4.040 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:05:07,242 INFO Centre switch pressed
+2026-12-07 15:05:07,289 INFO Centre PRESS = 4.095 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:05:14,466 INFO Centre switch pressed
+2026-12-07 15:05:14,513 INFO Centre PRESS = 4.153 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:05:19,108 INFO Centre switch pressed
+2026-12-07 15:05:19,164 INFO Centre PRESS = 4.206 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:05:23,095 INFO Centre switch pressed
+2026-12-07 15:05:23,159 INFO Centre PRESS = 4.265 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:05:27,277 INFO Centre switch pressed
+2026-12-07 15:05:27,323 INFO Centre PRESS = 4.319 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:05:31,065 INFO Centre switch pressed
+2026-12-07 15:05:31,122 INFO Centre PRESS = 4.374 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:05:36,600 INFO Centre switch pressed
+2026-12-07 15:05:36,651 INFO Centre PRESS = 4.427 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:05:40,784 INFO Centre switch pressed
+2026-12-07 15:05:40,829 INFO Centre PRESS = 4.480 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:05:48,547 INFO Centre switch pressed
+2026-12-07 15:05:48,593 INFO Centre PRESS = 4.534 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:05:53,322 INFO Centre switch pressed
+2026-12-07 15:05:53,368 INFO Centre PRESS = 4.586 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:05:58,049 INFO Centre switch pressed
+2026-12-07 15:05:58,093 INFO Centre PRESS = 4.640 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:06:02,792 INFO Centre switch pressed
+2026-12-07 15:06:02,852 INFO Centre PRESS = 4.695 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:06:07,545 INFO Centre switch pressed
+2026-12-07 15:06:07,591 INFO Centre PRESS = 4.747 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:06:12,517 INFO Centre switch pressed
+2026-12-07 15:06:12,582 INFO Centre PRESS = 4.801 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:06:17,337 INFO Centre switch pressed
+2026-12-07 15:06:17,381 INFO Centre PRESS = 4.856 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:06:24,829 INFO Centre switch pressed
+2026-12-07 15:06:24,888 INFO Centre PRESS = 4.915 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:06:29,780 INFO Centre switch pressed
+2026-12-07 15:06:29,824 INFO Centre PRESS = 4.972 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:06:34,485 INFO Centre switch pressed
+2026-12-07 15:06:34,532 INFO Centre PRESS = 5.026 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:06:39,390 INFO Centre switch pressed
+2026-12-07 15:06:39,435 INFO Centre PRESS = 5.080 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:06:44,067 INFO Centre switch pressed
+2026-12-07 15:06:44,112 INFO Centre PRESS = 5.139 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:06:50,372 INFO Centre switch pressed
+2026-12-07 15:06:50,424 INFO Centre PRESS = 5.192 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:06:55,104 INFO Centre switch pressed
+2026-12-07 15:06:55,184 INFO Centre PRESS = 5.249 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:07:02,824 INFO Centre switch pressed
+2026-12-07 15:07:02,872 INFO Centre PRESS = 5.302 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:07:07,514 INFO Centre switch pressed
+2026-12-07 15:07:07,561 INFO Centre PRESS = 5.356 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:07:12,111 INFO Centre switch pressed
+2026-12-07 15:07:12,180 INFO Centre PRESS = 5.411 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:07:16,876 INFO Centre switch pressed
+2026-12-07 15:07:16,920 INFO Centre PRESS = 5.464 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:07:21,864 INFO Centre switch pressed
+2026-12-07 15:07:21,931 INFO Centre PRESS = 5.520 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:09:21,595 INFO Right switch pressed
+2026-12-07 15:09:21,639 INFO Right PRESS = -27.5615 g [ok, batch not read, read 0 ms after press]
+2026-12-07 15:09:21,639 INFO Right queued press at 2026-12-07T15:09:21 for RTSP playback fallback (unreadable or missing batch)
+2026-12-07 15:09:33,324 INFO Right RTSP fallback checking playback [2026_12_07_15_02_00 -> 2026_12_07_15_02_06] (need_weight=False, need_batch=True)
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64162bc0] CABAC_MAX_BIN : 31
+2026-12-07 15:09:47,258 WARNING Right RTSP fallback found neither weight nor batch for press at 2026-12-07T15:09:21.323
+2026-12-07 15:25:50,592 INFO Centre switch pressed
+2026-12-07 15:25:53,968 INFO Centre PRESS = 5.455 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 15:27:46,300 INFO Right switch pressed
+2026-12-07 15:27:46,373 INFO Right PRESS = -27.5615 g [rejected_repeat, batch not read, read 0 ms after press]
+2026-12-07 15:27:46,374 INFO Right queued press at 2026-12-07T15:27:46 for RTSP playback fallback (unreadable or missing batch)
+2026-12-07 15:27:58,289 INFO Right RTSP fallback checking playback [2026_12_07_15_20_25 -> 2026_12_07_15_20_31] (need_weight=False, need_batch=True)
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 31
+[hevc @ 0x7bab64241100] CABAC_MAX_BIN : 7
+[hevc @ 0x7bab64241100] The cu_qp_delta 1094995529 is outside the valid range [-26, 25].
+2026-12-07 15:28:10,706 WARNING Right RTSP fallback found neither weight nor batch for press at 2026-12-07T15:27:46.288
+2026-12-07 15:28:19,457 INFO Centre balance moved: offset (-143, -68) px, rotation +0.1 deg, width x0.966 vs reference (match 0.42)
+2026-12-07 15:28:23,514 INFO Centre balance moved: offset (-144, -69) px, rotation -0.3 deg, width x0.951 vs reference (match 0.41)
+2026-12-07 15:28:24,510 INFO Centre balance moved: offset (-141, -68) px, rotation +0.1 deg, width x0.991 vs reference (match 0.63)
+2026-12-07 15:28:33,564 INFO Centre balance moved: offset (-143, -69) px, rotation -0.2 deg, width x0.963 vs reference (match 0.49)
+2026-12-07 15:28:34,555 INFO Centre balance moved: offset (-141, -68) px, rotation +0.1 deg, width x0.989 vs reference (match 0.55)
+2026-12-07 15:28:36,585 INFO Centre balance moved: offset (-145, -69) px, rotation -0.6 deg, width x0.936 vs reference (match 0.46)
+2026-12-07 15:28:37,569 INFO Centre balance moved: offset (-143, -69) px, rotation -0.3 deg, width x0.951 vs reference (match 0.48)
+2026-12-07 15:28:45,653 INFO Centre balance moved: offset (-141, -68) px, rotation +0.0 deg, width x0.985 vs reference (match 0.55)
+2026-12-07 15:28:53,479 INFO Centre balance moved: offset (-143, -69) px, rotation +0.0 deg, width x0.960 vs reference (match 0.42)
+2026-12-07 15:28:54,477 INFO Centre balance moved: offset (-141, -69) px, rotation -0.0 deg, width x0.986 vs reference (match 0.53)
+2026-12-07 15:29:18,756 INFO Centre batch sheet: no longer read
+2026-12-07 15:29:34,656 INFO Centre batch sheet: camera reads BR2612028
+2026-12-07 15:45:06,208 INFO Centre batch sheet: no longer read
+2026-12-07 16:39:34,706 INFO Right batch sheet: camera reads BR2612028
+2026-12-07 16:41:27,289 INFO Right switch pressed
+2026-12-07 16:41:27,336 INFO Right PRESS = 0.0506 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 16:42:06,418 INFO Right switch pressed
+2026-12-07 16:42:06,469 INFO Right PRESS = 0.0741 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 16:49:37,370 INFO Right switch pressed
+2026-12-07 16:49:37,412 INFO Right PRESS = -82.2317 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 16:49:45,465 INFO Centre batch sheet: camera reads BR2612028
+2026-12-07 17:07:27,934 INFO Centre switch pressed
+2026-12-07 17:07:27,993 INFO Centre PRESS = 0.000 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:07:30,629 INFO Centre switch pressed
+2026-12-07 17:07:30,681 INFO Centre PRESS = 0.000 g [rejected_repeat, batch BR2612028, read 0 ms after press]
+2026-12-07 17:07:35,996 INFO Centre switch pressed
+2026-12-07 17:07:36,041 INFO Centre PRESS = 0.052 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:07:40,328 INFO Centre switch pressed
+2026-12-07 17:07:40,366 INFO Centre PRESS = 0.107 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:07:48,199 INFO Centre switch pressed
+2026-12-07 17:07:48,245 INFO Centre PRESS = 0.163 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:07:53,588 INFO Centre switch pressed
+2026-12-07 17:07:53,632 INFO Centre PRESS = 0.217 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:07:58,155 INFO Centre switch pressed
+2026-12-07 17:07:58,199 INFO Centre PRESS = 0.273 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:08:02,597 INFO Centre switch pressed
+2026-12-07 17:08:02,652 INFO Centre PRESS = 0.332 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:08:06,574 INFO Centre switch pressed
+2026-12-07 17:08:06,624 INFO Centre PRESS = 0.388 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:08:11,545 INFO Centre switch pressed
+2026-12-07 17:08:11,583 INFO Centre PRESS = 0.444 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:08:16,947 INFO Centre switch pressed
+2026-12-07 17:08:17,007 INFO Centre PRESS = 0.499 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:08:24,965 INFO Centre switch pressed
+2026-12-07 17:08:25,019 INFO Centre PRESS = 0.554 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:08:29,533 INFO Centre switch pressed
+2026-12-07 17:08:29,595 INFO Centre PRESS = 0.608 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:08:34,411 INFO Centre switch pressed
+2026-12-07 17:08:34,457 INFO Centre PRESS = 0.661 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:08:39,410 INFO Centre switch pressed
+2026-12-07 17:08:39,448 INFO Centre PRESS = 0.718 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:08:44,582 INFO Centre switch pressed
+2026-12-07 17:08:44,624 INFO Centre PRESS = 0.774 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:08:48,995 INFO Centre switch pressed
+2026-12-07 17:08:49,040 INFO Centre PRESS = 0.831 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:08:57,949 INFO Centre switch pressed
+2026-12-07 17:08:57,988 INFO Centre PRESS = 0.890 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:09:02,300 INFO Centre switch pressed
+2026-12-07 17:09:02,347 INFO Centre PRESS = 0.945 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:09:06,631 INFO Centre switch pressed
+2026-12-07 17:09:06,675 INFO Centre PRESS = 1.003 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:09:12,118 INFO Centre switch pressed
+2026-12-07 17:09:12,164 INFO Centre PRESS = 1.060 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:09:16,571 INFO Centre switch pressed
+2026-12-07 17:09:16,637 INFO Centre PRESS = 1.113 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:09:21,700 INFO Centre switch pressed
+2026-12-07 17:09:21,745 INFO Centre PRESS = 1.168 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:09:26,332 INFO Centre switch pressed
+2026-12-07 17:09:26,375 INFO Centre PRESS = 1.226 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:09:35,551 INFO Centre switch pressed
+2026-12-07 17:09:35,597 INFO Centre PRESS = 1.281 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:09:39,892 INFO Centre switch pressed
+2026-12-07 17:09:39,937 INFO Centre PRESS = 1.338 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:09:44,968 INFO Centre switch pressed
+2026-12-07 17:09:45,015 INFO Centre PRESS = 1.393 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:09:49,433 INFO Centre switch pressed
+2026-12-07 17:09:49,480 INFO Centre PRESS = 1.450 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:09:53,943 INFO Centre switch pressed
+2026-12-07 17:09:54,007 INFO Centre PRESS = 1.504 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:09:58,362 INFO Centre switch pressed
+2026-12-07 17:09:58,408 INFO Centre PRESS = 1.558 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:10:02,993 INFO Centre switch pressed
+2026-12-07 17:10:03,047 INFO Centre PRESS = 1.614 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:10:10,910 INFO Centre switch pressed
+2026-12-07 17:10:10,975 INFO Centre PRESS = 1.669 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:10:16,063 INFO Centre switch pressed
+2026-12-07 17:10:16,107 INFO Centre PRESS = 1.724 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:10:21,108 INFO Centre switch pressed
+2026-12-07 17:10:21,152 INFO Centre PRESS = 1.777 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:10:26,288 INFO Centre switch pressed
+2026-12-07 17:10:26,335 INFO Centre PRESS = 1.832 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:10:33,312 INFO Centre switch pressed
+2026-12-07 17:10:33,358 INFO Centre PRESS = 1.887 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:10:37,734 INFO Centre switch pressed
+2026-12-07 17:10:37,778 INFO Centre PRESS = 1.940 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:10:45,818 INFO Centre switch pressed
+2026-12-07 17:10:45,861 INFO Centre PRESS = 1.996 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:10:51,146 INFO Centre switch pressed
+2026-12-07 17:10:51,189 INFO Centre PRESS = 2.051 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:10:59,034 INFO Centre switch pressed
+2026-12-07 17:10:59,097 INFO Centre PRESS = 2.108 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:11:03,896 INFO Centre switch pressed
+2026-12-07 17:11:03,940 INFO Centre PRESS = 2.165 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:11:08,244 INFO Centre switch pressed
+2026-12-07 17:11:08,301 INFO Centre PRESS = 2.219 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:11:14,672 INFO Centre switch pressed
+2026-12-07 17:11:14,730 INFO Centre PRESS = 2.273 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:11:22,810 INFO Centre switch pressed
+2026-12-07 17:11:22,857 INFO Centre PRESS = 2.327 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:11:28,349 INFO Centre switch pressed
+2026-12-07 17:11:28,396 INFO Centre PRESS = 2.381 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:11:33,022 INFO Centre switch pressed
+2026-12-07 17:11:33,066 INFO Centre PRESS = 2.436 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:11:37,569 INFO Centre switch pressed
+2026-12-07 17:11:37,615 INFO Centre PRESS = 2.489 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:11:42,749 INFO Centre switch pressed
+2026-12-07 17:11:42,796 INFO Centre PRESS = 2.545 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:11:47,457 INFO Centre switch pressed
+2026-12-07 17:11:47,500 INFO Centre PRESS = 2.597 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:11:52,647 INFO Centre switch pressed
+2026-12-07 17:11:52,692 INFO Centre PRESS = 2.651 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:12:01,280 INFO Centre switch pressed
+2026-12-07 17:12:01,351 INFO Centre PRESS = 2.704 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:12:06,951 INFO Centre switch pressed
+2026-12-07 17:12:06,994 INFO Centre PRESS = 2.756 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:12:12,713 INFO Centre switch pressed
+2026-12-07 17:12:12,758 INFO Centre PRESS = 2.815 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:12:18,944 INFO Centre switch pressed
+2026-12-07 17:12:18,993 INFO Centre PRESS = 2.869 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:12:23,957 INFO Centre switch pressed
+2026-12-07 17:12:24,001 INFO Centre PRESS = 2.923 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:12:32,821 INFO Centre switch pressed
+2026-12-07 17:12:32,866 INFO Centre PRESS = 2.977 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:12:37,445 INFO Centre switch pressed
+2026-12-07 17:12:37,503 INFO Centre PRESS = 3.034 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:12:43,478 INFO Centre switch pressed
+2026-12-07 17:12:43,544 INFO Centre PRESS = 3.088 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:12:50,268 INFO Centre switch pressed
+2026-12-07 17:12:50,314 INFO Centre PRESS = 3.142 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:12:55,115 INFO Centre switch pressed
+2026-12-07 17:12:55,161 INFO Centre PRESS = 3.198 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:12:59,611 INFO Centre switch pressed
+2026-12-07 17:12:59,659 INFO Centre PRESS = 3.253 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:13:04,836 INFO Centre switch pressed
+2026-12-07 17:13:04,892 INFO Centre PRESS = 3.308 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:13:13,989 INFO Centre switch pressed
+2026-12-07 17:13:14,032 INFO Centre PRESS = 3.361 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:13:18,496 INFO Centre switch pressed
+2026-12-07 17:13:18,557 INFO Centre PRESS = 3.416 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:13:22,667 INFO Centre switch pressed
+2026-12-07 17:13:22,711 INFO Centre PRESS = 3.468 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:13:27,315 INFO Centre switch pressed
+2026-12-07 17:13:27,373 INFO Centre PRESS = 3.526 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:13:31,838 INFO Centre switch pressed
+2026-12-07 17:13:31,881 INFO Centre PRESS = 3.580 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:13:37,238 INFO Centre switch pressed
+2026-12-07 17:13:37,281 INFO Centre PRESS = 3.633 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:13:45,494 INFO Centre switch pressed
+2026-12-07 17:13:45,542 INFO Centre PRESS = 3.688 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:13:49,824 INFO Centre switch pressed
+2026-12-07 17:13:49,867 INFO Centre PRESS = 3.742 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:13:54,327 INFO Centre switch pressed
+2026-12-07 17:13:54,375 INFO Centre PRESS = 3.794 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:13:58,823 INFO Centre switch pressed
+2026-12-07 17:13:58,881 INFO Centre PRESS = 3.850 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:14:04,099 INFO Centre switch pressed
+2026-12-07 17:14:04,142 INFO Centre PRESS = 3.908 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:14:08,172 INFO Centre switch pressed
+2026-12-07 17:14:08,229 INFO Centre PRESS = 3.962 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:14:12,312 INFO Centre switch pressed
+2026-12-07 17:14:12,358 INFO Centre PRESS = 4.015 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:14:20,340 INFO Centre switch pressed
+2026-12-07 17:14:20,398 INFO Centre PRESS = 4.068 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:14:24,708 INFO Centre switch pressed
+2026-12-07 17:14:24,775 INFO Centre PRESS = 4.121 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:14:28,991 INFO Centre switch pressed
+2026-12-07 17:14:29,037 INFO Centre PRESS = 4.175 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:14:33,405 INFO Centre switch pressed
+2026-12-07 17:14:33,449 INFO Centre PRESS = 4.229 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:14:37,805 INFO Centre switch pressed
+2026-12-07 17:14:37,849 INFO Centre PRESS = 4.282 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:14:41,868 INFO Centre switch pressed
+2026-12-07 17:14:41,914 INFO Centre PRESS = 4.338 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:14:46,131 INFO Centre switch pressed
+2026-12-07 17:14:46,187 INFO Centre PRESS = 4.392 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:14:51,305 INFO Centre switch pressed
+2026-12-07 17:14:51,353 INFO Centre PRESS = 4.447 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:15:00,180 INFO Centre switch pressed
+2026-12-07 17:15:00,227 INFO Centre PRESS = 4.501 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:15:04,832 INFO Centre switch pressed
+2026-12-07 17:15:04,882 INFO Centre PRESS = 4.555 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:15:09,498 INFO Centre switch pressed
+2026-12-07 17:15:09,554 INFO Centre PRESS = 4.609 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:15:15,612 INFO Centre switch pressed
+2026-12-07 17:15:15,656 INFO Centre PRESS = 4.663 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:15:20,065 INFO Centre switch pressed
+2026-12-07 17:15:20,115 INFO Centre PRESS = 4.718 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:15:24,383 INFO Centre switch pressed
+2026-12-07 17:15:24,442 INFO Centre PRESS = 4.773 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:15:32,305 INFO Centre switch pressed
+2026-12-07 17:15:32,371 INFO Centre PRESS = 4.830 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:15:37,115 INFO Centre switch pressed
+2026-12-07 17:15:37,182 INFO Centre PRESS = 4.886 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:15:41,882 INFO Centre switch pressed
+2026-12-07 17:15:41,926 INFO Centre PRESS = 4.938 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:15:47,160 INFO Centre switch pressed
+2026-12-07 17:15:47,207 INFO Centre PRESS = 4.994 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:15:51,560 INFO Centre switch pressed
+2026-12-07 17:15:51,607 INFO Centre PRESS = 5.048 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:15:55,951 INFO Centre switch pressed
+2026-12-07 17:15:55,997 INFO Centre PRESS = 5.103 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:16:00,512 INFO Centre switch pressed
+2026-12-07 17:16:00,555 INFO Centre PRESS = 5.156 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:16:08,458 INFO Centre switch pressed
+2026-12-07 17:16:08,527 INFO Centre PRESS = 5.210 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:16:12,953 INFO Centre switch pressed
+2026-12-07 17:16:13,001 INFO Centre PRESS = 5.265 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:16:17,821 INFO Centre switch pressed
+2026-12-07 17:16:17,867 INFO Centre PRESS = 5.319 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:16:22,604 INFO Centre switch pressed
+2026-12-07 17:16:22,647 INFO Centre PRESS = 5.379 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:16:27,195 INFO Centre switch pressed
+2026-12-07 17:16:27,243 INFO Centre PRESS = 5.435 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:16:32,091 INFO Centre switch pressed
+2026-12-07 17:16:32,135 INFO Centre PRESS = 5.488 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:31:02,040 INFO Left batch sheet: no longer read
+2026-12-07 17:34:21,113 INFO Centre batch sheet: no longer read
+2026-12-07 17:34:55,232 INFO Centre batch sheet: camera reads BR2612028
+2026-12-07 17:36:51,031 INFO Right batch sheet: no longer read
+2026-12-07 17:37:18,858 INFO Right batch sheet: camera reads BR2712028
+2026-12-07 17:37:31,156 INFO Right batch sheet: no longer read
+2026-12-07 17:37:34,957 INFO Right batch sheet: camera reads BR2412028
+2026-12-07 17:37:54,288 INFO Centre balance moved: offset (-143, -69) px, rotation -0.3 deg, width x0.959 vs reference (match 0.47)
+2026-12-07 17:37:56,303 INFO Centre balance moved: offset (-141, -68) px, rotation +0.0 deg, width x0.992 vs reference (match 0.62)
+2026-12-07 17:37:57,329 INFO Centre balance moved: offset (-144, -69) px, rotation -0.4 deg, width x0.952 vs reference (match 0.49)
+2026-12-07 17:37:58,320 INFO Centre balance moved: offset (-141, -69) px, rotation +0.0 deg, width x0.989 vs reference (match 0.53)
+2026-12-07 17:38:03,330 INFO Centre balance moved: offset (-142, -69) px, rotation -0.2 deg, width x0.973 vs reference (match 0.48)
+2026-12-07 17:38:07,503 INFO Centre balance moved: offset (-141, -68) px, rotation +0.1 deg, width x0.994 vs reference (match 0.64)
+2026-12-07 17:38:16,113 INFO Right batch sheet: no longer read
+2026-12-07 17:38:17,253 INFO Centre batch sheet: no longer read
+2026-12-07 17:38:26,961 INFO Centre batch sheet: camera reads BR2612028
+2026-12-07 17:38:54,544 INFO Centre batch sheet: no longer read
+2026-12-07 17:40:46,875 INFO Right batch sheet: camera reads BR2612028
+2026-12-07 17:41:18,560 INFO Centre batch sheet: camera reads BR2612028
+2026-12-07 17:42:01,494 INFO Centre switch pressed
+2026-12-07 17:42:01,550 INFO Centre PRESS = 0.000 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 17:42:04,322 INFO Centre switch pressed
+2026-12-07 17:42:04,373 INFO Centre PRESS = 0.000 g [rejected_repeat, batch BR2612028, read 0 ms after press]
+2026-12-07 17:42:26,607 INFO Centre batch sheet: no longer read
+2026-12-07 18:09:24,913 INFO Left balance moved: offset (-71, -134) px, rotation +1.8 deg, width x0.972 vs reference (match 0.46)
+2026-12-07 18:09:25,922 INFO Left balance moved: offset (-66, -134) px, rotation +1.7 deg, width x0.916 vs reference (match 0.51)
+2026-12-07 18:11:02,353 INFO Right batch sheet: no longer read
+2026-12-07 18:26:44,836 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:33:13,951 INFO Right batch sheet: no longer read
+2026-12-07 18:33:20,422 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:33:42,612 INFO Centre switch pressed
+2026-12-07 18:33:42,931 INFO Centre balance moved: offset (-137, -69) px, rotation +0.2 deg, width x0.949 vs reference (match 0.43)
+2026-12-07 18:33:42,976 INFO Centre PRESS = 9.988 g [ok_late, batch not read, read 36 ms after press]
+2026-12-07 18:33:42,976 INFO Centre queued press at 2026-12-07T18:33:42 for RTSP playback fallback (unreadable or missing batch)
+2026-12-07 18:33:43,793 INFO Centre balance moved: offset (-141, -68) px, rotation +0.1 deg, width x0.994 vs reference (match 0.62)
+2026-12-07 18:33:54,605 INFO Centre RTSP fallback checking playback [2026_12_07_18_26_21 -> 2026_12_07_18_26_27] (need_weight=False, need_batch=True)
+2026-12-07 18:34:02,822 WARNING Centre RTSP fallback found neither weight nor batch for press at 2026-12-07T18:33:42.596
+2026-12-07 18:34:33,151 INFO Right batch sheet: no longer read
+2026-12-07 18:34:42,472 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:35:07,598 INFO Right switch pressed
+2026-12-07 18:35:07,652 INFO Right PRESS = 2.3073 g [ok, batch TN2612023, read 0 ms after press]
+2026-12-07 18:35:47,394 INFO Right switch pressed
+2026-12-07 18:35:47,437 INFO Right PRESS = 0.5187 g [ok, batch TN2612023, read 0 ms after press]
+2026-12-07 18:36:45,303 INFO Right switch pressed
+2026-12-07 18:36:45,357 INFO Right PRESS = 2.7665 g [ok, batch TN2612023, read 0 ms after press]
+2026-12-07 18:37:15,135 INFO Right switch pressed
+2026-12-07 18:37:15,178 INFO Right PRESS = 0.3412 g [ok, batch TN2612023, read 0 ms after press]
+2026-12-07 18:37:32,778 INFO Right batch sheet: no longer read
+2026-12-07 18:37:34,293 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:38:10,786 INFO Right batch sheet: no longer read
+2026-12-07 18:38:17,117 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:39:20,405 INFO Right batch sheet: no longer read
+2026-12-07 18:39:26,818 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:40:49,925 INFO Right batch sheet: no longer read
+2026-12-07 18:40:51,495 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:40:56,254 INFO Right batch sheet: no longer read
+2026-12-07 18:41:07,066 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:41:13,238 INFO Right batch sheet: no longer read
+2026-12-07 18:41:25,830 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:41:28,920 INFO Right batch sheet: no longer read
+2026-12-07 18:41:30,496 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:41:36,749 INFO Right batch sheet: no longer read
+2026-12-07 18:41:49,363 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:42:06,912 INFO Right batch sheet: no longer read
+2026-12-07 18:42:13,122 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:42:43,019 INFO Right batch sheet: no longer read
+2026-12-07 18:42:46,069 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:42:49,262 INFO Right batch sheet: no longer read
+2026-12-07 18:42:50,893 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:42:55,667 INFO Right batch sheet: no longer read
+2026-12-07 18:42:57,208 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:43:00,299 INFO Right batch sheet: no longer read
+2026-12-07 18:43:01,872 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:43:31,880 INFO Right batch sheet: no longer read
+2026-12-07 18:43:35,054 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:44:06,831 INFO Right batch sheet: no longer read
+2026-12-07 18:44:08,434 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:44:24,327 INFO Right batch sheet: no longer read
+2026-12-07 18:44:27,486 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:44:44,410 INFO Right batch sheet: no longer read
+2026-12-07 18:44:45,982 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:45:05,074 INFO Right batch sheet: no longer read
+2026-12-07 18:45:15,992 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:45:23,686 INFO Right batch sheet: no longer read
+2026-12-07 18:45:34,896 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:45:42,682 INFO Right batch sheet: no longer read
+2026-12-07 18:45:45,878 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:45:48,941 INFO Right batch sheet: no longer read
+2026-12-07 18:45:50,567 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:46:01,393 INFO Right batch sheet: no longer read
+2026-12-07 18:46:08,161 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:46:11,264 INFO Right batch sheet: no longer read
+2026-12-07 18:46:12,852 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:46:19,143 INFO Right batch sheet: no longer read
+2026-12-07 18:46:26,942 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:46:44,399 INFO Right batch sheet: no longer read
+2026-12-07 18:46:47,440 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:46:56,665 INFO Right batch sheet: no longer read
+2026-12-07 18:46:58,217 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:47:18,731 INFO Right batch sheet: no longer read
+2026-12-07 18:47:25,102 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:48:34,456 INFO Right batch sheet: no longer read
+2026-12-07 18:48:36,005 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:48:40,626 INFO Right batch sheet: no longer read
+2026-12-07 18:48:42,179 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:49:31,073 INFO Right batch sheet: no longer read
+2026-12-07 18:49:42,595 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:52:11,969 INFO Right batch sheet: no longer read
+2026-12-07 18:52:33,621 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:53:03,274 INFO Right batch sheet: no longer read
+2026-12-07 18:53:04,881 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:53:25,633 INFO Right batch sheet: no longer read
+2026-12-07 18:53:28,819 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:53:43,061 INFO Right batch sheet: no longer read
+2026-12-07 18:53:44,595 INFO Right batch sheet: camera reads TN2612022
+2026-12-07 18:53:50,715 INFO Right batch sheet: no longer read
+2026-12-07 18:53:52,254 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 18:53:58,408 INFO Right batch sheet: no longer read
+2026-12-07 18:54:15,314 INFO Right batch sheet: camera reads TN2612023
+2026-12-07 19:06:03,222 INFO Centre batch sheet: camera reads BR2612028
+2026-12-07 19:06:34,467 INFO Centre switch pressed
+2026-12-07 19:06:34,508 INFO Centre PRESS = 0.000 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:06:38,875 INFO Centre switch pressed
+2026-12-07 19:06:38,929 INFO Centre PRESS = 0.000 g [rejected_repeat, batch BR2612028, read 0 ms after press]
+2026-12-07 19:06:43,497 INFO Centre switch pressed
+2026-12-07 19:06:43,559 INFO Centre PRESS = 0.055 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:06:47,938 INFO Centre switch pressed
+2026-12-07 19:06:47,983 INFO Centre PRESS = 0.111 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:06:56,654 INFO Centre switch pressed
+2026-12-07 19:06:56,707 INFO Centre PRESS = 0.166 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:07:01,204 INFO Centre switch pressed
+2026-12-07 19:07:01,245 INFO Centre PRESS = 0.222 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:07:07,116 INFO Centre switch pressed
+2026-12-07 19:07:07,160 INFO Centre PRESS = 0.278 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:07:12,091 INFO Centre switch pressed
+2026-12-07 19:07:12,129 INFO Centre PRESS = 0.334 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:07:16,646 INFO Centre switch pressed
+2026-12-07 19:07:16,694 INFO Centre PRESS = 0.390 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:07:21,075 INFO Centre switch pressed
+2026-12-07 19:07:21,121 INFO Centre PRESS = 0.446 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:07:29,322 INFO Centre switch pressed
+2026-12-07 19:07:29,383 INFO Centre PRESS = 0.500 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:07:35,191 INFO Centre switch pressed
+2026-12-07 19:07:35,231 INFO Centre PRESS = 0.554 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:07:40,290 INFO Centre switch pressed
+2026-12-07 19:07:40,353 INFO Centre PRESS = 0.610 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:07:45,363 INFO Centre switch pressed
+2026-12-07 19:07:45,407 INFO Centre PRESS = 0.664 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:07:50,226 INFO Centre switch pressed
+2026-12-07 19:07:50,278 INFO Centre PRESS = 0.718 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:07:54,724 INFO Centre switch pressed
+2026-12-07 19:07:54,772 INFO Centre PRESS = 0.770 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:07:59,784 INFO Centre switch pressed
+2026-12-07 19:07:59,855 INFO Centre PRESS = 0.825 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:08:07,529 INFO Centre switch pressed
+2026-12-07 19:08:07,603 INFO Centre PRESS = 0.878 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:08:12,620 INFO Centre switch pressed
+2026-12-07 19:08:12,681 INFO Centre PRESS = 0.930 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:08:16,826 INFO Centre switch pressed
+2026-12-07 19:08:16,865 INFO Centre PRESS = 0.987 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:08:21,588 INFO Centre switch pressed
+2026-12-07 19:08:21,627 INFO Centre PRESS = 1.041 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:08:26,816 INFO Centre switch pressed
+2026-12-07 19:08:26,880 INFO Centre PRESS = 1.097 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:08:32,674 INFO Centre switch pressed
+2026-12-07 19:08:32,721 INFO Centre PRESS = 1.153 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:08:40,764 INFO Centre switch pressed
+2026-12-07 19:08:40,804 INFO Centre PRESS = 1.210 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:08:47,012 INFO Centre switch pressed
+2026-12-07 19:08:47,064 INFO Centre PRESS = 1.264 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:08:51,616 INFO Centre switch pressed
+2026-12-07 19:08:51,661 INFO Centre PRESS = 1.319 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:08:56,794 INFO Centre switch pressed
+2026-12-07 19:08:56,857 INFO Centre PRESS = 1.372 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:09:01,496 INFO Centre switch pressed
+2026-12-07 19:09:01,543 INFO Centre PRESS = 1.424 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:09:05,791 INFO Centre switch pressed
+2026-12-07 19:09:05,840 INFO Centre PRESS = 1.480 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:09:09,859 INFO Centre switch pressed
+2026-12-07 19:09:09,905 INFO Centre PRESS = 1.534 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:09:18,583 INFO Centre switch pressed
+2026-12-07 19:09:18,636 INFO Centre PRESS = 1.589 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:09:23,245 INFO Centre switch pressed
+2026-12-07 19:09:23,293 INFO Centre PRESS = 1.646 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:09:27,768 INFO Centre switch pressed
+2026-12-07 19:09:27,812 INFO Centre PRESS = 1.700 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:09:32,934 INFO Centre switch pressed
+2026-12-07 19:09:32,978 INFO Centre PRESS = 1.754 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:09:38,397 INFO Centre switch pressed
+2026-12-07 19:09:38,448 INFO Centre PRESS = 1.811 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:09:43,376 INFO Centre switch pressed
+2026-12-07 19:09:43,427 INFO Centre PRESS = 1.866 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:09:52,017 INFO Centre switch pressed
+2026-12-07 19:09:52,063 INFO Centre PRESS = 1.925 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:09:57,074 INFO Centre switch pressed
+2026-12-07 19:09:57,142 INFO Centre PRESS = 1.979 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:10:02,244 INFO Centre switch pressed
+2026-12-07 19:10:02,291 INFO Centre PRESS = 2.034 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:10:08,084 INFO Centre switch pressed
+2026-12-07 19:10:08,129 INFO Centre PRESS = 2.087 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:10:12,685 INFO Centre switch pressed
+2026-12-07 19:10:12,736 INFO Centre PRESS = 2.144 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:10:17,690 INFO Centre switch pressed
+2026-12-07 19:10:17,728 INFO Centre PRESS = 2.201 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:10:22,481 INFO Centre switch pressed
+2026-12-07 19:10:22,533 INFO Centre PRESS = 2.257 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:10:31,034 INFO Centre switch pressed
+2026-12-07 19:10:31,087 INFO Centre PRESS = 2.311 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:10:35,485 INFO Centre switch pressed
+2026-12-07 19:10:35,525 INFO Centre PRESS = 2.365 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:10:40,213 INFO Centre switch pressed
+2026-12-07 19:10:40,256 INFO Centre PRESS = 2.418 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:10:45,755 INFO Centre switch pressed
+2026-12-07 19:10:45,816 INFO Centre PRESS = 2.472 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:10:50,059 INFO Centre switch pressed
+2026-12-07 19:10:50,109 INFO Centre PRESS = 2.528 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:10:54,604 INFO Centre switch pressed
+2026-12-07 19:10:54,663 INFO Centre PRESS = 2.584 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:10:59,787 INFO Centre switch pressed
+2026-12-07 19:10:59,848 INFO Centre PRESS = 2.641 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:11:08,990 INFO Centre switch pressed
+2026-12-07 19:11:09,038 INFO Centre PRESS = 2.696 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:11:13,661 INFO Centre switch pressed
+2026-12-07 19:11:13,701 INFO Centre PRESS = 2.750 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:11:18,483 INFO Centre switch pressed
+2026-12-07 19:11:18,524 INFO Centre PRESS = 2.803 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:11:23,021 INFO Centre switch pressed
+2026-12-07 19:11:23,060 INFO Centre PRESS = 2.856 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:11:28,387 INFO Centre switch pressed
+2026-12-07 19:11:28,451 INFO Centre PRESS = 2.914 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:11:33,285 INFO Centre switch pressed
+2026-12-07 19:11:33,362 INFO Centre PRESS = 2.971 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:11:41,626 INFO Centre switch pressed
+2026-12-07 19:11:41,682 INFO Centre PRESS = 3.026 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:11:46,694 INFO Centre switch pressed
+2026-12-07 19:11:46,761 INFO Centre PRESS = 3.081 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:11:51,265 INFO Centre switch pressed
+2026-12-07 19:11:51,304 INFO Centre PRESS = 3.136 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:11:56,650 INFO Centre switch pressed
+2026-12-07 19:11:56,698 INFO Centre PRESS = 3.191 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:12:01,067 INFO Centre switch pressed
+2026-12-07 19:12:01,115 INFO Centre PRESS = 3.244 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:12:05,771 INFO Centre switch pressed
+2026-12-07 19:12:05,821 INFO Centre PRESS = 3.298 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:12:10,718 INFO Centre switch pressed
+2026-12-07 19:12:10,763 INFO Centre PRESS = 3.351 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:12:18,429 INFO Centre switch pressed
+2026-12-07 19:12:18,476 INFO Centre PRESS = 3.408 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:12:23,657 INFO Centre switch pressed
+2026-12-07 19:12:23,701 INFO Centre PRESS = 3.460 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:12:28,356 INFO Centre switch pressed
+2026-12-07 19:12:28,395 INFO Centre PRESS = 3.514 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:12:33,415 INFO Centre switch pressed
+2026-12-07 19:12:33,458 INFO Centre PRESS = 3.566 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:12:38,003 INFO Centre switch pressed
+2026-12-07 19:12:38,039 INFO Centre PRESS = 3.618 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:12:42,627 INFO Centre switch pressed
+2026-12-07 19:12:42,669 INFO Centre PRESS = 3.674 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:12:51,234 INFO Centre switch pressed
+2026-12-07 19:12:51,293 INFO Centre PRESS = 3.730 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:12:55,398 INFO Centre switch pressed
+2026-12-07 19:12:55,438 INFO Centre PRESS = 3.782 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:13:00,014 INFO Centre switch pressed
+2026-12-07 19:13:00,055 INFO Centre PRESS = 3.836 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:13:04,281 INFO Centre switch pressed
+2026-12-07 19:13:04,326 INFO Centre PRESS = 3.890 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:13:08,589 INFO Centre switch pressed
+2026-12-07 19:13:08,643 INFO Centre PRESS = 3.945 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:13:13,505 INFO Centre switch pressed
+2026-12-07 19:13:13,550 INFO Centre PRESS = 3.999 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:13:19,509 INFO Centre switch pressed
+2026-12-07 19:13:19,547 INFO Centre PRESS = 4.055 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:13:29,459 INFO Centre switch pressed
+2026-12-07 19:13:29,511 INFO Centre PRESS = 4.110 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:13:35,331 INFO Centre switch pressed
+2026-12-07 19:13:35,399 INFO Centre PRESS = 4.165 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:13:37,760 INFO Centre switch pressed
+2026-12-07 19:13:37,821 INFO Centre PRESS = 4.165 g [rejected_repeat, batch BR2612028, read 0 ms after press]
+2026-12-07 19:13:42,475 INFO Centre switch pressed
+2026-12-07 19:13:42,524 INFO Centre PRESS = 4.220 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:13:46,590 INFO Centre switch pressed
+2026-12-07 19:13:46,640 INFO Centre PRESS = 4.274 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:13:50,540 INFO Centre switch pressed
+2026-12-07 19:13:50,613 INFO Centre PRESS = 4.330 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:13:54,689 INFO Centre switch pressed
+2026-12-07 19:13:54,728 INFO Centre PRESS = 4.383 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:14:02,787 INFO Centre switch pressed
+2026-12-07 19:14:02,827 INFO Centre PRESS = 4.441 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:14:06,887 INFO Centre switch pressed
+2026-12-07 19:14:06,940 INFO Centre PRESS = 4.497 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:14:11,025 INFO Centre switch pressed
+2026-12-07 19:14:11,081 INFO Centre PRESS = 4.554 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:14:16,980 INFO Centre switch pressed
+2026-12-07 19:14:17,022 INFO Centre PRESS = 4.610 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:14:22,225 INFO Centre switch pressed
+2026-12-07 19:14:22,265 INFO Centre PRESS = 4.664 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:14:27,521 INFO Centre switch pressed
+2026-12-07 19:14:27,586 INFO Centre PRESS = 4.719 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:14:33,446 INFO Centre switch pressed
+2026-12-07 19:14:33,493 INFO Centre PRESS = 4.773 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:14:42,323 INFO Centre switch pressed
+2026-12-07 19:14:42,371 INFO Centre PRESS = 4.826 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:14:46,475 INFO Centre switch pressed
+2026-12-07 19:14:46,524 INFO Centre PRESS = 4.879 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:14:50,995 INFO Centre switch pressed
+2026-12-07 19:14:51,039 INFO Centre PRESS = 4.930 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:14:55,204 INFO Centre switch pressed
+2026-12-07 19:14:55,252 INFO Centre PRESS = 4.985 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:14:59,856 INFO Centre switch pressed
+2026-12-07 19:14:59,903 INFO Centre PRESS = 5.040 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:15:04,634 INFO Centre switch pressed
+2026-12-07 19:15:04,683 INFO Centre PRESS = 5.093 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:15:09,697 INFO Centre switch pressed
+2026-12-07 19:15:09,741 INFO Centre PRESS = 5.149 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:15:17,059 INFO Centre switch pressed
+2026-12-07 19:15:17,097 INFO Centre PRESS = 5.204 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:15:20,965 INFO Centre switch pressed
+2026-12-07 19:15:21,033 INFO Centre PRESS = 5.258 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:15:24,278 INFO Centre switch pressed
+2026-12-07 19:15:24,341 INFO Centre PRESS = 5.313 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:15:27,945 INFO Centre switch pressed
+2026-12-07 19:15:27,998 INFO Centre PRESS = 5.367 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:15:31,704 INFO Centre switch pressed
+2026-12-07 19:15:31,751 INFO Centre PRESS = 5.420 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:15:36,047 INFO Centre switch pressed
+2026-12-07 19:15:36,109 INFO Centre PRESS = 5.479 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-07 19:16:07,744 INFO Centre batch sheet: no longer read
+2026-12-07 19:16:53,185 INFO Right switch pressed
+2026-12-07 19:16:53,248 INFO Right PRESS = -0.2473 g [ok, batch TN2612023, read 0 ms after press]
+2026-12-07 19:16:57,582 INFO Centre batch sheet: camera reads BR2612028
+2026-12-07 19:17:57,814 INFO Right switch pressed
+2026-12-07 19:17:57,863 INFO Right PRESS = -0.2474 g [ok, batch TN2612023, read 0 ms after press]
+2026-12-07 19:18:18,650 INFO Centre batch sheet: no longer read
+2026-12-07 19:19:01,027 INFO Right batch sheet: no longer read
+2026-12-07 20:46:17,750 INFO Left balance moved: offset (+194, +200) px, rotation -2.0 deg, width x1.000 vs reference (match 0.80)
+2026-12-07 20:46:17,965 INFO Centre balance moved: offset (-213, +191) px, rotation +4.0 deg, width x1.000 vs reference (match 1.00)
+2026-12-07 20:46:20,868 INFO Centre balance moved: offset (-141, -68) px, rotation +0.1 deg, width x0.990 vs reference (match 0.53)
+2026-12-08 08:39:07,871 INFO Left balance moved: offset (-66, -134) px, rotation +1.6 deg, width x0.915 vs reference (match 0.40)
+2026-12-08 08:56:31,912 INFO Right balance moved: offset (+17, +54) px, rotation -0.2 deg, width x0.973 vs reference (match 0.41)
+2026-12-08 08:56:33,911 INFO Right balance moved: offset (+14, +54) px, rotation -0.3 deg, width x1.006 vs reference (match 0.54)
+2026-12-08 08:57:14,899 INFO Left balance moved: offset (-70, -133) px, rotation +1.6 deg, width x0.898 vs reference (match 0.44)
+2026-12-08 08:57:15,889 INFO Left balance moved: offset (-66, -134) px, rotation +1.7 deg, width x0.915 vs reference (match 0.42)
+2026-12-08 08:57:20,922 INFO Left balance moved: offset (-70, -134) px, rotation +2.0 deg, width x0.962 vs reference (match 0.47)
+2026-12-08 08:57:21,939 INFO Left balance moved: offset (-68, -134) px, rotation +1.7 deg, width x0.933 vs reference (match 0.47)
+2026-12-08 08:57:22,949 INFO Left balance moved: offset (-66, -134) px, rotation +1.6 deg, width x0.911 vs reference (match 0.46)
+2026-12-08 09:12:01,179 INFO Centre balance moved: offset (-142, -68) px, rotation -0.3 deg, width x0.964 vs reference (match 0.52)
+2026-12-08 09:12:02,171 INFO Centre balance moved: offset (-140, -67) px, rotation -0.2 deg, width x0.992 vs reference (match 0.67)
+2026-12-08 09:17:52,087 INFO Centre batch sheet: camera reads BR2612028
+2026-12-08 09:18:51,397 INFO Centre switch pressed
+2026-12-08 09:18:51,448 INFO Centre PRESS = 0.000 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:18:56,400 INFO Centre switch pressed
+2026-12-08 09:18:56,467 INFO Centre PRESS = 0.000 g [rejected_repeat, batch BR2612028, read 0 ms after press]
+2026-12-08 09:19:02,770 INFO Centre switch pressed
+2026-12-08 09:19:02,847 INFO Centre PRESS = 0.053 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:19:08,062 INFO Centre switch pressed
+2026-12-08 09:19:08,133 INFO Centre PRESS = 0.107 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:19:13,051 INFO Centre switch pressed
+2026-12-08 09:19:13,148 INFO Centre PRESS = 0.164 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:19:18,008 INFO Centre switch pressed
+2026-12-08 09:19:18,058 INFO Centre PRESS = 0.221 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:19:23,454 INFO Centre switch pressed
+2026-12-08 09:19:23,527 INFO Centre PRESS = 0.278 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:19:28,738 INFO Centre switch pressed
+2026-12-08 09:19:28,787 INFO Centre PRESS = 0.334 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:19:34,251 INFO Centre switch pressed
+2026-12-08 09:19:34,320 INFO Centre PRESS = 0.392 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:19:39,132 INFO Centre switch pressed
+2026-12-08 09:19:39,183 INFO Centre PRESS = 0.447 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:19:44,148 INFO Centre switch pressed
+2026-12-08 09:19:44,220 INFO Centre PRESS = 0.502 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:19:49,404 INFO Centre switch pressed
+2026-12-08 09:19:49,455 INFO Centre PRESS = 0.555 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:19:54,444 INFO Centre switch pressed
+2026-12-08 09:19:54,510 INFO Centre PRESS = 0.607 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:19:59,529 INFO Centre switch pressed
+2026-12-08 09:19:59,581 INFO Centre PRESS = 0.662 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:20:04,844 INFO Centre switch pressed
+2026-12-08 09:20:04,893 INFO Centre PRESS = 0.717 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:20:10,205 INFO Centre switch pressed
+2026-12-08 09:20:10,280 INFO Centre PRESS = 0.772 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:20:15,404 INFO Centre switch pressed
+2026-12-08 09:20:15,452 INFO Centre PRESS = 0.827 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:20:20,807 INFO Centre switch pressed
+2026-12-08 09:20:20,858 INFO Centre PRESS = 0.883 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:20:26,012 INFO Centre switch pressed
+2026-12-08 09:20:26,081 INFO Centre PRESS = 0.937 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:20:32,796 INFO Centre switch pressed
+2026-12-08 09:20:32,877 INFO Centre PRESS = 0.991 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:20:38,320 INFO Centre switch pressed
+2026-12-08 09:20:38,370 INFO Centre PRESS = 1.045 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:20:43,429 INFO Centre switch pressed
+2026-12-08 09:20:43,495 INFO Centre PRESS = 1.097 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:20:48,124 INFO Centre switch pressed
+2026-12-08 09:20:48,191 INFO Centre PRESS = 1.152 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:20:52,728 INFO Centre switch pressed
+2026-12-08 09:20:52,810 INFO Centre PRESS = 1.207 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:20:57,487 INFO Centre switch pressed
+2026-12-08 09:20:57,566 INFO Centre PRESS = 1.261 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:21:02,532 INFO Centre switch pressed
+2026-12-08 09:21:02,583 INFO Centre PRESS = 1.317 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:21:07,525 INFO Centre switch pressed
+2026-12-08 09:21:07,592 INFO Centre PRESS = 1.372 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:21:12,165 INFO Centre switch pressed
+2026-12-08 09:21:12,238 INFO Centre PRESS = 1.426 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:21:16,942 INFO Centre switch pressed
+2026-12-08 09:21:17,000 INFO Centre PRESS = 1.483 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:21:22,339 INFO Centre switch pressed
+2026-12-08 09:21:22,399 INFO Centre PRESS = 1.540 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:21:26,828 INFO Centre switch pressed
+2026-12-08 09:21:26,914 INFO Centre PRESS = 1.594 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:21:32,124 INFO Centre switch pressed
+2026-12-08 09:21:32,173 INFO Centre PRESS = 1.648 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:21:37,351 INFO Centre switch pressed
+2026-12-08 09:21:37,401 INFO Centre PRESS = 1.701 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:21:42,815 INFO Centre switch pressed
+2026-12-08 09:21:42,901 INFO Centre PRESS = 1.756 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:21:48,837 INFO Centre switch pressed
+2026-12-08 09:21:48,906 INFO Centre PRESS = 1.811 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:21:54,127 INFO Centre switch pressed
+2026-12-08 09:21:54,203 INFO Centre PRESS = 1.866 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:21:59,319 INFO Centre switch pressed
+2026-12-08 09:21:59,385 INFO Centre PRESS = 1.921 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:22:03,948 INFO Centre switch pressed
+2026-12-08 09:22:04,028 INFO Centre PRESS = 1.976 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:22:09,521 INFO Centre switch pressed
+2026-12-08 09:22:09,592 INFO Centre PRESS = 2.029 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:22:14,367 INFO Centre switch pressed
+2026-12-08 09:22:14,441 INFO Centre PRESS = 2.083 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:22:19,372 INFO Centre switch pressed
+2026-12-08 09:22:19,440 INFO Centre PRESS = 2.141 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:22:24,361 INFO Centre switch pressed
+2026-12-08 09:22:24,439 INFO Centre PRESS = 2.194 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:22:29,548 INFO Centre switch pressed
+2026-12-08 09:22:29,628 INFO Centre PRESS = 2.247 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:22:34,765 INFO Centre switch pressed
+2026-12-08 09:22:34,814 INFO Centre PRESS = 2.305 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:22:40,100 INFO Centre switch pressed
+2026-12-08 09:22:40,194 INFO Centre PRESS = 2.358 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:22:45,117 INFO Centre switch pressed
+2026-12-08 09:22:45,185 INFO Centre PRESS = 2.413 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:22:51,160 INFO Centre switch pressed
+2026-12-08 09:22:51,209 INFO Centre PRESS = 2.465 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:22:56,556 INFO Centre switch pressed
+2026-12-08 09:22:56,624 INFO Centre PRESS = 2.521 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:23:01,316 INFO Centre switch pressed
+2026-12-08 09:23:01,369 INFO Centre PRESS = 2.575 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:23:08,249 INFO Centre switch pressed
+2026-12-08 09:23:08,318 INFO Centre PRESS = 2.630 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:23:12,914 INFO Centre switch pressed
+2026-12-08 09:23:12,989 INFO Centre PRESS = 2.685 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:23:17,963 INFO Centre switch pressed
+2026-12-08 09:23:18,023 INFO Centre PRESS = 2.737 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:23:23,516 INFO Centre switch pressed
+2026-12-08 09:23:23,564 INFO Centre PRESS = 2.792 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:23:28,712 INFO Centre switch pressed
+2026-12-08 09:23:28,776 INFO Centre PRESS = 2.844 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:23:34,122 INFO Centre switch pressed
+2026-12-08 09:23:34,172 INFO Centre PRESS = 2.898 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:23:39,148 INFO Centre switch pressed
+2026-12-08 09:23:39,226 INFO Centre PRESS = 2.954 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:23:44,752 INFO Centre switch pressed
+2026-12-08 09:23:44,809 INFO Centre PRESS = 3.008 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:23:50,159 INFO Centre switch pressed
+2026-12-08 09:23:50,227 INFO Centre PRESS = 3.062 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:23:55,318 INFO Centre switch pressed
+2026-12-08 09:23:55,368 INFO Centre PRESS = 3.121 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:24:00,108 INFO Centre switch pressed
+2026-12-08 09:24:00,159 INFO Centre PRESS = 3.176 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:24:05,845 INFO Centre switch pressed
+2026-12-08 09:24:05,906 INFO Centre PRESS = 3.229 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:24:10,762 INFO Centre switch pressed
+2026-12-08 09:24:10,820 INFO Centre PRESS = 3.286 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:24:15,311 INFO Centre switch pressed
+2026-12-08 09:24:15,401 INFO Centre PRESS = 3.342 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:24:20,757 INFO Centre switch pressed
+2026-12-08 09:24:20,833 INFO Centre PRESS = 3.398 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:24:26,774 INFO Centre switch pressed
+2026-12-08 09:24:26,835 INFO Centre PRESS = 3.455 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:24:31,501 INFO Centre switch pressed
+2026-12-08 09:24:31,561 INFO Centre PRESS = 3.508 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:24:35,944 INFO Centre switch pressed
+2026-12-08 09:24:36,006 INFO Centre PRESS = 3.562 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:24:41,113 INFO Centre switch pressed
+2026-12-08 09:24:41,202 INFO Centre PRESS = 3.615 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:24:45,882 INFO Centre switch pressed
+2026-12-08 09:24:45,971 INFO Centre PRESS = 3.670 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:24:51,710 INFO Centre switch pressed
+2026-12-08 09:24:51,780 INFO Centre PRESS = 3.725 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:24:56,347 INFO Centre switch pressed
+2026-12-08 09:24:56,419 INFO Centre PRESS = 3.782 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:25:01,124 INFO Centre switch pressed
+2026-12-08 09:25:01,192 INFO Centre PRESS = 3.839 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:25:06,635 INFO Centre switch pressed
+2026-12-08 09:25:06,707 INFO Centre PRESS = 3.893 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:25:11,753 INFO Centre switch pressed
+2026-12-08 09:25:11,818 INFO Centre PRESS = 3.946 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:25:16,747 INFO Centre switch pressed
+2026-12-08 09:25:16,795 INFO Centre PRESS = 4.000 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:25:22,704 INFO Centre switch pressed
+2026-12-08 09:25:22,791 INFO Centre PRESS = 4.055 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:25:28,259 INFO Centre switch pressed
+2026-12-08 09:25:28,335 INFO Centre PRESS = 4.111 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:25:32,944 INFO Centre switch pressed
+2026-12-08 09:25:33,011 INFO Centre PRESS = 4.165 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:25:38,319 INFO Centre switch pressed
+2026-12-08 09:25:38,386 INFO Centre PRESS = 4.221 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:25:42,906 INFO Centre switch pressed
+2026-12-08 09:25:42,959 INFO Centre PRESS = 4.275 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:25:47,548 INFO Centre switch pressed
+2026-12-08 09:25:47,612 INFO Centre PRESS = 4.327 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:25:52,716 INFO Centre switch pressed
+2026-12-08 09:25:52,780 INFO Centre PRESS = 4.381 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:25:58,389 INFO Centre switch pressed
+2026-12-08 09:25:58,479 INFO Centre PRESS = 4.433 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:26:03,106 INFO Centre switch pressed
+2026-12-08 09:26:03,163 INFO Centre PRESS = 4.491 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:26:07,722 INFO Centre switch pressed
+2026-12-08 09:26:07,786 INFO Centre PRESS = 4.546 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:26:13,711 INFO Centre switch pressed
+2026-12-08 09:26:13,776 INFO Centre PRESS = 4.603 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:26:19,223 INFO Centre switch pressed
+2026-12-08 09:26:19,275 INFO Centre PRESS = 4.657 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:26:23,953 INFO Centre switch pressed
+2026-12-08 09:26:24,023 INFO Centre PRESS = 4.711 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:26:28,969 INFO Centre switch pressed
+2026-12-08 09:26:29,040 INFO Centre PRESS = 4.765 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:26:34,760 INFO Centre switch pressed
+2026-12-08 09:26:34,833 INFO Centre PRESS = 4.821 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:26:39,627 INFO Centre switch pressed
+2026-12-08 09:26:39,692 INFO Centre PRESS = 4.873 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:26:45,158 INFO Centre switch pressed
+2026-12-08 09:26:45,234 INFO Centre PRESS = 4.926 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:26:52,356 INFO Centre switch pressed
+2026-12-08 09:26:52,419 INFO Centre PRESS = 4.980 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:26:57,751 INFO Centre switch pressed
+2026-12-08 09:26:57,826 INFO Centre PRESS = 5.039 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:27:02,958 INFO Centre switch pressed
+2026-12-08 09:27:03,032 INFO Centre PRESS = 5.093 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:27:08,749 INFO Centre switch pressed
+2026-12-08 09:27:08,804 INFO Centre PRESS = 5.150 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:27:14,316 INFO Centre switch pressed
+2026-12-08 09:27:14,377 INFO Centre PRESS = 5.205 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:27:19,909 INFO Centre switch pressed
+2026-12-08 09:27:19,958 INFO Centre PRESS = 5.259 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:27:25,122 INFO Centre switch pressed
+2026-12-08 09:27:25,204 INFO Centre PRESS = 5.313 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:27:30,039 INFO Centre switch pressed
+2026-12-08 09:27:30,105 INFO Centre PRESS = 5.369 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:27:35,316 INFO Centre switch pressed
+2026-12-08 09:27:35,387 INFO Centre PRESS = 5.423 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:27:40,354 INFO Centre switch pressed
+2026-12-08 09:27:40,428 INFO Centre PRESS = 5.480 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 09:52:43,717 INFO Centre batch sheet: no longer read
+2026-12-08 09:52:54,439 INFO Centre balance moved: offset (-143, -68) px, rotation -0.3 deg, width x0.963 vs reference (match 0.48)
+2026-12-08 09:53:02,504 INFO Centre balance moved: offset (-141, -67) px, rotation -0.1 deg, width x0.992 vs reference (match 0.63)
+2026-12-08 09:53:36,665 INFO Centre batch sheet: camera reads BR2612028
+2026-12-08 09:53:46,752 INFO Centre balance moved: offset (-142, -68) px, rotation -0.3 deg, width x0.974 vs reference (match 0.44)
+2026-12-08 09:53:47,768 INFO Centre balance moved: offset (-141, -67) px, rotation -0.1 deg, width x0.991 vs reference (match 0.59)
+2026-12-08 09:53:57,968 INFO Right switch pressed
+2026-12-08 09:53:58,035 INFO Right PRESS = -0.0024 g [ok, batch not read, read 0 ms after press]
+2026-12-08 09:53:58,035 INFO Right queued press at 2026-12-08T09:53:57 for RTSP playback fallback (unreadable or missing batch)
+2026-12-08 09:54:09,963 INFO Right RTSP fallback checking playback [2026_12_08_09_46_36 -> 2026_12_08_09_46_42] (need_weight=False, need_batch=True)
+2026-12-08 09:54:17,548 WARNING Right RTSP fallback found neither weight nor batch for press at 2026-12-08T09:53:57.963
+2026-12-08 09:54:22,293 INFO Centre batch sheet: no longer read
+2026-12-08 10:26:56,136 INFO Centre balance moved: offset (-137, -68) px, rotation +0.2 deg, width x0.944 vs reference (match 0.41)
+2026-12-08 10:26:57,113 INFO Centre balance moved: offset (-138, -68) px, rotation +0.2 deg, width x0.965 vs reference (match 0.43)
+2026-12-08 10:26:59,169 INFO Centre balance moved: offset (-140, -68) px, rotation +0.2 deg, width x0.988 vs reference (match 0.46)
+2026-12-08 10:32:10,873 INFO Centre balance moved: offset (-138, -68) px, rotation +0.2 deg, width x0.965 vs reference (match 0.41)
+2026-12-08 10:32:11,860 INFO Centre balance moved: offset (-140, -68) px, rotation +0.2 deg, width x0.988 vs reference (match 0.51)
+2026-12-08 10:35:30,966 INFO Centre balance moved: offset (-138, -68) px, rotation +0.2 deg, width x0.961 vs reference (match 0.45)
+2026-12-08 10:35:31,908 INFO Centre balance moved: offset (-140, -68) px, rotation +0.2 deg, width x0.984 vs reference (match 0.49)
+2026-12-08 10:42:15,406 INFO Centre balance moved: offset (-139, -68) px, rotation +0.2 deg, width x0.968 vs reference (match 0.49)
+2026-12-08 10:42:17,306 INFO Centre balance moved: offset (-140, -67) px, rotation +0.0 deg, width x0.991 vs reference (match 0.41)
+2026-12-08 10:42:51,566 INFO Centre balance moved: offset (-138, -68) px, rotation +0.2 deg, width x0.969 vs reference (match 0.43)
+2026-12-08 10:42:52,532 INFO Centre balance moved: offset (-140, -68) px, rotation +0.0 deg, width x0.989 vs reference (match 0.44)
+2026-12-08 10:44:58,327 INFO Centre balance moved: offset (-138, -67) px, rotation -0.1 deg, width x0.954 vs reference (match 0.43)
+2026-12-08 10:45:02,317 INFO Centre balance moved: offset (-140, -67) px, rotation -0.0 deg, width x0.994 vs reference (match 0.64)
+2026-12-08 10:45:25,681 INFO Centre switch pressed
+2026-12-08 10:45:33,305 INFO Centre PRESS = no weight g [view_blocked, batch not read, read 2622 ms after press]
+2026-12-08 10:45:33,305 INFO Centre queued press at 2026-12-08T10:45:25 for RTSP playback fallback (unreadable or missing batch)
+2026-12-08 10:45:37,380 INFO Centre RTSP fallback checking playback [2026_12_08_10_38_04 -> 2026_12_08_10_38_10] (need_weight=True, need_batch=True)
+2026-12-08 10:45:39,279 INFO Centre balance moved: offset (-140, -67) px, rotation -0.0 deg, width x0.994 vs reference (match 0.63)
+2026-12-08 10:45:43,934 INFO Centre RTSP fallback RECOVERED press at 2026-12-08T10:45:25.364 [weight=0.000, batch=(kept)]
+2026-12-08 10:48:03,367 INFO Left balance moved: offset (-99, -138) px, rotation +2.3 deg, width x0.997 vs reference (match 0.41)
+2026-12-08 10:48:04,371 INFO Left balance moved: offset (-66, -134) px, rotation +1.5 deg, width x0.916 vs reference (match 0.47)
+2026-12-08 10:49:39,398 INFO Centre switch pressed
+2026-12-08 10:49:46,488 INFO Centre PRESS = no weight g [view_blocked, batch not read, read 2602 ms after press]
+2026-12-08 10:49:46,489 INFO Centre queued press at 2026-12-08T10:49:39 for RTSP playback fallback (unreadable or missing batch)
+2026-12-08 10:49:51,395 INFO Centre RTSP fallback checking playback [2026_12_08_10_42_18 -> 2026_12_08_10_42_24] (need_weight=True, need_batch=True)
+2026-12-08 10:49:55,141 INFO Centre balance moved: offset (-141, -53) px, rotation -1.0 deg, width x0.981 vs reference (match 0.43)
+2026-12-08 10:49:55,342 INFO Centre balance moved: offset (-140, -67) px, rotation -0.1 deg, width x0.993 vs reference (match 0.63)
+2026-12-08 10:49:55,428 INFO Centre balance moved: offset (-153, -71) px, rotation -0.5 deg, width x0.979 vs reference (match 0.63)
+2026-12-08 10:49:55,525 INFO Centre balance moved: offset (-140, -67) px, rotation -0.1 deg, width x0.994 vs reference (match 0.64)
+2026-12-08 10:49:59,462 INFO Centre RTSP fallback RECOVERED press at 2026-12-08T10:49:39.383 [weight=0.000, batch=(kept)]
+2026-12-08 10:50:00,911 INFO Centre switch pressed
+2026-12-08 10:50:06,992 INFO Centre PRESS = no weight g [view_blocked, batch not read, read 3072 ms after press]
+2026-12-08 10:50:06,992 INFO Centre queued press at 2026-12-08T10:50:00 for RTSP playback fallback (unreadable or missing batch)
+2026-12-08 10:50:12,729 INFO Centre RTSP fallback checking playback [2026_12_08_10_42_39 -> 2026_12_08_10_42_45] (need_weight=True, need_batch=True)
+2026-12-08 10:50:21,058 INFO Centre RTSP fallback RECOVERED press at 2026-12-08T10:50:00.710 [weight=0.000, batch=(kept)]
+2026-12-08 10:50:22,280 INFO Centre switch pressed
+2026-12-08 10:50:29,144 INFO Centre PRESS = no weight g [unreadable, batch not read, read 2616 ms after press]
+2026-12-08 10:50:29,144 INFO Centre queued press at 2026-12-08T10:50:22 for RTSP playback fallback (unreadable or missing batch)
+2026-12-08 10:50:34,273 INFO Centre RTSP fallback checking playback [2026_12_08_10_43_01 -> 2026_12_08_10_43_07] (need_weight=True, need_batch=True)
+2026-12-08 10:50:42,890 INFO Centre RTSP fallback RECOVERED press at 2026-12-08T10:50:22.262 [weight=0.000, batch=(kept)]
+2026-12-08 10:51:51,764 INFO Left balance moved: offset (-64, -134) px, rotation +1.8 deg, width x0.891 vs reference (match 0.49)
+2026-12-08 10:51:52,782 INFO Left balance moved: offset (-66, -134) px, rotation +1.6 deg, width x0.918 vs reference (match 0.50)
+2026-12-08 11:02:22,920 INFO Right batch sheet: camera reads BR2611026
+2026-12-08 11:04:18,024 INFO Right switch pressed
+2026-12-08 11:04:18,095 INFO Right PRESS = -0.0017 g [ok, batch BR2611026, read 0 ms after press]
+2026-12-08 11:08:18,690 INFO Right batch sheet: no longer read
+2026-12-08 11:14:42,942 INFO Right switch pressed
+2026-12-08 11:14:43,001 INFO Right PRESS = 0.0000 g [ok, batch not read, read 0 ms after press]
+2026-12-08 11:14:43,001 INFO Right queued press at 2026-12-08T11:14:42 for RTSP playback fallback (unreadable or missing batch)
+2026-12-08 11:14:54,868 INFO Right RTSP fallback checking playback [2026_12_08_11_07_21 -> 2026_12_08_11_07_27] (need_weight=False, need_batch=True)
+2026-12-08 11:15:02,357 WARNING Right RTSP fallback found neither weight nor batch for press at 2026-12-08T11:14:42.867
+2026-12-08 11:17:42,201 INFO Right switch pressed
+2026-12-08 11:17:42,246 INFO Right PRESS = 0.0000 g [rejected_repeat, batch not read, read 0 ms after press]
+2026-12-08 11:17:42,246 INFO Right queued press at 2026-12-08T11:17:42 for RTSP playback fallback (unreadable or missing batch)
+2026-12-08 11:17:54,197 INFO Right RTSP fallback checking playback [2026_12_08_11_10_21 -> 2026_12_08_11_10_27] (need_weight=False, need_batch=True)
+[rtsp @ 0x7ba8b819df80] method DESCRIBE failed: 404 (Not Found)
+[ WARN:27@71681.495] global cap.cpp:212 open VIDEOIO(FFMPEG): backend is generally available but can't be used to capture by name
+2026-12-08 11:17:54,593 WARNING Right RTSP fallback could not connect to rtsp://***@192.168.1.20:554/cam/playback?channel=4&starttime=2026_12_08_11_10_21&endtime=2026_12_08_11_10_27
+2026-12-08 11:21:28,281 INFO Centre balance moved: offset (-144, -68) px, rotation -0.7 deg, width x0.954 vs reference (match 0.40)
+2026-12-08 11:21:30,292 INFO Centre balance moved: offset (-142, -68) px, rotation -0.4 deg, width x0.976 vs reference (match 0.44)
+2026-12-08 11:21:47,376 INFO Centre balance moved: offset (-143, -68) px, rotation -0.9 deg, width x0.958 vs reference (match 0.40)
+2026-12-08 11:21:52,731 INFO Centre switch pressed
+2026-12-08 11:21:54,860 INFO Centre balance moved: offset (-139, -67) px, rotation -0.2 deg, width x0.968 vs reference (match 0.41)
+2026-12-08 11:21:55,009 INFO Centre PRESS = 7.000 g [ok_late, batch not read, read 768 ms after press]
+2026-12-08 11:21:55,009 INFO Centre queued press at 2026-12-08T11:21:52 for RTSP playback fallback (unreadable or missing batch)
+2026-12-08 11:21:56,227 INFO Centre balance moved: offset (-140, -68) px, rotation -0.0 deg, width x0.991 vs reference (match 0.56)
+2026-12-08 11:21:58,105 INFO Left balance moved: offset (-64, -134) px, rotation +1.5 deg, width x0.940 vs reference (match 0.41)
+2026-12-08 11:22:02,134 INFO Left balance moved: offset (-66, -134) px, rotation +1.6 deg, width x0.918 vs reference (match 0.48)
+2026-12-08 11:22:04,726 INFO Centre RTSP fallback checking playback [2026_12_08_11_14_31 -> 2026_12_08_11_14_37] (need_weight=False, need_batch=True)
+2026-12-08 11:22:09,671 WARNING Centre RTSP fallback found neither weight nor batch for press at 2026-12-08T11:21:52.709
+2026-12-08 11:28:45,853 INFO Centre batch sheet: camera reads BR2612028
+2026-12-08 11:30:30,406 INFO Centre switch pressed
+2026-12-08 11:30:30,468 INFO Centre PRESS = 0.000 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:30:36,361 INFO Centre switch pressed
+2026-12-08 11:30:36,445 INFO Centre PRESS = 0.058 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:30:40,536 INFO Centre switch pressed
+2026-12-08 11:30:40,616 INFO Centre PRESS = 0.058 g [rejected_repeat, batch BR2612028, read 0 ms after press]
+2026-12-08 11:30:45,437 INFO Centre switch pressed
+2026-12-08 11:30:45,506 INFO Centre PRESS = 0.112 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:30:50,798 INFO Centre switch pressed
+2026-12-08 11:30:50,867 INFO Centre PRESS = 0.167 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:30:56,203 INFO Centre switch pressed
+2026-12-08 11:30:56,280 INFO Centre PRESS = 0.220 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:31:01,552 INFO Centre switch pressed
+2026-12-08 11:31:01,631 INFO Centre PRESS = 0.275 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:31:07,120 INFO Centre switch pressed
+2026-12-08 11:31:07,185 INFO Centre PRESS = 0.330 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:31:13,128 INFO Centre switch pressed
+2026-12-08 11:31:13,198 INFO Centre PRESS = 0.387 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:31:18,388 INFO Centre switch pressed
+2026-12-08 11:31:18,439 INFO Centre PRESS = 0.441 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:31:23,444 INFO Centre switch pressed
+2026-12-08 11:31:23,515 INFO Centre PRESS = 0.493 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:31:29,224 INFO Centre switch pressed
+2026-12-08 11:31:29,291 INFO Centre PRESS = 0.547 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:31:34,584 INFO Centre switch pressed
+2026-12-08 11:31:34,650 INFO Centre PRESS = 0.602 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:31:40,003 INFO Centre switch pressed
+2026-12-08 11:31:40,067 INFO Centre PRESS = 0.660 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:31:46,520 INFO Centre switch pressed
+2026-12-08 11:31:46,570 INFO Centre PRESS = 0.715 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:31:52,599 INFO Centre switch pressed
+2026-12-08 11:31:52,660 INFO Centre PRESS = 0.770 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:31:59,521 INFO Centre switch pressed
+2026-12-08 11:31:59,581 INFO Centre PRESS = 0.824 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:32:05,441 INFO Centre switch pressed
+2026-12-08 11:32:05,535 INFO Centre PRESS = 0.880 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:32:11,101 INFO Centre switch pressed
+2026-12-08 11:32:11,172 INFO Centre PRESS = 0.933 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:32:17,838 INFO Centre switch pressed
+2026-12-08 11:32:17,915 INFO Centre PRESS = 0.990 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:32:24,109 INFO Centre switch pressed
+2026-12-08 11:32:24,161 INFO Centre PRESS = 1.044 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:32:32,527 INFO Centre switch pressed
+2026-12-08 11:32:32,588 INFO Centre PRESS = 1.098 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:32:38,518 INFO Centre switch pressed
+2026-12-08 11:32:38,585 INFO Centre PRESS = 1.152 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:32:48,986 INFO Centre switch pressed
+2026-12-08 11:32:49,036 INFO Centre PRESS = 1.206 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:32:54,975 INFO Centre switch pressed
+2026-12-08 11:32:55,050 INFO Centre PRESS = 1.260 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:33:00,394 INFO Centre switch pressed
+2026-12-08 11:33:00,461 INFO Centre PRESS = 1.316 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:33:05,645 INFO Centre switch pressed
+2026-12-08 11:33:05,701 INFO Centre PRESS = 1.368 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:33:11,188 INFO Centre switch pressed
+2026-12-08 11:33:11,238 INFO Centre PRESS = 1.423 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:33:16,794 INFO Centre switch pressed
+2026-12-08 11:33:16,863 INFO Centre PRESS = 1.477 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:33:23,618 INFO Centre switch pressed
+2026-12-08 11:33:23,698 INFO Centre PRESS = 1.532 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:33:32,726 INFO Centre switch pressed
+2026-12-08 11:33:32,800 INFO Centre PRESS = 1.585 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:33:37,405 INFO Centre switch pressed
+2026-12-08 11:33:37,471 INFO Centre PRESS = 1.694 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:33:42,774 INFO Centre switch pressed
+2026-12-08 11:33:42,824 INFO Centre PRESS = 1.749 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:33:48,109 INFO Centre switch pressed
+2026-12-08 11:33:48,159 INFO Centre PRESS = 1.802 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:33:59,834 INFO Centre switch pressed
+2026-12-08 11:33:59,884 INFO Centre PRESS = 1.854 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:34:07,398 INFO Centre switch pressed
+2026-12-08 11:34:07,477 INFO Centre PRESS = 1.854 g [rejected_repeat, batch BR2612028, read 0 ms after press]
+2026-12-08 11:34:14,433 INFO Centre switch pressed
+2026-12-08 11:34:14,521 INFO Centre PRESS = 1.909 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:34:20,624 INFO Centre switch pressed
+2026-12-08 11:34:20,684 INFO Centre PRESS = 1.965 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:34:27,032 INFO Centre switch pressed
+2026-12-08 11:34:27,084 INFO Centre PRESS = 2.018 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:34:33,031 INFO Centre switch pressed
+2026-12-08 11:34:33,091 INFO Centre PRESS = 2.074 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:34:38,386 INFO Centre switch pressed
+2026-12-08 11:34:38,452 INFO Centre PRESS = 2.127 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:34:43,389 INFO Centre switch pressed
+2026-12-08 11:34:43,471 INFO Centre PRESS = 2.182 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:34:49,199 INFO Centre switch pressed
+2026-12-08 11:34:49,266 INFO Centre PRESS = 2.239 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:34:55,530 INFO Centre switch pressed
+2026-12-08 11:34:55,608 INFO Centre PRESS = 2.294 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:35:01,632 INFO Centre switch pressed
+2026-12-08 11:35:01,686 INFO Centre PRESS = 2.349 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:35:07,000 INFO Centre switch pressed
+2026-12-08 11:35:07,053 INFO Centre PRESS = 2.403 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:35:12,851 INFO Centre switch pressed
+2026-12-08 11:35:12,926 INFO Centre PRESS = 2.457 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:35:18,350 INFO Centre switch pressed
+2026-12-08 11:35:18,412 INFO Centre PRESS = 2.510 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:35:23,805 INFO Centre switch pressed
+2026-12-08 11:35:23,878 INFO Centre PRESS = 2.563 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:35:29,525 INFO Centre switch pressed
+2026-12-08 11:35:29,635 INFO Centre PRESS = 2.617 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:35:35,576 INFO Centre switch pressed
+2026-12-08 11:35:35,670 INFO Centre PRESS = 2.671 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:35:40,240 INFO Centre switch pressed
+2026-12-08 11:35:40,382 INFO Centre PRESS = 2.725 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:35:45,041 INFO Centre switch pressed
+2026-12-08 11:35:45,107 INFO Centre PRESS = 2.779 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:35:49,787 INFO Centre switch pressed
+2026-12-08 11:35:49,838 INFO Centre PRESS = 2.831 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:35:54,744 INFO Centre switch pressed
+2026-12-08 11:35:54,812 INFO Centre PRESS = 2.884 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:36:01,241 INFO Centre switch pressed
+2026-12-08 11:36:01,334 INFO Centre PRESS = 2.937 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:36:05,917 INFO Centre switch pressed
+2026-12-08 11:36:05,971 INFO Centre PRESS = 2.995 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:36:11,046 INFO Centre switch pressed
+2026-12-08 11:36:11,118 INFO Centre PRESS = 3.047 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:36:16,195 INFO Centre switch pressed
+2026-12-08 11:36:16,250 INFO Centre PRESS = 3.101 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:36:21,391 INFO Centre switch pressed
+2026-12-08 11:36:21,462 INFO Centre PRESS = 3.157 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:36:26,243 INFO Centre switch pressed
+2026-12-08 11:36:26,299 INFO Centre PRESS = 3.211 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:36:31,442 INFO Centre switch pressed
+2026-12-08 11:36:31,535 INFO Centre PRESS = 3.264 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:36:36,425 INFO Centre switch pressed
+2026-12-08 11:36:36,482 INFO Centre PRESS = 3.317 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:36:41,429 INFO Centre switch pressed
+2026-12-08 11:36:41,520 INFO Centre PRESS = 3.370 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:36:46,335 INFO Centre switch pressed
+2026-12-08 11:36:46,390 INFO Centre PRESS = 3.425 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:36:51,542 INFO Centre switch pressed
+2026-12-08 11:36:51,615 INFO Centre PRESS = 3.483 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:36:56,743 INFO Centre switch pressed
+2026-12-08 11:36:56,795 INFO Centre PRESS = 3.540 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:37:02,147 INFO Centre switch pressed
+2026-12-08 11:37:02,227 INFO Centre PRESS = 3.595 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:37:07,161 INFO Centre switch pressed
+2026-12-08 11:37:07,219 INFO Centre PRESS = 3.648 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:37:12,205 INFO Centre switch pressed
+2026-12-08 11:37:12,295 INFO Centre PRESS = 3.704 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:37:18,243 INFO Centre switch pressed
+2026-12-08 11:37:18,320 INFO Centre PRESS = 3.758 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:37:22,300 INFO Centre switch pressed
+2026-12-08 11:37:22,387 INFO Centre PRESS = 3.812 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:37:26,920 INFO Centre switch pressed
+2026-12-08 11:37:26,983 INFO Centre PRESS = 3.867 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:37:31,524 INFO Centre switch pressed
+2026-12-08 11:37:31,595 INFO Centre PRESS = 3.920 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:37:36,035 INFO Centre switch pressed
+2026-12-08 11:37:36,097 INFO Centre PRESS = 3.976 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:37:41,510 INFO Centre switch pressed
+2026-12-08 11:37:41,590 INFO Centre PRESS = 4.029 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:37:47,432 INFO Centre switch pressed
+2026-12-08 11:37:47,487 INFO Centre PRESS = 4.085 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:38:00,507 INFO Centre switch pressed
+2026-12-08 11:38:00,586 INFO Centre PRESS = 4.138 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:38:06,592 INFO Centre switch pressed
+2026-12-08 11:38:06,675 INFO Centre PRESS = 4.194 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:38:15,952 INFO Centre switch pressed
+2026-12-08 11:38:16,037 INFO Centre PRESS = 4.247 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:38:20,239 INFO Centre switch pressed
+2026-12-08 11:38:20,301 INFO Centre PRESS = 4.299 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:38:25,454 INFO Centre switch pressed
+2026-12-08 11:38:25,538 INFO Centre PRESS = 4.352 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:38:35,347 INFO Centre switch pressed
+2026-12-08 11:38:35,429 INFO Centre PRESS = 4.464 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:38:47,116 INFO Centre switch pressed
+2026-12-08 11:38:47,194 INFO Centre PRESS = 4.517 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:38:52,508 INFO Centre switch pressed
+2026-12-08 11:38:52,590 INFO Centre PRESS = 4.571 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:38:57,978 INFO Centre switch pressed
+2026-12-08 11:38:58,062 INFO Centre PRESS = 4.624 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:39:02,748 INFO Centre switch pressed
+2026-12-08 11:39:02,822 INFO Centre PRESS = 4.676 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:39:08,447 INFO Centre switch pressed
+2026-12-08 11:39:08,516 INFO Centre PRESS = 4.733 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:39:13,183 INFO Centre switch pressed
+2026-12-08 11:39:13,257 INFO Centre PRESS = 4.789 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:39:18,841 INFO Centre switch pressed
+2026-12-08 11:39:18,891 INFO Centre PRESS = 4.842 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:39:24,247 INFO Centre switch pressed
+2026-12-08 11:39:24,320 INFO Centre PRESS = 4.895 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:39:28,705 INFO Centre switch pressed
+2026-12-08 11:39:28,768 INFO Centre PRESS = 4.949 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:39:33,748 INFO Centre switch pressed
+2026-12-08 11:39:33,801 INFO Centre PRESS = 5.003 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:39:39,276 INFO Centre switch pressed
+2026-12-08 11:39:39,368 INFO Centre PRESS = 5.058 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:39:44,952 INFO Centre switch pressed
+2026-12-08 11:39:45,038 INFO Centre PRESS = 5.113 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:39:50,280 INFO Centre switch pressed
+2026-12-08 11:39:50,332 INFO Centre PRESS = 5.167 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:39:55,388 INFO Centre switch pressed
+2026-12-08 11:39:55,470 INFO Centre PRESS = 5.224 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:40:00,508 INFO Centre switch pressed
+2026-12-08 11:40:00,605 INFO Centre PRESS = 5.275 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:40:05,473 INFO Centre switch pressed
+2026-12-08 11:40:05,575 INFO Centre PRESS = 5.328 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:40:10,037 INFO Centre switch pressed
+2026-12-08 11:40:10,089 INFO Centre PRESS = 5.385 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:40:15,569 INFO Centre switch pressed
+2026-12-08 11:40:15,655 INFO Centre PRESS = 5.440 g [ok, batch BR2612028, read 0 ms after press]
+2026-12-08 11:49:10,342 INFO Centre batch sheet: no longer read
+2026-12-08 12:30:06,350 INFO Connecting to rtsp://***@192.168.1.20:554/cam/realmonitor?channel=4&subtype=0
+2026-12-08 12:30:06,392 INFO Left balance crop: x=138 y=225 w=555 h=656
+2026-12-08 12:30:06,434 INFO Centre balance crop: x=670 y=240 w=549 h=744
+2026-12-08 12:30:06,482 INFO Right balance crop: x=1186 y=216 w=555 h=762
+2026-12-08 12:30:06,510 INFO Recording: Left, Centre, Right. Ctrl+C to stop.
+2026-12-08 12:30:07,864 INFO RTSP connected
+2026-12-08 12:30:08,692 INFO Left balance moved: offset (-66, -134) px, rotation +1.6 deg, width x0.916 vs reference (match 0.49)
+2026-12-08 12:30:08,974 INFO Centre balance moved: offset (-140, -68) px, rotation -0.0 deg, width x0.994 vs reference (match 0.63)
+2026-12-08 12:30:09,040 INFO Right balance moved: offset (+14, +54) px, rotation -0.3 deg, width x1.005 vs reference (match 0.68)
+/home/devforsure/projects/live-balance/.venv/lib/python3.12/site-packages/torch/ao/nn/quantized/dynamic/modules/rnn.py:162: UserWarning: torch.quantize_per_tensor, torch.quantize_per_channel and other quantized tensor creation functions that produce tensors with dtype torch.quint8, torch.qint8, and torch.qint32 are deprecated and will be removed in a future PyTorch release. Please see https://github.com/pytorch/pytorch/issues/184982 for more information. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/quantized/Quantizer.cpp:111.)
+  w_ih = torch.quantize_per_tensor(
+/home/devforsure/projects/live-balance/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)

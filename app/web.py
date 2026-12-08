@@ -23,7 +23,7 @@ import re
 import socket
 import threading
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 
 if hasattr(time, "tzset"):
     os.environ.setdefault("TZ", "Asia/Kolkata")
@@ -1202,6 +1202,23 @@ def save_print(entry: dict) -> None:
     tmp.replace(REPORT_DIR / PRINTS_JSON)  # atomic: never a half-written history
 
 
+def _rewrite_prints_cid(scale: balance.Scale, batch: str, old_cid: str, new_cid: str) -> None:
+    """Keep prints.json in sync when a cycle's first-tablet timestamp (cycle_id) is shifted."""
+    prints = load_prints()
+    changed = False
+    for p in prints:
+        if p.get("batch") == batch and p.get("balance", "centre") == scale.key:
+            cids = p.get("cycles") or []
+            if old_cid in cids:
+                p["cycles"] = [new_cid if c == old_cid else c for c in cids]
+                changed = True
+    if changed:
+        REPORT_DIR.mkdir(parents=True, exist_ok=True)
+        tmp = REPORT_DIR / (PRINTS_JSON + ".tmp")
+        tmp.write_text(json.dumps(prints, indent=1), encoding="utf-8")
+        tmp.replace(REPORT_DIR / PRINTS_JSON)
+
+
 def esc(s) -> str:
     return html.escape(str(s))
 
@@ -1545,24 +1562,396 @@ class Handler(BaseHTTPRequestHandler):
     def _not_found(self) -> None:
         self._send(b"not found", "text/plain", 404)
 
-    def _admin_page(self, msg: str = "", ok: bool = True) -> None:
-        note = f'<p class="msg {"ok" if ok else "err"}">{esc(msg)}</p>' if msg else ""
-        body = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+    def _admin_page(self, scale: balance.Scale | None = None, msg: str = "", ok: bool = True,
+                    sel_batch: str = "", sel_cid: str = "") -> None:
+        scale = scale or balance.SCALES[balance.DEFAULT]
+        groups, _ = report.split_log(scale.press_csv)
+        now = datetime.now()
+        order = sorted(groups.items(), key=lambda kv: kv[1][-1]["press_time"], reverse=True)
+
+        # Build batch/cycle metadata for both HTML rendering and JS live preview / overlap check
+        batches_ui = []
+        all_ranges = []
+        selected = None
+        for key, rows in order:
+            reps = report.build_cycles(key, rows)
+            if not reps:
+                continue
+            cyc_items = []
+            for rep in reps:
+                t0, t1 = rep.tablets[0].time, rep.tablets[-1].time
+                cid = report.cycle_id(rep)
+                live = (not rep.complete and rep is reps[-1] and (now - t1).total_seconds() < IN_PROGRESS_SEC)
+                dur_s = max(0, int((t1 - t0).total_seconds()))
+                all_ranges.append({"batch": key, "cycle": rep.cycle, "cid": cid,
+                                   "min_s": int(t0.timestamp()), "max_s": int(t1.timestamp())})
+                item = {
+                    "batch": key, "cycle": rep.cycle, "cid": cid,
+                    "n": len(rep.tablets), "expected": rep.expected,
+                    "complete": rep.complete, "live": live,
+                    "t0": t0, "t1": t1, "dur_s": dur_s,
+                    "t0_local": t0.strftime("%Y-%m-%dT%H:%M:%S"),
+                    "t0_disp": t0.strftime("%d-%m-%Y %H:%M:%S"),
+                    "t1_disp": t1.strftime("%d-%m-%Y %H:%M:%S"),
+                }
+                cyc_items.append(item)
+                if not live and selected is None:
+                    selected = item
+                if key == sel_batch and cid == sel_cid:
+                    selected = item
+            batches_ui.append((key, cyc_items))
+
+        # Also include uncounted cycles in overlap check so shifts can't collide with them
+        _, uncounted = report.split_log(scale.press_csv)
+        for uc in uncounted:
+            if uc:
+                u0 = datetime.fromisoformat(uc[0]["press_time"])
+                u1 = datetime.fromisoformat(uc[-1]["press_time"])
+                all_ranges.append({"batch": "(not counted)", "cycle": 0, "cid": uc[0]["press_time"],
+                                   "min_s": int(u0.timestamp()), "max_s": int(u1.timestamp())})
+
+        def fmt_dur(sec: int) -> str:
+            h, rem = divmod(sec, 3600)
+            m, s = divmod(rem, 60)
+            return (f"{h}h {m}m {s}s" if h else f"{m}m {s}s")
+
+        current = ' aria-current="page"'
+        tabs = '<nav class="tabs" aria-label="Balance">' + "".join(
+            f'<a href="{esc(ADMIN_PATH)}?b={s.key}"{current if s is scale else ""}>{s.name}'
+            f'<small>{esc("/".join(s.balance_id.split("/")[-2:]))}</small></a>'
+            for s in balance.SCALES.values()
+        ) + "</nav>"
+
+        banner = (
+            f'<p class="banner{" ok" if ok else ""}" role="alert">'
+            f'<span class="banner-icon" aria-hidden="true">{"&#10003;" if ok else "&#9888;&#65039;"}</span>'
+            f'{esc(msg)}</p>'
+            if msg else ""
+        )
+
+        batch_blocks = []
+        for key, cycs in batches_ui:
+            rows_html = []
+            for c in cycs:
+                is_sel = selected and selected["batch"] == key and selected["cid"] == c["cid"]
+                chip = (f'<span class="chip live">weighing &middot; {c["n"]}</span>' if c["live"]
+                        else f'<span class="chip ok">{c["n"]}/{c["expected"]}</span>' if c["complete"]
+                        else f'<span class="chip bad">{c["n"]}/{c["expected"]}</span>')
+                btn = (
+                    '<button type="button" class="btn-sm" disabled title="Wait until weighing finishes">Live</button>'
+                    if c["live"] else
+                    f'<button type="button" class="btn-sm pick-cyc" '
+                    f'data-batch="{esc(key)}" data-cid="{esc(c["cid"])}" data-cycle="{c["cycle"]}" '
+                    f'data-t0="{esc(c["t0_local"])}" data-t0d="{esc(c["t0_disp"])}" '
+                    f'data-t1d="{esc(c["t1_disp"])}" data-dur="{c["dur_s"]}" '
+                    f'data-durs="{esc(fmt_dur(c["dur_s"]))}" data-count="{c["n"]}/{c["expected"]}">'
+                    f'Shift time</button>'
+                )
+                rows_html.append(
+                    f'<tr class="cyc-row{" sel" if is_sel else ""}" data-batch="{esc(key)}" data-cid="{esc(c["cid"])}">'
+                    f'<td class="c-no">Cycle {c["cycle"]}</td>'
+                    f'<td>{chip}</td>'
+                    f'<td class="mono">{esc(c["t0_disp"])}</td>'
+                    f'<td class="mono">{esc(c["t1_disp"])}</td>'
+                    f'<td class="mono muted">{esc(fmt_dur(c["dur_s"]))}</td>'
+                    f'<td class="c-act">{btn}</td></tr>'
+                )
+            batch_blocks.append(
+                f'<section class="bcard" data-key="{esc(key)}">'
+                f'<div class="bhead"><span class="bno">{esc(key)}</span>'
+                f'<span class="meta">{len(cycs)} cycle{"s" if len(cycs) != 1 else ""}</span></div>'
+                f'<div class="tbl-wrap"><table><thead><tr>'
+                f'<th>Cycle</th><th>Tablets</th><th>1st Tablet</th><th>Last Tablet</th><th>Duration</th><th></th>'
+                f'</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div></section>'
+            )
+
+        sel_batch_v = selected["batch"] if selected else ""
+        sel_cid_v = selected["cid"] if selected else ""
+        sel_cycle_v = str(selected["cycle"]) if selected else "-"
+        sel_count_v = f'{selected["n"]}/{selected["expected"]}' if selected else "-"
+        sel_t0_local = selected["t0_local"] if selected else ""
+        sel_t0_disp = selected["t0_disp"] if selected else "No cycle selected"
+        sel_t1_disp = selected["t1_disp"] if selected else "-"
+        sel_dur_s = selected["dur_s"] if selected else 0
+        sel_dur_str = fmt_dur(sel_dur_s) if selected else "-"
+        ranges_json = json.dumps(all_ranges)
+
+        body = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Admin</title>
+<title>Admin &mdash; Live Balance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;margin:24px;}}
-main{{max-width:720px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;}}
-h1{{margin:0 0 8px;font-size:20px;}} p{{color:#475569;}}
-.msg{{padding:10px 12px;border-radius:8px;}} .ok{{background:#dcfce7;color:#166534;}} .err{{background:#fee2e2;color:#991b1b;}}
-form{{margin-top:16px;}} button{{padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;}}
-</style></head><body><main>
-<h1>Admin</h1>
-<p>Authenticated. No admin actions are configured yet.</p>
-{note}
-<form method="post" action="{esc(ADMIN_PATH)}"><input type="hidden" name="action" value="logout"><button type="submit">Log out</button></form>
-</main></body></html>""".encode()
+  :root {{
+    --bg:#f8fafc; --bg-2:#f1f5f9; --card:#ffffff; --ink:#0f172a; --ink-2:#334155; --muted:#64748b;
+    --line:#e2e8f0; --line-2:#cbd5e1; --soft:#f1f5f9;
+    --accent:#1d4ed8; --accent-h:#1e40af; --accent-soft:#dbeafe; --accent-txt:#1e3a8a;
+    --ok:#15803d; --ok-soft:#dcfce7; --ok-ring:#86efac;
+    --warn:#b45309; --warn-soft:#fef3c7; --warn-ring:#fcd34d;
+    --err:#dc2626; --err-soft:#fee2e2; --err-ring:#fca5a5;
+    --focus:#1d4ed8; --focus-ring:rgba(29,78,216,.35);
+    --font-sans:'Fira Sans',system-ui,'Segoe UI',sans-serif;
+    --font-mono:'Fira Code',ui-monospace,Consolas,monospace;
+    --shadow-xs:0 1px 2px rgba(15,23,42,.06); --shadow-sm:0 1px 3px rgba(15,23,42,.08);
+  }}
+  @media (prefers-color-scheme:dark) {{
+    :root {{
+      --bg:#0f172a; --bg-2:#1e293b; --card:#1e293b; --ink:#f8fafc; --ink-2:#e2e8f0; --muted:#94a3b8;
+      --line:#334155; --line-2:#475569; --soft:#162032;
+      --accent:#3b82f6; --accent-h:#60a5fa; --accent-soft:#1e3a5f; --accent-txt:#93c5fd;
+      --ok:#4ade80; --ok-soft:#14532d; --ok-ring:#166534;
+      --warn:#fbbf24; --warn-soft:#451a03; --warn-ring:#92400e;
+      --err:#f87171; --err-soft:#450a0a; --err-ring:#991b1b;
+      --focus:#3b82f6; --focus-ring:rgba(59,130,246,.4);
+      --shadow-xs:0 1px 2px rgba(0,0,0,.3); --shadow-sm:0 1px 3px rgba(0,0,0,.35);
+    }}
+  }}
+  *,*::before,*::after {{ box-sizing:border-box; margin:0; padding:0 }}
+  body {{ font-family:var(--font-sans); font-size:14.5px; line-height:1.5; background:var(--bg); color:var(--ink) }}
+  :focus-visible {{ outline:2px solid var(--focus); outline-offset:2px; border-radius:6px }}
+  [hidden] {{ display:none !important }}
+  .wrap {{ max-width:1440px; margin:auto; padding:0 20px 28px }}
+  .app-header {{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;
+                 padding:16px 0 14px; border-bottom:1px solid var(--line) }}
+  .brand {{ display:flex; align-items:center; gap:12px }}
+  .brand-icon {{ width:36px; height:36px; border-radius:10px; background:var(--accent); display:flex;
+                 align-items:center; justify-content:center; color:#fff; flex-shrink:0 }}
+  .brand-icon svg {{ width:20px; height:20px; fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }}
+  h1 {{ font-size:17px; font-weight:700; line-height:1.2 }}
+  .sub {{ font-size:12.5px; color:var(--muted); font-family:var(--font-mono) }}
+  .hdr-actions {{ display:flex; flex-wrap:wrap; gap:8px; align-items:center }}
+  .btn-link, .btn-out {{
+    display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px;
+    border:1px solid var(--line); background:var(--card); color:var(--ink-2);
+    font:inherit; font-size:13px; font-weight:600; text-decoration:none; cursor:pointer;
+    transition:background 140ms, border-color 140ms;
+  }}
+  .btn-link:hover, .btn-out:hover {{ background:var(--soft); border-color:var(--line-2); color:var(--ink) }}
+  .tabs-bar {{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-top:14px }}
+  .tabs {{ display:inline-flex; gap:2px; padding:3px; background:var(--bg-2); border:1px solid var(--line); border-radius:10px }}
+  .tabs a {{ display:flex; align-items:center; gap:6px; padding:6px 14px; border-radius:6px; color:var(--ink-2);
+             text-decoration:none; font-weight:600; font-size:13.5px }}
+  .tabs a small {{ font-family:var(--font-mono); font-size:11px; color:var(--muted); background:var(--line);
+                   padding:1px 6px; border-radius:999px }}
+  .tabs a:hover {{ background:var(--card); color:var(--ink) }}
+  .tabs a[aria-current] {{ background:var(--accent); color:#fff }}
+  .tabs a[aria-current] small {{ background:rgba(255,255,255,.2); color:rgba(255,255,255,.92) }}
+  .search {{ padding:8px 12px; font-size:14px; font-family:var(--font-sans); border:1px solid var(--line);
+             border-radius:10px; background:var(--card); color:var(--ink); width:230px }}
+  .search:focus {{ border-color:var(--accent); box-shadow:0 0 0 3px var(--focus-ring); outline:none }}
+  .banner {{ display:flex; align-items:center; gap:10px; margin-top:14px; padding:11px 16px; border-radius:10px;
+             border:1px solid var(--err-ring); background:var(--err-soft); color:var(--err); font-weight:600; font-size:14px }}
+  .banner.ok {{ border-color:var(--ok-ring); background:var(--ok-soft); color:var(--ok) }}
+  main {{ display:grid; grid-template-columns:360px minmax(0,1fr); gap:20px; margin-top:18px; align-items:start }}
+  @media (max-width:960px) {{ main {{ grid-template-columns:1fr }} }}
+  .editor {{ position:sticky; top:16px; background:var(--card); border:1px solid var(--line); border-radius:14px;
+             padding:18px; box-shadow:var(--shadow-sm); display:grid; gap:14px }}
+  @media (max-width:960px) {{ .editor {{ position:static }} }}
+  .editor h2 {{ font-size:15px; font-weight:700 }}
+  .ed-target {{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+                padding:10px 12px; border-radius:10px; background:var(--bg-2); border:1px solid var(--line) }}
+  .ed-batch {{ font-family:var(--font-mono); font-weight:700; font-size:15px }}
+  .kv {{ display:grid; gap:6px; font-size:13px }}
+  .kv-row {{ display:flex; justify-content:space-between; gap:8px }}
+  .kv-row span:first-child {{ color:var(--muted) }}
+  .mono {{ font-family:var(--font-mono); font-variant-numeric:tabular-nums }}
+  .muted {{ color:var(--muted) }}
+  .field label {{ display:block; font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase;
+                  letter-spacing:.05em; margin-bottom:6px }}
+  .field input[type=datetime-local] {{
+    width:100%; padding:9px 11px; font-size:14px; font-family:var(--font-mono);
+    border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink);
+  }}
+  .field input:focus {{ border-color:var(--accent); box-shadow:0 0 0 3px var(--focus-ring); outline:none }}
+  .hint {{ font-size:12px; color:var(--muted); margin-top:5px }}
+  .preview {{ padding:11px 12px; border-radius:10px; background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+              font-size:12.5px; display:grid; gap:5px }}
+  .preview.bad {{ background:var(--err-soft); border-color:var(--err-ring); color:var(--err) }}
+  .preview-title {{ font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.04em }}
+  .btn-go {{ width:100%; padding:10px 16px; border-radius:10px; border:0; background:var(--accent); color:#fff;
+             font:inherit; font-size:14px; font-weight:600; cursor:pointer; transition:background 140ms }}
+  .btn-go:hover:not(:disabled) {{ background:var(--accent-h) }}
+  .btn-go:disabled {{ background:var(--line); color:var(--muted); cursor:not-allowed }}
+  .list {{ display:grid; gap:14px }}
+  .bcard {{ background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow-xs) }}
+  .bhead {{ display:flex; align-items:center; justify-content:space-between; padding:12px 16px;
+            background:var(--bg-2); border-bottom:1px solid var(--line) }}
+  .bno {{ font-family:var(--font-mono); font-weight:700; font-size:16px; letter-spacing:.04em }}
+  .meta {{ font-family:var(--font-mono); font-size:12px; color:var(--muted) }}
+  .tbl-wrap {{ overflow-x:auto }}
+  table {{ width:100%; border-collapse:collapse; font-size:13px }}
+  th {{ text-align:left; font-size:11.5px; font-weight:600; color:var(--muted); text-transform:uppercase;
+        letter-spacing:.04em; padding:8px 14px; border-bottom:1px solid var(--line) }}
+  td {{ padding:9px 14px; border-top:1px solid var(--soft); white-space:nowrap }}
+  tr.cyc-row:hover td {{ background:var(--soft) }}
+  tr.cyc-row.sel td {{ background:var(--accent-soft) }}
+  .c-no {{ font-weight:600 }}
+  .c-act {{ text-align:right }}
+  .chip {{ display:inline-flex; align-items:center; gap:5px; padding:2px 9px; border-radius:999px;
+           font-size:12px; font-weight:600; font-family:var(--font-mono) }}
+  .chip.ok {{ background:var(--ok-soft); color:var(--ok); border:1px solid var(--ok-ring) }}
+  .chip.bad {{ background:var(--err-soft); color:var(--err); border:1px solid var(--err-ring) }}
+  .chip.live {{ background:var(--accent-soft); color:var(--accent-txt) }}
+  .btn-sm {{ padding:5px 11px; border-radius:7px; border:1px solid var(--line); background:var(--card);
+             color:var(--ink-2); font:inherit; font-size:12.5px; font-weight:600; cursor:pointer }}
+  .btn-sm:hover:not(:disabled) {{ background:var(--accent); border-color:var(--accent); color:#fff }}
+  .btn-sm:disabled {{ opacity:.5; cursor:not-allowed }}
+  .empty {{ padding:28px; text-align:center; color:var(--muted); background:var(--card); border:1px dashed var(--line); border-radius:14px }}
+</style></head>
+<body><div class="wrap">
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+    </div>
+    <div>
+      <h1>Admin &middot; Cycle Timespan</h1>
+      <p class="sub">{esc(scale.name)} balance &mdash; {esc(scale.balance_id)}</p>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <a class="btn-link" href="/?b={esc(scale.key)}">&larr; Batch Reports</a>
+    <form method="post" action="{esc(ADMIN_PATH)}"><input type="hidden" name="action" value="logout">
+      <button class="btn-out" type="submit">Log out</button></form>
+  </div>
+</header>
+
+<div class="tabs-bar">
+  {tabs}
+  <input class="search" type="search" placeholder="Filter batch&hellip;" aria-label="Filter batch number" autocomplete="off">
+</div>
+
+{banner}
+
+<main>
+  <aside class="editor" aria-label="Shift cycle timespan">
+    <h2>Shift Cycle Timespan</h2>
+    <div class="ed-target">
+      <span class="ed-batch" id="ed-title">{esc(sel_batch_v + " · Cycle " + sel_cycle_v) if selected else "Select a cycle"}</span>
+      <span class="chip ok" id="ed-count">{esc(sel_count_v)}</span>
+    </div>
+    <div class="kv">
+      <div class="kv-row"><span>Current 1st tablet</span><span class="mono" id="ed-t0">{esc(sel_t0_disp)}</span></div>
+      <div class="kv-row"><span>Current last tablet</span><span class="mono" id="ed-t1">{esc(sel_t1_disp)}</span></div>
+      <div class="kv-row"><span>Duration</span><span class="mono" id="ed-dur">{esc(sel_dur_str)}</span></div>
+    </div>
+    <form method="post" action="{esc(ADMIN_PATH)}" id="shift-form">
+      <input type="hidden" name="action" value="shift">
+      <input type="hidden" name="b" value="{esc(scale.key)}">
+      <input type="hidden" name="batch" id="f-batch" value="{esc(sel_batch_v)}">
+      <input type="hidden" name="cid" id="f-cid" value="{esc(sel_cid_v)}">
+      <div class="field">
+        <label for="new-start">New 1st tablet date &amp; time</label>
+        <input id="new-start" type="datetime-local" name="new_start" step="1" value="{esc(sel_t0_local)}" {"disabled" if not selected else ""} required>
+        <p class="hint">All remaining tablets and presses in this cycle move forward or backward by the exact same offset.</p>
+      </div>
+      <div class="preview" id="ed-prev" style="margin-top:12px" hidden>
+        <div class="preview-title" id="prev-title">Preview</div>
+        <div class="kv-row"><span>Shift offset</span><span class="mono" id="prev-delta">&ndash;</span></div>
+        <div class="kv-row"><span>New 1st tablet</span><span class="mono" id="prev-t0">&ndash;</span></div>
+        <div class="kv-row"><span>New last tablet</span><span class="mono" id="prev-t1">&ndash;</span></div>
+        <div id="prev-warn" style="font-weight:600;margin-top:2px"></div>
+      </div>
+      <button class="btn-go" type="submit" id="shift-go" style="margin-top:14px" {"disabled" if not selected else ""}>Apply time shift</button>
+    </form>
+  </aside>
+
+  <section class="list" aria-label="Batches">
+    {"".join(batch_blocks) if batch_blocks else '<div class="empty">No batch cycles recorded on this balance yet.</div>'}
+  </section>
+</main>
+</div>
+
+<script>
+const RANGES = {ranges_json};
+const inp = document.getElementById('new-start'), go = document.getElementById('shift-go');
+const fBatch = document.getElementById('f-batch'), fCid = document.getElementById('f-cid');
+const edTitle = document.getElementById('ed-title'), edCount = document.getElementById('ed-count');
+const edT0 = document.getElementById('ed-t0'), edT1 = document.getElementById('ed-t1'), edDur = document.getElementById('ed-dur');
+const prev = document.getElementById('ed-prev'), prevTitle = document.getElementById('prev-title');
+const prevDelta = document.getElementById('prev-delta'), prevT0 = document.getElementById('prev-t0'), prevT1 = document.getElementById('prev-t1');
+const prevWarn = document.getElementById('prev-warn');
+
+let curOrigLocal = {json.dumps(sel_t0_local)};
+let curDurSec = {sel_dur_s};
+
+function parseLocal(v) {{
+  if (!v) return null;
+  const d = new Date(v.length === 16 ? v + ':00' : v);
+  return isNaN(d.getTime()) ? null : d;
+}}
+function fmtDate(d) {{
+  const p = n => String(n).padStart(2, '0');
+  return `${{p(d.getDate())}}-${{p(d.getMonth()+1)}}-${{d.getFullYear()}} ${{p(d.getHours())}}:${{p(d.getMinutes())}}:${{p(d.getSeconds())}}`;
+}}
+function fmtDelta(sec) {{
+  const sign = sec < 0 ? '-' : '+';
+  let a = Math.abs(Math.round(sec));
+  const d = Math.floor(a / 86400); a %= 86400;
+  const h = Math.floor(a / 3600); a %= 3600;
+  const m = Math.floor(a / 60); const s = a % 60;
+  const parts = [];
+  if (d) parts.push(d + 'd');
+  if (h || d) parts.push(h + 'h');
+  if (m || h || d) parts.push(m + 'm');
+  parts.push(s + 's');
+  return sign + parts.join(' ');
+}}
+function updatePreview() {{
+  const orig = parseLocal(curOrigLocal), next = parseLocal(inp.value);
+  if (!orig || !next || !fCid.value) {{ prev.hidden = true; go.disabled = true; return; }}
+  const diffSec = Math.round((next.getTime() - orig.getTime()) / 1000);
+  if (diffSec === 0) {{ prev.hidden = true; go.disabled = true; return; }}
+  const endD = new Date(next.getTime() + curDurSec * 1000);
+  const sMin = Math.floor(next.getTime() / 1000), sMax = Math.floor(endD.getTime() / 1000);
+  const hit = RANGES.find(r => !(r.batch === fBatch.value && r.cid === fCid.value) && sMin - 5 <= r.max_s && sMax + 5 >= r.min_s);
+  prev.hidden = false;
+  prevDelta.textContent = fmtDelta(diffSec);
+  prevT0.textContent = fmtDate(next);
+  prevT1.textContent = fmtDate(endD);
+  if (hit) {{
+    prev.classList.add('bad');
+    prevTitle.textContent = 'Overlap conflict';
+    prevWarn.textContent = hit.cycle ? `Overlaps ${{hit.batch}} Cycle ${{hit.cycle}}` : 'Overlaps a not-counted cycle';
+    go.disabled = true;
+  }} else {{
+    prev.classList.remove('bad');
+    prevTitle.textContent = 'Shifted timespan preview';
+    prevWarn.textContent = '';
+    go.disabled = false;
+  }}
+}}
+inp.addEventListener('input', updatePreview);
+document.querySelectorAll('.pick-cyc').forEach(btn => btn.addEventListener('click', () => {{
+  document.querySelectorAll('.cyc-row.sel').forEach(r => r.classList.remove('sel'));
+  btn.closest('.cyc-row').classList.add('sel');
+  fBatch.value = btn.dataset.batch;
+  fCid.value = btn.dataset.cid;
+  curOrigLocal = btn.dataset.t0;
+  curDurSec = +btn.dataset.dur;
+  edTitle.textContent = `${{btn.dataset.batch}} · Cycle ${{btn.dataset.cycle}}`;
+  edCount.textContent = btn.dataset.count;
+  edT0.textContent = btn.dataset.t0d;
+  edT1.textContent = btn.dataset.t1d;
+  edDur.textContent = btn.dataset.durs;
+  inp.disabled = false;
+  inp.value = curOrigLocal;
+  updatePreview();
+  inp.focus();
+}}));
+const search = document.querySelector('.search');
+search.addEventListener('input', () => {{
+  const q = search.value.trim().toUpperCase();
+  document.querySelectorAll('.bcard').forEach(c => {{
+    c.hidden = q && !c.dataset.key.toUpperCase().includes(q);
+  }});
+}});
+updatePreview();
+</script>
+</body></html>""".encode()
         self._send(body, "text/html; charset=utf-8", extra={"X-Robots-Tag": "noindex, nofollow"})
 
     def do_GET(self):
@@ -1588,7 +1977,8 @@ form{{margin-top:16px;}} button{{padding:10px 14px;border:1px solid #cbd5e1;bord
                 self.send_header("Content-Length", "0")
                 return self.end_headers()
             if _admin_authed(self):
-                return self._admin_page()
+                msg, ok = (q["done"][0], True) if "done" in q else (q.get("err", [""])[0], False)
+                return self._admin_page(scale, msg[:300], ok, q.get("batch", [""])[0], q.get("cid", [""])[0])
             return self._not_found()
         if url.path != "/pdf":
             return self._not_found()
@@ -1625,13 +2015,45 @@ form{{margin-top:16px;}} button{{padding:10px 14px;border:1px solid #cbd5e1;bord
                 return self._not_found()
             length = min(int(self.headers.get("Content-Length") or 0), 10_000)
             form = {k: v[0] for k, v in parse_qs(self.rfile.read(length).decode("utf-8")).items()}
-            if form.get("action") == "logout":
+            action = form.get("action", "")
+            if action == "logout":
                 self.send_response(303)
                 self.send_header("Location", "/")
                 self.send_header("Set-Cookie", f"{ADMIN_COOKIE}=; Path={ADMIN_PATH}; Max-Age=0; HttpOnly; SameSite=Strict")
                 self.send_header("Content-Length", "0")
                 return self.end_headers()
-            return self._admin_page("No admin action configured yet.", ok=False)
+            scale = scale_of(form)
+            if action == "shift":
+                batch = form.get("batch", "")
+                cid = form.get("cid", "")
+                raw_dt = form.get("new_start", "").strip()
+                redir = {"b": scale.key, "batch": batch, "cid": cid}
+                try:
+                    new_dt = datetime.fromisoformat(raw_dt)
+                    reps = report.build_cycles(batch, report.batches(scale.press_csv).get(batch, []))
+                    rep = next((r for r in reps if report.cycle_id(r) == cid), None)
+                    if rep is None:
+                        raise ValueError("Cycle not found (already modified or deleted?).")
+                    if (not rep.complete and rep is reps[-1]
+                            and (datetime.now() - rep.tablets[-1].time).total_seconds() < IN_PROGRESS_SEC):
+                        raise ValueError(f"Cycle {rep.cycle} of {batch} is still being weighed.")
+                    new_cid, n_rows = report.shift_cycle_time(scale.press_csv, batch, cid, new_dt)
+                    if n_rows:
+                        _rewrite_prints_cid(scale, batch, cid, new_cid)
+                        log.info("SHIFTED %s (%s) cycle %d: %s -> %s (%d rows) from %s",
+                                 batch, scale.name, rep.cycle, cid, new_cid, n_rows, self.client_address[0])
+                        redir["cid"] = new_cid
+                        redir["done"] = (f"Shifted {batch} Cycle {rep.cycle} to start at "
+                                         f"{new_dt:%d-%m-%Y %H:%M:%S} ({n_rows} rows updated).")
+                    else:
+                        redir["done"] = "No change: start time is identical."
+                except (ValueError, RuntimeError) as e:
+                    redir["err"] = str(e)
+                self.send_response(303)
+                self.send_header("Location", f"{ADMIN_PATH}?{urlencode(redir)}")
+                self.send_header("Content-Length", "0")
+                return self.end_headers()
+            return self._admin_page(scale, "Unknown admin action.", ok=False)
         if path != "/delete":
             return self._not_found()
         length = min(int(self.headers.get("Content-Length") or 0), 100_000)
