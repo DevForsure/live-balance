@@ -3529,3 +3529,17 @@ NameError: name 'os' is not defined. Did you forget to import 'os'?
 2026-12-08 12:30:06,498 INFO   on the network: http://172.29.93.113:8086/
 2026-12-08 12:30:06,498 INFO   on the network: http://DEVFORSURE:8086/
 2026-12-08 12:30:06,851 WARNING Product names not read from //192.168.29.250/f/BATCHDTL/BATCHDTL.csv (Command '['/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe', '-NoProfile', '-Command', "[Convert]::ToBase64String([IO.File]::ReadAllBytes('\\\\192.168.29.250\\f\\BATCHDTL\\BATCHDTL.csv'))"]' returned non-zero exit status 1.): using 0 names from the last good read
+2026-12-08 14:10:14,410 INFO PDF BR2612028 (Centre) cycles 4-5-6 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2612028_cycle_4-5-6.pdf
+2026-12-08 14:11:28,808 INFO PDF BR2612028 (Centre) cycles 4-5-6 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2612028_cycle_4-5-6.pdf
+2026-12-08 18:50:26,267 INFO PDF BR2612028 (Centre) cycles 7-8-9 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2612028_cycle_7-8-9.pdf
+2026-12-09 11:14:33,831 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-12-09 11:14:33,835 INFO   on the network: http://172.29.93.113:8086/
+2026-12-09 11:14:33,835 INFO   on the network: http://DEVFORSURE:8086/
+2026-12-09 11:14:48,847 WARNING Product names not read from //192.168.29.250/f/BATCHDTL/BATCHDTL.csv (Command '['/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe', '-NoProfile', '-Command', "[Convert]::ToBase64String([IO.File]::ReadAllBytes('\\\\192.168.29.250\\f\\BATCHDTL\\BATCHDTL.csv'))"]' timed out after 15 seconds): using 0 names from the last good read
+2026-12-09 11:41:04,055 INFO PDF BR2612028 (Centre) cycles 10-11 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2612028_cycle_10-11.pdf
+2026-12-09 18:35:00,933 INFO PDF BR2612028 (Centre) cycles 13-14 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2612028_cycle_13-14.pdf
+2026-12-10 10:18:15,378 INFO PDF BR2612029 (Centre) cycles 1 at position 1 -> /home/devforsure/projects/live-balance/data/reports/batch_BR2612029_cycle_1.pdf
+2026-12-10 10:39:24,550 INFO Batch reports: http://localhost:8086/  (Ctrl+C to stop)
+2026-12-10 10:39:24,551 INFO   on the network: http://172.29.93.113:8086/
+2026-12-10 10:39:24,551 INFO   on the network: http://DEVFORSURE:8086/
+2026-12-10 10:39:24,848 WARNING Product names not read from //192.168.29.250/f/BATCHDTL/BATCHDTL.csv (Command '['/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe', '-NoProfile', '-Command', "[Convert]::ToBase64String([IO.File]::ReadAllBytes('\\\\192.168.29.250\\f\\BATCHDTL\\BATCHDTL.csv'))"]' returned non-zero exit status 1.): using 0 names from the last good read

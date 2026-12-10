@@ -17,6 +17,7 @@ import logging
 import os
 import queue
 import re
+import statistics
 import threading
 import time
 from collections import Counter, deque
@@ -50,13 +51,15 @@ LIVE_EVERY_SEC = 1.0
 # 2.6s allows live readings to settle while finishing before the operator's next tap (~3.5-5s).
 PRESS_TIMEOUT_SEC = 2.6
 # Fallback parameters for recovering unreadables from Dahua NVR playback
-DEFAULT_CAMERA_OFFSET_SEC = -440.0  # camera clock behind PC (override via CAMERA_TIME_OFFSET_SEC in .env)
-FALLBACK_NVR_DELAY_SEC = 12.0  # seconds to wait after press before querying Dahua NVR playback
+DEFAULT_CAMERA_OFFSET_SEC = -455.0  # camera clock behind PC (override via CAMERA_TIME_OFFSET_SEC in .env)
+FALLBACK_NVR_DELAY_SEC = 25.0  # seconds to wait after press so NVR flushes & minor clock drift is absorbed
 FALLBACK_WINDOW_SEC = 6.0      # playback window duration (-1s to +5s from press)
 FALLBACK_MIN_VOTES = 4         # minimum matching frames in settled window to accept weight
-# Camera frames kept for the main loop while it is busy (~3 s at 15 fps); beyond that the
-# PC is overloaded and the oldest are dropped rather than the loop falling ever further behind.
-FRAME_QUEUE = 45
+GAP_RETRY_DELAY_SEC = 20.0     # wait before one retry if NVR playback refuses connection
+GAP_MAX_SEC = 120.0            # max inter-press seconds for automatic missed-LED gap recovery
+# Camera frames kept for the main loop while it is busy (~6-12 s at 15-30 fps); beyond that
+# the PC is overloaded and the oldest are dropped rather than falling ever further behind.
+FRAME_QUEUE = 180
 
 PLACEHOLDER_URL = "rtsp://username:password@192.168.1.100:554/Streaming/Channels/101"
 
@@ -215,10 +218,8 @@ def write_press(path: Path, press_t: float, batch_no: str, weight: str | None, s
             w.writerow([stamp(press_t), batch_no, weight or "", balance.UNIT, status, stamp(read_t)])
 
 
-def backfill_press_csv(path: Path, press_iso: str, weight: str | None = None,
-                       default_status: str = "ok_late",
-                       batch_no: str | None = None) -> bool:
-    """Safely backfill weight and/or batch in the press CSV for a given press timestamp."""
+def _update_press_csv(path: Path, mutate_fn) -> bool:
+    """Safely read-modify-write `path` under `_csv_lock` with optimistic stat checking."""
     if not path.exists():
         return False
     with _csv_lock:
@@ -230,37 +231,7 @@ def backfill_press_csv(path: Path, press_iso: str, weight: str | None = None,
                     fields = list(reader.fieldnames or PRESS_FIELDS)
                     rows = list(reader)
 
-                idx = None
-                for i, row in enumerate(rows):
-                    if row.get("press_time") == press_iso:
-                        idx = i
-                        break
-                if idx is None:
-                    # Match up to second prefix if millisecond format differed
-                    prefix = press_iso[:19]
-                    for i, row in enumerate(rows):
-                        if row.get("press_time", "").startswith(prefix):
-                            idx = i
-                            break
-
-                if idx is None:
-                    log.warning("Row with press_time %s not found in %s", press_iso, path.name)
-                    return False
-
-                changed = False
-                if weight is not None:
-                    status = default_status
-                    if idx > 0 and rows[idx - 1].get("weight") == weight:
-                        status = "rejected_repeat"
-                    rows[idx]["weight"] = weight
-                    rows[idx]["status"] = status
-                    changed = True
-
-                if batch_no and not rows[idx].get("batch"):
-                    rows[idx]["batch"] = batch_no
-                    changed = True
-
-                if not changed:
+                if not mutate_fn(rows):
                     return True
 
                 tmp = path.with_name(f"{path.stem}.backfill.{os.getpid()}.tmp")
@@ -283,9 +254,58 @@ def backfill_press_csv(path: Path, press_iso: str, weight: str | None = None,
             except PermissionError:
                 time.sleep(0.05)
             except Exception:
-                log.exception("Error backfilling %s for press %s", path.name, press_iso)
+                log.exception("Error updating %s", path.name)
                 return False
     return False
+
+
+def backfill_press_csv(path: Path, press_iso: str, weight: str | None = None,
+                       default_status: str = "ok_late",
+                       batch_no: str | None = None) -> bool:
+    """Safely backfill weight and/or batch in the press CSV for a given press timestamp."""
+    found = [True]
+
+    def mutate(rows: list[dict]) -> bool:
+        idx = next((i for i, r in enumerate(rows) if r.get("press_time") == press_iso), None)
+        if idx is None:
+            prefix = press_iso[:19]
+            idx = next((i for i, r in enumerate(rows) if r.get("press_time", "").startswith(prefix)), None)
+        if idx is None:
+            log.warning("Row with press_time %s not found in %s", press_iso, path.name)
+            found[0] = False
+            return False
+
+        changed = False
+        if weight is not None:
+            status = default_status
+            if idx > 0 and rows[idx - 1].get("weight") == weight:
+                status = "rejected_repeat"
+            rows[idx]["weight"] = weight
+            rows[idx]["status"] = status
+            changed = True
+        if batch_no and not rows[idx].get("batch"):
+            rows[idx]["batch"] = batch_no
+            changed = True
+        return changed
+
+    return _update_press_csv(path, mutate) and found[0]
+
+
+def insert_press_rows(path: Path, new_rows: list[dict]) -> bool:
+    """Insert recovered rows chronologically into `path` without duplicating existing timestamps."""
+    if not new_rows:
+        return True
+
+    def mutate(rows: list[dict]) -> bool:
+        existing = {r.get("press_time") for r in rows}
+        to_add = [r for r in new_rows if r.get("press_time") not in existing]
+        if not to_add:
+            return False
+        rows.extend(to_add)
+        rows.sort(key=lambda r: r.get("press_time", ""))
+        return True
+
+    return _update_press_csv(path, mutate)
 
 
 
@@ -407,21 +427,13 @@ def _write_whole(path: Path, data: bytes) -> None:
 
 
 class RTSPFallbackWorker(threading.Thread):
-    """Background worker that recovers unreadable switch presses from Dahua RTSP playback.
-
-    If a press times out as unreadable or view_blocked during live recording, this worker:
-    1. Waits until ~8s after the press so the NVR has written and indexed the segment.
-    2. Opens the RTSP playback stream for a ~6s window around the press time (accounting
-       for camera clock offset CAMERA_TIME_OFFSET_SEC, e.g. -410s).
-    3. Reads frames in the playback window, aligns the display patch, and extracts the settled
-       weight using robust_read_weight.
-    4. Safely backfills the recovered reading in the balance's press CSV and updates status to 'ok_late'.
-    """
+    """Background worker that recovers unreadable presses, missing batches, and missed-LED
+    gaps from Dahua RTSP playback."""
 
     def __init__(self, base_url: str):
         super().__init__(daemon=True, name="rtsp-fallback")
         self.base_url = base_url
-        self.queue: queue.Queue[tuple[balance.Scale, float, str, float]] = queue.Queue()
+        self.queue: queue.Queue[tuple | None] = queue.Queue()
         self._stop = threading.Event()
         self.registrars: dict[str, balance.Registrar] = {}
         self.stations: dict[str, Station] = {}
@@ -438,38 +450,89 @@ class RTSPFallbackWorker(threading.Thread):
     def submit(self, scale: balance.Scale, press_t: float, batch_no: str, read_t: float) -> None:
         if not self.base_url or self.base_url == PLACEHOLDER_URL:
             return
-        self.queue.put((scale, press_t, batch_no, read_t))
+        self.queue.put(("press", scale, press_t, batch_no, read_t))
         log.info("%s queued press at %s for RTSP playback fallback (unreadable or missing batch)",
                  scale.name, datetime.fromtimestamp(press_t).isoformat(timespec="seconds"))
 
+    def submit_gap(self, scale: balance.Scale, prev_t: float, curr_t: float,
+                   prev_w: float, curr_w: float, typical: float, batch_no: str) -> None:
+        if not self.base_url or self.base_url == PLACEHOLDER_URL:
+            return
+        self.queue.put(("gap", scale, prev_t, curr_t, prev_w, curr_w, typical, batch_no))
+        log.info("%s queued gap [%.3f -> %.3f g, %s..%s] for NVR missed-LED recovery",
+                 scale.name, prev_w, curr_w,
+                 datetime.fromtimestamp(prev_t).strftime("%H:%M:%S"),
+                 datetime.fromtimestamp(curr_t).strftime("%H:%M:%S"))
+
     def stop(self) -> None:
         self._stop.set()
-        self.queue.put((None, 0.0, "", 0.0))  # wake up queue.get
+        self.queue.put(None)  # wake up queue.get
 
     def run(self) -> None:
         while not self._stop.is_set():
             try:
-                scale, press_t, batch_no, read_t = self.queue.get(timeout=1.0)
+                job = self.queue.get(timeout=1.0)
             except queue.Empty:
                 continue
-            if scale is None or self._stop.is_set():
+            if job is None or self._stop.is_set():
                 break
+            kind, scale = job[0], job[1]
             try:
-                self._recover(scale, press_t, batch_no, read_t)
+                if kind == "press":
+                    self._recover(scale, job[2], job[3], job[4])
+                elif kind == "gap":
+                    self._recover_gap(scale, *job[2:])
             except Exception:
-                log.exception("%s RTSP fallback failed for press at %s; original press log kept",
-                              scale.name, datetime.fromtimestamp(press_t).isoformat(timespec="seconds"))
+                log.exception("%s RTSP fallback (%s) failed; original press log kept", scale.name, kind)
             finally:
                 self.queue.task_done()
 
+    def _wait_nvr_ready(self, event_t: float) -> bool:
+        elapsed = time.time() - event_t
+        if elapsed < FALLBACK_NVR_DELAY_SEC:
+            if self._stop.wait(FALLBACK_NVR_DELAY_SEC - elapsed):
+                return False
+        return not self._stop.is_set()
+
+    def _playback_url(self, cam_start_t: float, cam_end_t: float) -> tuple[str, str, str]:
+        start_str = datetime.fromtimestamp(cam_start_t).strftime("%Y_%m_%d_%H_%M_%S")
+        end_str = datetime.fromtimestamp(cam_end_t).strftime("%Y_%m_%d_%H_%M_%S")
+        ch_m = re.search(r"channel=(\d+)", self.base_url)
+        channel = ch_m.group(1) if ch_m else "4"
+        base_prefix = self.base_url.split("/cam/")[0]
+        return f"{base_prefix}/cam/playback?channel={channel}&starttime={start_str}&endtime={end_str}", start_str, end_str
+
+    def _get_registrar(self, scale: balance.Scale) -> balance.Registrar | None:
+        reg = self.registrars.get(scale.key)
+        if reg is None:
+            ref = cv2.imread(str(scale.reference_frame))
+            if ref is None:
+                log.warning("%s missing reference frame for fallback", scale.name)
+                return None
+            reg = balance.Registrar(ref, scale)
+            self.registrars[scale.key] = reg
+        return reg
+
+    def _open_playback(self, scale: balance.Scale, playback_url: str) -> cv2.VideoCapture | None:
+        for attempt in range(2):
+            cap = cv2.VideoCapture(playback_url, cv2.CAP_FFMPEG, [
+                cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, 8000,
+                cv2.CAP_PROP_READ_TIMEOUT_MSEC, 8000,
+            ])
+            if cap.isOpened():
+                return cap
+            cap.release()
+            if attempt == 0 and not self._stop.wait(GAP_RETRY_DELAY_SEC):
+                log.debug("%s retrying NVR playback connection: %s", scale.name, mask_url(playback_url))
+                continue
+            break
+        log.warning("%s RTSP fallback could not connect to %s", scale.name, mask_url(playback_url))
+        return None
+
     def _recover(self, scale: balance.Scale, press_t: float, batch_no: str, read_t: float) -> None:
         press_iso = datetime.fromtimestamp(press_t).isoformat(timespec="milliseconds")
-        # Ensure NVR has committed the recording segment
-        elapsed = time.time() - press_t
-        if elapsed < FALLBACK_NVR_DELAY_SEC:
-            wait_sec = FALLBACK_NVR_DELAY_SEC - elapsed
-            log.debug("Waiting %.1fs for NVR recording of press at %s", wait_sec, press_iso)
-            time.sleep(wait_sec)
+        if not self._wait_nvr_ready(press_t):
+            return
 
         # Check existing row in CSV to see what is missing
         need_weight = True
@@ -494,36 +557,18 @@ class RTSPFallbackWorker(threading.Thread):
 
         offset_sec = float(os.getenv("CAMERA_TIME_OFFSET_SEC", str(DEFAULT_CAMERA_OFFSET_SEC)))
         t_cam = press_t + offset_sec
-        start_dt = datetime.fromtimestamp(t_cam - 1.0)
-        end_dt = datetime.fromtimestamp(t_cam + 5.0)
-        start_str = start_dt.strftime("%Y_%m_%d_%H_%M_%S")
-        end_str = end_dt.strftime("%Y_%m_%d_%H_%M_%S")
-
-        ch_m = re.search(r"channel=(\d+)", self.base_url)
-        channel = ch_m.group(1) if ch_m else "4"
-        base_prefix = self.base_url.split("/cam/")[0]
-        playback_url = f"{base_prefix}/cam/playback?channel={channel}&starttime={start_str}&endtime={end_str}"
-
-        reg = self.registrars.get(scale.key)
+        playback_url, start_str, end_str = self._playback_url(t_cam - 1.0, t_cam + 5.0)
+        reg = self._get_registrar(scale)
         if reg is None:
-            ref = cv2.imread(str(scale.reference_frame))
-            if ref is None:
-                log.warning("%s missing reference frame for fallback", scale.name)
-                return
-            reg = balance.Registrar(ref, scale)
-            self.registrars[scale.key] = reg
+            return
 
         crop = self.crops.get(scale.key) or scale.load_crop()
         cx, cy, cw, ch = crop
 
         log.info("%s RTSP fallback checking playback [%s -> %s] (need_weight=%s, need_batch=%s)",
                  scale.name, start_str, end_str, need_weight, need_batch)
-        cap = cv2.VideoCapture(playback_url, cv2.CAP_FFMPEG, [
-            cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, 5000,
-            cv2.CAP_PROP_READ_TIMEOUT_MSEC, 5000,
-        ])
-        if not cap.isOpened():
-            log.warning("%s RTSP fallback could not connect to %s", scale.name, mask_url(playback_url))
+        cap = self._open_playback(scale, playback_url)
+        if cap is None:
             return
 
         readings = []
@@ -599,6 +644,104 @@ class RTSPFallbackWorker(threading.Thread):
         else:
             log.warning("%s RTSP fallback could not update CSV for %s", scale.name, press_iso)
 
+    def _recover_gap(self, scale: balance.Scale, prev_t: float, curr_t: float,
+                     prev_w: float, curr_w: float, typical: float, batch_no: str) -> None:
+        if not self._wait_nvr_ready(curr_t):
+            return
+
+        # Skip if another process or retry already filled an intermediate tablet
+        try:
+            with _csv_lock:
+                with scale.press_csv.open("r", newline="", encoding="utf-8") as f:
+                    for row in csv.DictReader(f):
+                        rt = datetime.fromisoformat(row["press_time"]).timestamp()
+                        if prev_t + 0.5 < rt < curr_t - 0.5 and row.get("status") != "rejected_repeat" and row.get("weight"):
+                            w_val = float(row["weight"])
+                            if prev_w + 0.4 * typical <= w_val <= curr_w - 0.4 * typical:
+                                return
+        except Exception:
+            pass
+
+        offset_sec = float(os.getenv("CAMERA_TIME_OFFSET_SEC", str(DEFAULT_CAMERA_OFFSET_SEC)))
+        playback_url, start_str, end_str = self._playback_url(prev_t + offset_sec - 15.0, curr_t + offset_sec + 5.0)
+        reg = self._get_registrar(scale)
+        if reg is None:
+            return
+
+        log.info("%s RTSP gap recovery checking [%s -> %s] between %.3f and %.3f g",
+                 scale.name, start_str, end_str, prev_w, curr_w)
+        cap = self._open_playback(scale, playback_url)
+        if cap is None:
+            return
+
+        fps = cap.get(cv2.CAP_PROP_FPS) or 15.0
+        det = balance.PressDetector()
+        pending_f: int | None = None
+        pending_t: float = 0.0
+        last_w_str: str | None = None
+        events: list[tuple[int, float, float, str]] = []  # (frame_idx, rel_t, w_val, w_str)
+        frame_idx = 0
+        try:
+            while not self._stop.is_set():
+                ret, raw = cap.read()
+                if not ret:
+                    break
+                frame_idx += 1
+                pos_ms = cap.get(cv2.CAP_PROP_POS_MSEC)
+                rel_t = pos_ms / 1000.0 if pos_ms > 0 else frame_idx / fps
+                norm = normalize_frame(raw)
+                if frame_idx == 1 or frame_idx % 30 == 0 or pending_f is not None:
+                    patch = reg.align(norm)
+                rp = balance.red_pixels(balance.led_patch(norm, scale, reg.warp))
+                if det.update(rp, rel_t):
+                    pending_f, pending_t = frame_idx, rel_t
+                    patch = reg.align(norm)
+                if pending_f is not None:
+                    w_str = balance.robust_read_weight(patch, scale) if reg.score >= balance.MIN_SCORE else None
+                    if w_str is not None:
+                        if w_str != last_w_str:
+                            events.append((pending_f, pending_t, float(w_str), w_str))
+                            last_w_str = w_str
+                        pending_f = None
+                    elif rel_t - pending_t >= PRESS_TIMEOUT_SEC:
+                        pending_f = None
+        finally:
+            cap.release()
+
+        tol = 0.002  # tolerate 2 mg jitter/rounding when matching anchor readings
+        a_idx = next((i for i, e in enumerate(events) if abs(e[2] - prev_w) <= tol), None)
+        b_idx = next((i for i in range(len(events) - 1, -1, -1) if abs(events[i][2] - curr_w) <= tol), None)
+        if a_idx is None or b_idx is None or b_idx <= a_idx + 1:
+            log.info("%s RTSP gap recovery found no missed LED press between %.3f and %.3f g (anchors %s..%s)",
+                     scale.name, prev_w, curr_w, a_idx, b_idx)
+            return
+
+        t_a, t_b = events[a_idx][1], events[b_idx][1]
+        if t_b <= t_a:
+            return
+
+        lo_w, hi_w = prev_w + 0.4 * typical, curr_w - 0.4 * typical
+        to_insert = []
+        for _, ev_t, w_val, w_str in events[a_idx + 1:b_idx]:
+            if lo_w <= w_val <= hi_w:
+                frac = (ev_t - t_a) / (t_b - t_a)
+                pc_t = prev_t + frac * (curr_t - prev_t)
+                iso = datetime.fromtimestamp(pc_t).isoformat(timespec="milliseconds")
+                to_insert.append({
+                    "press_time": iso,
+                    "batch": batch_no,
+                    "weight": w_str,
+                    "unit": balance.UNIT,
+                    "status": "ok_late",
+                    "read_time": iso,
+                })
+
+        if not to_insert:
+            return
+        if insert_press_rows(scale.press_csv, to_insert):
+            log.info("%s RTSP gap recovery INSERTED %d missed press(es): %s",
+                     scale.name, len(to_insert), ", ".join(f"{r['weight']}g@{r['press_time']}" for r in to_insert))
+
 
 
 class Station:
@@ -615,7 +758,32 @@ class Station:
         self.watcher = batch.BatchWatcher(stream, lambda f: normalize_frame(f)[y:y + h, x:x + w], scale.name,
                                           scale.small_sheet)
         self.last_press = None   # shown on the batch page
+        self._prev_press: tuple[float, float] | None = None
+        self._rises: deque[float] = deque(maxlen=25)
         upgrade_press_csv(scale.press_csv)
+
+    def _track_gap(self, press_t: float, weight: str | None, status: str, batch_no: str) -> None:
+        """Detect a 1.6x-3.5x step jump inside a cycle and queue missed-LED NVR recovery."""
+        if weight is None or status not in ("ok", "ok_late"):
+            return
+        w_g = float(weight)
+        if abs(w_g) <= 0.001:
+            self._rises.clear()
+            self._prev_press = (press_t, w_g)
+            return
+        if self._prev_press is not None:
+            prev_t, prev_w = self._prev_press
+            typ = statistics.median(self._rises) if self._rises else None
+            if typ and w_g < prev_w and (w_g < 2.5 * typ or prev_w - w_g > 2.5 * typ):
+                self._rises.clear()
+            elif prev_w > 0 and w_g > prev_w:
+                rise = w_g - prev_w
+                if typ and len(self._rises) >= 5 and 1.55 * typ <= rise <= 3.5 * typ and (press_t - prev_t) <= GAP_MAX_SEC:
+                    if self.fallback:
+                        self.fallback.submit_gap(self.scale, prev_t, press_t, prev_w, w_g, typ, batch_no)
+                if not typ or rise < 1.55 * typ:
+                    self._rises.append(rise)
+        self._prev_press = (press_t, w_g)
 
     def update(self, frame: np.ndarray, t: float) -> None:
         if not (result := self.reader.update(frame, t)):
@@ -629,6 +797,7 @@ class Station:
                  balance.UNIT, status, batch_no or "not read", (read_t - press_t) * 1000)
         if self.fallback and (weight is None or status in ("unreadable", "view_blocked") or not batch_no):
             self.fallback.submit(self.scale, press_t, batch_no, read_t)
+        self._track_gap(press_t, weight, status, batch_no)
 
     def publish(self, writer: LiveWriter, frame: np.ndarray | None, frame_t: float, now: float,
                 started: str) -> np.ndarray | None:

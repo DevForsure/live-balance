@@ -1219,3 +1219,36 @@
 2026-12-08 12:30:06,091 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
 2026-12-08 12:30:06,091 INFO starting recorder
 2026-12-08 12:30:06,092 INFO starting web
+2026-12-08 19:37:05,424 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-12-08 19:37:15,453 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-12-09 00:58:08,190 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-12-09 00:58:23,219 WARNING alert not delivered: Telegram: <urlopen error [Errno 101] Network is unreachable>
+2026-12-09 01:11:28,699 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-12-09 01:11:43,723 WARNING alert not delivered: Telegram: <urlopen error [Errno 101] Network is unreachable>
+2026-12-09 04:22:05,921 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-12-09 04:22:20,953 WARNING alert not delivered: Telegram: <urlopen error [Errno 101] Network is unreachable>
+2026-12-09 04:32:16,316 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-12-09 04:32:31,341 WARNING alert not delivered: Telegram: <urlopen error [Errno 101] Network is unreachable>
+2026-12-09 05:14:19,151 INFO Live Balance stopped.
+2026-12-09 11:14:32,959 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-12-09 11:14:32,963 INFO starting recorder
+2026-12-09 11:14:32,971 INFO starting web
+2026-12-09 19:40:26,951 WARNING ALERT: PROBLEM: Left balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-12-09 19:40:36,974 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-12-09 20:21:14,734 WARNING ALERT: OK again: Left balance display not found - fixed.
+2026-12-09 20:21:24,746 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-12-09 20:31:19,652 WARNING ALERT: PROBLEM: Centre balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-12-09 20:31:30,873 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-12-10 02:31:28,064 WARNING ALERT: PROBLEM: Centre balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-12-10 02:31:40,008 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-12-10 08:31:35,822 WARNING ALERT: PROBLEM: Centre balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-12-10 08:31:45,829 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-12-10 08:46:05,857 WARNING ALERT: OK again: Centre balance display not found - fixed.
+2026-12-10 08:46:15,863 WARNING alert not delivered: Telegram: <urlopen error [Errno -3] Temporary failure in name resolution>
+2026-12-10 08:56:11,124 WARNING ALERT: PROBLEM: Right balance display not found - for 10 min: view blocked or balance moved. Its presses are logged without a weight.
+2026-12-10 09:00:08,705 WARNING ALERT: Daily check: Live Balance running. Presses today so far: centre 0, left 0, right 0. Open problems: Right balance display not found
+2026-12-10 09:03:22,238 WARNING ALERT: OK again: Right balance display not found - fixed.
+2026-12-10 10:39:24,120 INFO Live Balance stopped.
+2026-12-10 10:39:24,215 WARNING ALERT: Live Balance started (PC or app restarted). If nobody restarted it, check the PC.
+2026-12-10 10:39:24,215 INFO starting recorder
+2026-12-10 10:39:24,216 INFO starting web
